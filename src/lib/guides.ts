@@ -340,8 +340,8 @@ export const guides: Record<GuideKey, Guide> = {
   rgFuehrerschein: {
     key: 'rgFuehrerschein', icon: 'idcard', updated: '2026-11-24', related: ['lkw', 'westbalkan'], lkwCta: true,
     de: {
-      title: 'Führerschein umschreiben & Code 95: Fahrer aus dem Ausland',
-      description: 'Ausländischer LKW-Führerschein in Deutschland: Sechs-Monats-Frist, prüfungsfreie Umschreibung nach Anlage 11 FeV, Code 95 und Fahrerqualifizierungsnachweis.',
+      title: 'LKW-Führerschein umschreiben & Code 95: Schritt für Schritt',
+      description: 'Ausländischen CE-Führerschein in Deutschland umschreiben: Fristen, Unterlagen, welche Länder ohne Prüfung umschreiben dürfen und wie Sie Code 95 erhalten.',
       h1: 'Führerschein umschreiben und Code 95: Was für ausländische LKW-Fahrer gilt',
       lead: 'Ein Fahrer aus dem Ausland braucht in Deutschland zwei Dinge: eine hier gültige Fahrerlaubnis der Klasse C oder CE und die Berufskraftfahrer-Qualifikation. Dieser Ratgeber erklärt beide Themen für Arbeitgeber.',
       card: 'Sechs-Monats-Frist, prüfungsfreie Umschreibung, Code 95 und Fahrerqualifizierungsnachweis.',
@@ -385,8 +385,8 @@ export const guides: Record<GuideKey, Guide> = {
       ],
     },
     en: {
-      title: 'Licence Conversion & Code 95 for Foreign Truck Drivers',
-      description: 'Foreign truck licences in Germany: the six-month rule, conversion without a test under Annex 11, Code 95 and the driver qualification card explained.',
+      title: 'Convert a Foreign Truck Licence & Get Code 95 in Germany',
+      description: 'Driving trucks in Germany with a foreign licence: deadlines, documents, which countries convert without a test and how to get Code 95 – step by step.',
       h1: 'Licence conversion and Code 95: what applies to foreign truck drivers',
       lead: 'A driver from abroad needs two things in Germany: a class C or CE licence that is valid here, and the professional driver qualification. This guide explains both topics for employers.',
       card: 'The six-month rule, conversion without a test, Code 95 and the driver qualification card.',
