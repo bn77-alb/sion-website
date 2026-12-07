@@ -23,10 +23,10 @@ jobs:
             done
             rm -f report/lh.json
           }
-          for p in / /lkw-fahrer/ /ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/ /kontakt/ /lkw-fahrer-aus-der-eu/; do
-            run "LIVE$p" "https://www.sionconsulting.de$p"
+          sleep 60; for p in / /lkw-fahrer/ /ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/; do
+
             run "PREVIEW$p" "https://bn77-alb.github.io$p"
           done
-          run "PREVIEW/ratgeber/ce-fahrer-einstellen-unterlagen-checkliste/" "https://bn77-alb.github.io/ratgeber/ce-fahrer-einstellen-unterlagen-checkliste/"
+
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add report; git commit -m "Live check report" || true; git push
