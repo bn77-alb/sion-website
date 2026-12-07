@@ -4,7 +4,7 @@
 // The workflow checks eligibility again, builds the structured subject and emails bewerbung@sionconsulting.de.
 
 import { getAttribution } from './attribution';
-import { track } from './track';
+import { track, resetFormStart } from './track';
 import { isEligible } from '../lib/eligibility';
 
 type Config = { eu: string[]; wb: string[]; names: Record<string, string> };
@@ -191,7 +191,8 @@ document.querySelectorAll<HTMLFormElement>('[data-apply-form]').forEach((form) =
       step1.hidden = true;
       label.parentElement!.hidden = true;
       show(d.msgOk || '', 'ok');
-      track('Bewerbung gesendet', { job: fields.job || '', page: location.pathname });
+      track('application_submit', { form_type: 'applicant', service: fields.job || '' });
+      resetFormStart(form);
     } catch {
       show(d.msgErr || '', 'err');
     } finally {

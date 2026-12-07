@@ -16,9 +16,9 @@ const c = {
     title: 'Personalvermittlung LKW-Fahrer: CE-Fahrer finden | SION',
     description: 'CE-Fahrer aus der EU, dem Westbalkan und Deutschland – direkte Anstellung, keine Zeitarbeit, keine Anzahlung. Rechnung erst nach 30 Arbeitstagen.',
     eyebrow: 'Personalvermittlung für Transport & Logistik',
-    h1: 'Personalvermittlung LKW-Fahrer',
+    h1: 'Personalvermittlung für LKW-Fahrer: CE-Fahrer finden und direkt einstellen',
     lead: 'Wir vermitteln qualifizierte CE-Fahrer und Berufskraftfahrer aus der EU, dem Westbalkan und Deutschland an Transport- und Logistikunternehmen in ganz Deutschland – von der Kandidatensuche bis zum ersten Arbeitstag.',
-    cta: 'LKW-Fahrer anfragen', cta2: 'Kostenloses Erstgespräch',
+    cta: 'CE-Fahrer anfragen', cta2: 'Kostenloses Erstgespräch', driverLink: 'Sie sind LKW-Fahrer und suchen einen Job? Hier bewerben',
     alt: 'Personalvermittlung LKW-Fahrer: Sattelzug auf einer Landstraße',
     areas: ['Fernverkehr', 'Nahverkehr', 'Verteilerverkehr', 'Sattelzug & Hängerzug'],
     servicesEyebrow: 'Leistungen', servicesH2: 'Was wir bei der Vermittlung von Berufskraftfahrern übernehmen',
@@ -34,6 +34,11 @@ const c = {
       { icon: 'plane', h: 'Relocation & Onboarding', p: 'Hilfe bei Anreise, Unterkunftssuche, Anmeldung und den ersten Wochen im neuen Job.' },
       { icon: 'handshake', h: 'Direkte Anstellung', p: 'Der Fahrer wird direkt bei Ihnen angestellt – keine Arbeitnehmerüberlassung.' },
     ],
+    checkH2: 'Was wir prüfen, bevor wir Ihnen einen Fahrer vorstellen',
+    checks: ['Führerschein Klasse C/CE – Original, Klassen und Ablaufdatum', 'Code 95 bzw. Fahrerqualifizierungsnachweis – gültig bis', 'Fahrerkarte für den Fahrtenschreiber', 'Reisepass und – bei Fahrern ohne EU-Pass – Aufenthaltsstatus und möglicher Weg zur Arbeitserlaubnis in Deutschland', 'Fahrpraxis, Fahrzeugtypen und bisherige Einsätze laut Lebenslauf und Gespräch', 'Sprachkenntnisse – wir nennen sie Ihnen ehrlich im Profil'],
+    checkGuide: 'Checkliste: Welche Unterlagen eine Spedition selbst prüfen sollte',
+    needH2: 'Was wir von Ihnen brauchen',
+    needs: ['Einsatzart und Touren (Fern-, Nah- oder Verteilerverkehr)', 'Fahrzeugtyp und Aufbau (z. B. Sattelzug, Kühlauflieger, Wechselbrücke)', 'Einsatzort und Arbeitszeiten bzw. Schichtmodell', 'Bruttolohn bzw. Lohnspanne und ob eine Unterkunft gestellt oder bei der Suche geholfen wird', 'Anzahl der Fahrer und gewünschter Starttermin', 'Bei Fahrern aus Drittstaaten: Ihr Arbeitsvertrag und die Angaben für die Bundesagentur für Arbeit – wir bereiten die Unterlagen mit Ihnen vor'],
     qualEyebrow: 'Gut zu wissen',
     qualH2: 'Führerschein, Code 95 und Fahrerqualifizierungsnachweis',
     qualText: [
@@ -74,9 +79,9 @@ const c = {
     title: 'Truck Driver Recruitment: Hire CE Drivers | SION',
     description: 'CE drivers from the EU, the Western Balkans and Germany – direct employment, no temporary agency, no deposit. Invoice only after 30 working days.',
     eyebrow: 'Recruitment for transport & logistics',
-    h1: 'Truck driver recruitment',
+    h1: 'Truck driver recruitment: find CE drivers and hire them directly',
     lead: 'We place qualified CE drivers and professional drivers from the EU, the Western Balkans and Germany with transport and logistics companies across Germany – from the candidate search to the first working day.',
-    cta: 'Request truck drivers', cta2: 'Free initial consultation',
+    cta: 'Request CE drivers', cta2: 'Free initial consultation', driverLink: 'Are you a truck driver looking for a job? Apply here',
     alt: 'Truck driver recruitment: semi-trailer truck on a country road',
     areas: ['Long-haul', 'Regional transport', 'Distribution', 'Semi-trailer & drawbar'],
     servicesEyebrow: 'Services', servicesH2: 'What we take care of when recruiting professional drivers',
@@ -92,6 +97,11 @@ const c = {
       { icon: 'plane', h: 'Relocation & onboarding', p: 'Help with travel, finding accommodation, registration and the first weeks in the new job.' },
       { icon: 'handshake', h: 'Direct employment', p: 'The driver is employed directly by you – no temporary agency work.' },
     ],
+    checkH2: 'What we check before we introduce a driver',
+    checks: ['C/CE driving licence – original, classes and expiry date', 'Code 95 or driver qualification card – valid until', 'Driver card for the tachograph', 'Passport and – for drivers without an EU passport – residence status and the possible route to a work permit in Germany', 'Driving experience, vehicle types and previous jobs according to CV and interview', 'Language skills – stated honestly in the profile'],
+    checkGuide: 'Checklist: which documents a haulier should check itself',
+    needH2: 'What we need from you',
+    needs: ['Kind of transport and routes (long-haul, regional or distribution)', 'Vehicle type and body (e.g. articulated, reefer, swap body)', 'Location and working hours or shift pattern', 'Gross pay or pay range and whether accommodation is provided or help with finding it', 'Number of drivers and preferred start date', 'For drivers from non-EU countries: your employment contract and the details for the Federal Employment Agency – we prepare the documents with you'],
     qualEyebrow: 'Good to know',
     qualH2: 'Driving licence, Code 95 and driver qualification card',
     qualText: [
@@ -148,6 +158,7 @@ const schema = {
           <a class="btn btn-ghost btn-lg" href={routes.kontakt[lang]}>{c.cta2}</a>
         </div>
         <ul class="chips">{c.areas.map((a) => <li><span class="chip">{a}</span></li>)}</ul>
+        <p class="driver-exit"><a class="link-arrow" href={routes.eufahrer[lang]}>{c.driverLink}</a></p>
       </div>
       <div class="media ratio-landscape hide-mobile-block">
         <Photo name="lkw-strasse" alt={c.alt} priority hideOnMobile sizes="(max-width: 760px) 1px, 50vw" />
@@ -166,6 +177,21 @@ const schema = {
             <p>{s.p}</p>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-soft">
+    <div class="container grid-2" style="align-items: start">
+      <div class="stack-lg">
+        <h2 class="h2-sm">{c.checkH2}</h2>
+        <ul class="checklist">{c.checks.map((x) => <li>{x}</li>)}</ul>
+        <a class="link-arrow" href={routes.rgCheckliste[lang]}>{c.checkGuide}</a>
+      </div>
+      <div class="stack-lg">
+        <h2 class="h2-sm">{c.needH2}</h2>
+        <ul class="checklist">{c.needs.map((x) => <li>{x}</li>)}</ul>
+        <div class="btn-row"><a class="btn btn-accent btn-lg" href="#anfrage">{c.cta}</a></div>
       </div>
     </div>
   </section>
@@ -221,7 +247,7 @@ const schema = {
     <div class="container narrow">
       <div class="section-head"><h2>{c.faqH2}</h2></div>
       <Faq items={c.faq} />
-      <p style="margin-top: 24px"><a class="link-arrow" href={routes.rgAusland[lang]}>{c.guide1}</a><br /><a class="link-arrow" href={routes.rgFuehrerschein[lang]}>{c.guide2}</a></p>
+      <p style="margin-top: 24px"><a class="link-arrow" href={routes.rgAusland[lang]}>{c.guide1}</a><br /><a class="link-arrow" href={routes.rgFuehrerschein[lang]}>{c.guide2}</a><br /><a class="link-arrow" href={routes.rgCheckliste[lang]}>{c.checkGuide}</a></p>
     </div>
   </section>
 

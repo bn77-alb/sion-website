@@ -23,6 +23,7 @@ export const routes = {
   rgAusland: { de: '/ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/', en: '/en/guides/hiring-truck-drivers-from-abroad/' },
   rgFuehrerschein: { de: '/ratgeber/fuehrerschein-umschreiben-code-95/', en: '/en/guides/licence-conversion-code-95/' },
   rgVermittlung: { de: '/ratgeber/personalvermittlung-oder-zeitarbeit/', en: '/en/guides/recruitment-vs-temporary-staffing/' },
+  rgCheckliste: { de: '/ratgeber/ce-fahrer-einstellen-unterlagen-checkliste/', en: '/en/guides/hiring-ce-drivers-document-checklist/' },
   kontakt: { de: '/kontakt/', en: '/en/contact/' },
   impressum: { de: '/impressum/', en: '/en/legal-notice/' },
   datenschutz: { de: '/datenschutz/', en: '/en/privacy-policy/' },

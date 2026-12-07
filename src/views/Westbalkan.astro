@@ -20,7 +20,7 @@ const c = {
     eyebrow: 'Für Transport- und Logistikunternehmen',
     h1: 'Westbalkanregelung: LKW-Fahrer aus dem Westbalkan',
     lead: 'Fahrer aus Albanien, Kosovo, Nordmazedonien, Serbien, Montenegro sowie Bosnien und Herzegowina können über die Westbalkanregelung in Deutschland arbeiten. Wir finden passende CE-Fahrer und begleiten die administrativen Schritte – bis zum ersten Arbeitstag.',
-    cta: 'Fahrer anfragen', cta2: 'Ablauf ansehen',
+    cta: 'CE-Fahrer anfragen', cta2: 'Ablauf ansehen', driverLink: 'Sie sind Fahrer aus dem Westbalkan und suchen einen Job? Hier bewerben',
     alt: 'Westbalkanregelung LKW-Fahrer: Fahrer vor seinem Sattelzug',
     whatEyebrow: 'Einfach erklärt', whatH2: 'Was ist die Westbalkanregelung?',
     what: [
@@ -63,7 +63,7 @@ const c = {
     eyebrow: 'For transport and logistics companies',
     h1: 'Western Balkans regulation: truck drivers from the Western Balkans',
     lead: 'Drivers from Albania, Kosovo, North Macedonia, Serbia, Montenegro and Bosnia and Herzegovina can work in Germany under the Western Balkans regulation. We find suitable CE drivers and support the administrative steps – up to the first working day.',
-    cta: 'Request drivers', cta2: 'See the process',
+    cta: 'Request CE drivers', cta2: 'See the process', driverLink: 'Are you a driver from the Western Balkans looking for a job? Apply here',
     alt: 'Western Balkans regulation truck drivers: driver in front of his semi-trailer truck',
     whatEyebrow: 'Explained simply', whatH2: 'What is the Western Balkans regulation?',
     what: [
@@ -115,6 +115,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
           <a class="btn btn-accent btn-lg" href="#anfrage">{c.cta}</a>
           <a class="btn btn-ghost btn-lg" href="#ablauf">{c.cta2}</a>
         </div>
+        <p class="driver-exit"><a class="link-arrow" href={routes.bewerber[lang]}>{c.driverLink}</a></p>
       </div>
       <div class="media ratio-landscape hide-mobile-block">
         <Photo name="hero-lkw" alt={c.alt} priority hideOnMobile sizes="(max-width: 760px) 1px, 50vw" />

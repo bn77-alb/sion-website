@@ -2,20 +2,22 @@
 // Legal facts: keep "updated" current and re-check the quota and regulations when they change.
 import type { Lang, PageKey } from '../i18n';
 
-export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung';
-type Section = { h: string; p?: string[]; list?: string[] };
+export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste';
+type Section = { h: string; p?: string[]; list?: string[]; checklist?: string[] };
 type Content = {
   title: string; description: string; h1: string; lead: string; card: string;
   sections: Section[];
   faq: { q: string; a: string }[];
+  sources?: { label: string; url: string }[];
 };
-export type Guide = { key: GuideKey; icon: string; updated: string; related: PageKey[]; de: Content; en: Content };
+// lkwCta: show "CE-Fahrer anfragen" (employers) and "Als Fahrer bewerben" (drivers) in the article
+export type Guide = { key: GuideKey; icon: string; updated: string; related: PageKey[]; lkwCta?: boolean; printable?: boolean; de: Content; en: Content };
 
-export const guideKeys: GuideKey[] = ['rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
+export const guideKeys: GuideKey[] = ['rgCheckliste', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
 
 export const guideUi = {
   de: {
-    eyebrow: 'Ratgeber für Arbeitgeber', updated: 'Stand', faqH2: 'Häufige Fragen', moreH2: 'Weitere Ratgeber', relatedH2: 'Passende Leistungen',
+    eyebrow: 'Ratgeber für Arbeitgeber', updated: 'Stand', sourcesH2: 'Quellen (amtliche Gesetzestexte)', print: 'Checkliste drucken', ctaLkw: 'CE-Fahrer anfragen', ctaLkwText: 'Sie suchen CE-Fahrer? Wir stellen Ihnen geprüfte Kandidaten vor – mit vollständigen Unterlagen.', driverLink: 'Sie sind LKW-Fahrer? Als Fahrer bewerben', faqH2: 'Häufige Fragen', moreH2: 'Weitere Ratgeber', relatedH2: 'Passende Leistungen',
     note: 'Dieser Ratgeber gibt einen allgemeinen Überblick und ersetzt keine Rechtsberatung. Verbindlich entscheiden die zuständigen Behörden im Einzelfall.',
     indexTitle: 'Ratgeber: Personal aus dem Ausland einstellen | SION',
     indexDescription: 'Ratgeber für Arbeitgeber: LKW-Fahrer aus dem Ausland einstellen, Führerschein und Code 95, Personalvermittlung oder Zeitarbeit – verständlich erklärt.',
@@ -25,7 +27,7 @@ export const guideUi = {
     months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
   },
   en: {
-    eyebrow: 'Guides for employers', updated: 'Last updated', faqH2: 'Frequently asked questions', moreH2: 'More guides', relatedH2: 'Related services',
+    eyebrow: 'Guides for employers', updated: 'Last updated', sourcesH2: 'Sources (official legal texts, in German)', print: 'Print checklist', ctaLkw: 'Request CE drivers', ctaLkwText: 'Looking for CE drivers? We introduce checked candidates – with complete documents.', driverLink: 'Are you a truck driver? Apply as a driver', faqH2: 'Frequently asked questions', moreH2: 'More guides', relatedH2: 'Related services',
     note: 'This guide gives a general overview and is not legal advice. The competent authorities make the binding decision in each individual case.',
     indexTitle: 'Guides: Hiring Staff from Abroad in Germany | SION',
     indexDescription: 'Guides for employers in Germany: hiring truck drivers from abroad, licence conversion and Code 95, recruitment versus temporary staffing – clearly explained.',
@@ -42,8 +44,126 @@ export const relatedLabels: Record<Lang, Partial<Record<PageKey, string>>> = {
 };
 
 export const guides: Record<GuideKey, Guide> = {
+  rgCheckliste: {
+    key: 'rgCheckliste', icon: 'doc', updated: '2026-12-07', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true, printable: true,
+    de: {
+      title: 'CE-Fahrer einstellen: Unterlagen-Checkliste | SION',
+      description: 'Checkliste für Speditionen: Welche Unterlagen Sie bei neuen CE-Fahrern prüfen sollten – Führerschein, Code 95, Fahrerkarte, Aufenthaltstitel. Mit Quellen.',
+      h1: 'CE-Fahrer einstellen: Welche Unterlagen sollte eine Spedition prüfen?',
+      lead: 'Bevor ein neuer CE-Fahrer das erste Mal losfährt, sollten fünf Dinge geprüft und dokumentiert sein. Diese Checkliste zeigt, was Sie sehen sollten, worauf Sie bei Ablaufdaten achten und wo es im Gesetz steht – zum Ausdrucken für Ihre Personalakte.',
+      card: 'Führerschein, Code 95, Fahrerkarte, Aufenthaltstitel: was Sie vor dem ersten Einsatz prüfen sollten – mit Quellen und Druckversion.',
+      sections: [
+        { h: '1. Führerschein Klasse C/CE', p: [
+          'Lassen Sie sich den Original-Führerschein zeigen und prüfen Sie, ob die Klasse CE (für Sattel- und Hängerzüge) eingetragen ist. Die Fahrerlaubnis der Klassen C und CE wird längstens für fünf Jahre erteilt (§ 23 FeV) – das Ablaufdatum steht auf der Rückseite in Spalte 11. Notieren Sie es.',
+          'Als Halter machen Sie sich nach § 21 StVG strafbar, wenn Sie anordnen oder zulassen, dass jemand Ihr Fahrzeug ohne die erforderliche Fahrerlaubnis führt. Prüfen Sie den Führerschein deshalb vor dem ersten Einsatz und danach regelmäßig, und dokumentieren Sie jede Kontrolle.',
+          'Führerscheine aus Drittstaaten müssen in der Regel umgeschrieben werden. Welche Regeln gelten, erklärt unser Ratgeber „Führerschein umschreiben und Code 95“.',
+        ] },
+        { h: '2. Berufskraftfahrer-Qualifikation (Code 95 / Fahrerqualifizierungsnachweis)', p: [
+          'Für den gewerblichen Güterkraftverkehr braucht der Fahrer die Berufskraftfahrer-Qualifikation. Nachgewiesen wird sie durch die Schlüsselzahl 95 im Führerschein oder – seit Mai 2021 in Deutschland – durch den Fahrerqualifizierungsnachweis (FQN), eine eigene Karte.',
+          'Die Weiterbildung ist alle fünf Jahre zu wiederholen (§ 5 BKrFQG). Prüfen Sie deshalb das Datum, bis zu dem die Schlüsselzahl 95 bzw. der Nachweis gilt, und planen Sie die nächste Weiterbildung rechtzeitig ein.',
+        ] },
+        { h: '3. Fahrerkarte für den digitalen Fahrtenschreiber', p: [
+          'Für Fahrzeuge mit digitalem oder intelligentem Fahrtenschreiber braucht der Fahrer eine eigene, gültige Fahrerkarte. Sie gilt fünf Jahre ab Personalisierung (§ 5 FPersV). Prüfen Sie Name, Ausstellungsstaat und Ablaufdatum.',
+        ] },
+        { h: '4. Aufenthaltstitel und Arbeitserlaubnis (Fahrer ohne EU-Staatsangehörigkeit)', p: [
+          'Wer in Deutschland einen Ausländer beschäftigt, muss nach § 4a Abs. 5 AufenthG prüfen, ob dessen Aufenthaltstitel die Beschäftigung erlaubt, für die Dauer der Beschäftigung eine Kopie aufbewahren (elektronisch oder auf Papier) und – bei bestimmten Aufenthaltstiteln – der Ausländerbehörde innerhalb von vier Wochen mitteilen, wenn die Beschäftigung vorzeitig endet.',
+          'Achtung: Ein Aufenthaltstitel aus einem anderen EU-Staat (z. B. Polen oder Litauen) erlaubt keine Beschäftigung in Deutschland. Der Fahrer braucht dann einen deutschen Aufenthaltstitel mit Zustimmung der Bundesagentur für Arbeit. Mehr dazu im Ratgeber „LKW-Fahrer aus dem Ausland einstellen“.',
+        ] },
+        { h: '5. Übliche Einstellungsunterlagen', list: [
+          'Personalausweis oder Reisepass',
+          'Steuer-Identifikationsnummer und Sozialversicherungsnummer',
+          'Angabe der Krankenkasse und Bankverbindung',
+          'Lebenslauf mit bisherigen Arbeitgebern, Fahrzeugtypen und Einsatzarten',
+        ] },
+        { h: 'Praxis-Check: Passt der Fahrer zu Ihren Touren?', p: [
+          'Unterlagen zeigen, ob ein Fahrer fahren darf – nicht, ob er zu Ihnen passt. Klären Sie im Gespräch und bei einer Probefahrt: Fahrzeugtypen (Sattelzug, Hängerzug, Kühlauflieger, Wechselbrücke), Einsatzarten (Fern-, Nah-, Verteilerverkehr), Erfahrung mit Fahrtenschreiber sowie Lenk- und Ruhezeiten und Sprachkenntnisse für Disposition und Kunden.',
+        ] },
+        { h: 'Checkliste zum Ausdrucken', checklist: [
+          'Führerschein im Original gesehen – Klasse CE eingetragen – gültig bis: ____________',
+          'Führerscheinkontrolle dokumentiert – nächste Kontrolle am: ____________',
+          'Schlüsselzahl 95 oder Fahrerqualifizierungsnachweis – gültig bis: ____________',
+          'Fahrerkarte – Ausstellungsstaat: ________ – gültig bis: ____________',
+          'Nur Nicht-EU-Staatsangehörige: deutscher Aufenthaltstitel erlaubt die Beschäftigung – gültig bis: ____________ – Kopie abgelegt',
+          'Führerschein aus einem Drittstaat: Umschreibung geklärt – Frist bis: ____________',
+          'Ausweis, Steuer-ID, Sozialversicherungsnummer, Krankenkasse, Bankverbindung',
+          'Probefahrt bzw. Einweisung auf Fahrzeug und Fahrtenschreiber am: ____________',
+        ] },
+      ],
+      faq: [
+        { q: 'Wie oft muss ich den Führerschein meiner Fahrer kontrollieren?', a: 'Das Gesetz nennt keinen festen Rhythmus. Als Halter müssen Sie sich aber davon überzeugen, dass Ihre Fahrer die erforderliche Fahrerlaubnis haben. Üblich sind Kontrollen vor dem ersten Einsatz und danach in regelmäßigen Abständen, zum Beispiel halbjährlich, sowie bei konkretem Anlass. Dokumentieren Sie jede Kontrolle.' },
+        { q: 'Gilt ein Code 95 aus einem anderen EU-Land in Deutschland?', a: 'Ja. Die in einem EU-Staat erworbene Berufskraftfahrer-Qualifikation gilt auch in Deutschland. Prüfen Sie wie bei einem deutschen Nachweis das Ablaufdatum.' },
+        { q: 'Reicht ein Aufenthaltstitel aus Polen oder Litauen?', a: 'Nein. Der Aufenthaltstitel eines anderen EU-Staates erlaubt keine Beschäftigung in Deutschland. Der Fahrer braucht einen deutschen Aufenthaltstitel, dem die Bundesagentur für Arbeit zustimmen muss.' },
+        { q: 'Prüft SION Consulting die Unterlagen?', a: 'Ja. Bevor wir Ihnen einen Fahrer vorstellen, sehen wir uns Führerschein, Code 95 bzw. Fahrerqualifizierungsnachweis, Fahrerkarte, Reisepass und – bei Nicht-EU-Staatsangehörigen – den Aufenthaltsstatus an. Die Pflichten als Arbeitgeber und Halter bleiben bei Ihnen; diese Checkliste hilft bei der eigenen Prüfung.' },
+      ],
+      sources: [
+        { label: '§ 21 StVG – Fahren ohne Fahrerlaubnis (Halterpflicht)', url: 'https://www.gesetze-im-internet.de/stvg/__21.html' },
+        { label: '§ 23 FeV – Geltungsdauer der Fahrerlaubnis', url: 'https://www.gesetze-im-internet.de/fev_2010/__23.html' },
+        { label: '§ 5 BKrFQG – Weiterbildung der Berufskraftfahrer', url: 'https://www.gesetze-im-internet.de/bkrfqg_2020/__5.html' },
+        { label: '§ 5 FPersV – Fahrerkarte', url: 'https://www.gesetze-im-internet.de/fpersv/__5.html' },
+        { label: '§ 4a AufenthG – Zugang zur Erwerbstätigkeit (Pflichten des Arbeitgebers)', url: 'https://www.gesetze-im-internet.de/aufenthg_2004/__4a.html' },
+      ],
+    },
+    en: {
+      title: 'Hiring CE Drivers: Document Checklist | SION',
+      description: 'Checklist for hauliers in Germany: which documents to check for new CE drivers – licence, Code 95, driver card, residence permit. With official sources.',
+      h1: 'Hiring CE drivers: which documents should a haulier check?',
+      lead: 'Before a new CE driver sets off for the first time, five things should be checked and documented. This checklist shows what to look at, which expiry dates matter and where it is in the law – printable for your personnel file.',
+      card: 'Licence, Code 95, driver card, residence permit: what to check before the first trip – with sources and a print version.',
+      sections: [
+        { h: '1. Class C/CE driving licence', p: [
+          'Ask to see the original licence and check that class CE (for articulated and drawbar combinations) is entered. Class C and CE licences are issued for a maximum of five years (Section 23 FeV) – the expiry date is in column 11 on the back. Write it down.',
+          'Under Section 21 StVG, a vehicle keeper commits an offence if they order or allow someone to drive their vehicle without the required licence. Check the licence before the first trip and regularly after that, and document every check.',
+          'Licences from non-EU countries usually have to be converted. The rules are explained in our guide “Licence conversion and Code 95”.',
+        ] },
+        { h: '2. Professional driver qualification (Code 95 / driver qualification card)', p: [
+          'Commercial road haulage requires the professional driver qualification. It is shown by code 95 on the licence or – in Germany since May 2021 – by the driver qualification card (Fahrerqualifizierungsnachweis, FQN), a separate card.',
+          'The periodic training must be repeated every five years (Section 5 BKrFQG). Check the date until which code 95 or the card is valid and plan the next training in good time.',
+        ] },
+        { h: '3. Driver card for the digital tachograph', p: [
+          'For vehicles with a digital or smart tachograph the driver needs their own valid driver card. It is valid for five years from personalisation (Section 5 FPersV). Check the name, issuing country and expiry date.',
+        ] },
+        { h: '4. Residence permit and work authorisation (drivers without EU citizenship)', p: [
+          'Anyone employing a foreign national in Germany must, under Section 4a(5) AufenthG, check whether their residence permit allows the employment, keep a copy for the duration of the employment (electronically or on paper) and – for certain permits – inform the immigration office within four weeks if the employment ends early.',
+          'Note: a residence permit from another EU country (e.g. Poland or Lithuania) does not allow employment in Germany. The driver then needs a German residence permit approved by the Federal Employment Agency. More in our guide “Hiring truck drivers from abroad”.',
+        ] },
+        { h: '5. Standard hiring documents', list: [
+          'ID card or passport',
+          'Tax identification number and social security number',
+          'Health insurance details and bank account',
+          'CV with previous employers, vehicle types and kinds of transport',
+        ] },
+        { h: 'Practical check: does the driver fit your routes?', p: [
+          'Documents show whether a driver may drive – not whether he fits your company. Clarify in the interview and on a test drive: vehicle types (articulated, drawbar, reefer, swap body), kinds of transport (long-haul, regional, distribution), experience with the tachograph and driving and rest times, and language skills for dispatch and customers.',
+        ] },
+        { h: 'Printable checklist', checklist: [
+          'Original licence seen – class CE entered – valid until: ____________',
+          'Licence check documented – next check on: ____________',
+          'Code 95 or driver qualification card – valid until: ____________',
+          'Driver card – issuing country: ________ – valid until: ____________',
+          'Non-EU citizens only: German residence permit allows the employment – valid until: ____________ – copy filed',
+          'Licence from a non-EU country: conversion clarified – deadline: ____________',
+          'ID, tax ID, social security number, health insurance, bank account',
+          'Test drive or briefing on vehicle and tachograph on: ____________',
+        ] },
+      ],
+      faq: [
+        { q: 'How often do I have to check my drivers’ licences?', a: 'The law sets no fixed interval. As the vehicle keeper, however, you must satisfy yourself that your drivers hold the required licence. Common practice is a check before the first trip and then at regular intervals, for example every six months, and whenever there is a specific reason. Document every check.' },
+        { q: 'Is a Code 95 from another EU country valid in Germany?', a: 'Yes. A professional driver qualification obtained in an EU country is also valid in Germany. Check the expiry date just as you would for a German one.' },
+        { q: 'Is a residence permit from Poland or Lithuania enough?', a: 'No. A residence permit from another EU country does not allow employment in Germany. The driver needs a German residence permit approved by the Federal Employment Agency.' },
+        { q: 'Does SION Consulting check the documents?', a: 'Yes. Before we introduce a driver, we look at the licence, Code 95 or driver qualification card, driver card, passport and – for non-EU citizens – the residence status. Your duties as employer and vehicle keeper remain with you; this checklist helps with your own check.' },
+      ],
+      sources: [
+        { label: 'Section 21 StVG – driving without a licence (vehicle keeper duty)', url: 'https://www.gesetze-im-internet.de/stvg/__21.html' },
+        { label: 'Section 23 FeV – validity of driving licences', url: 'https://www.gesetze-im-internet.de/fev_2010/__23.html' },
+        { label: 'Section 5 BKrFQG – periodic training of professional drivers', url: 'https://www.gesetze-im-internet.de/bkrfqg_2020/__5.html' },
+        { label: 'Section 5 FPersV – driver card', url: 'https://www.gesetze-im-internet.de/fpersv/__5.html' },
+        { label: 'Section 4a AufenthG – access to employment (employer duties)', url: 'https://www.gesetze-im-internet.de/aufenthg_2004/__4a.html' },
+      ],
+    },
+  },
+
   rgAusland: {
-    key: 'rgAusland', icon: 'globe', updated: '2026-11-24', related: ['lkw', 'westbalkan', 'unternehmen'],
+    key: 'rgAusland', icon: 'globe', updated: '2026-11-24', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true,
     de: {
       title: 'LKW-Fahrer aus dem Ausland einstellen: 4 Wege | SION',
       description: 'LKW-Fahrer aus dem Ausland einstellen: vier Wege im Vergleich – EU-Bürger, Fahrer mit Aufenthalt in der EU, Westbalkanregelung und § 24a BeschV.',
@@ -133,7 +253,7 @@ export const guides: Record<GuideKey, Guide> = {
   },
 
   rgFuehrerschein: {
-    key: 'rgFuehrerschein', icon: 'idcard', updated: '2026-11-24', related: ['lkw', 'westbalkan'],
+    key: 'rgFuehrerschein', icon: 'idcard', updated: '2026-11-24', related: ['lkw', 'westbalkan'], lkwCta: true,
     de: {
       title: 'Führerschein umschreiben & Code 95: Fahrer aus dem Ausland',
       description: 'Ausländischer LKW-Führerschein in Deutschland: Sechs-Monats-Frist, prüfungsfreie Umschreibung nach Anlage 11 FeV, Code 95 und Fahrerqualifizierungsnachweis.',

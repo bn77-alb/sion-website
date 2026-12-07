@@ -1,39 +1,47 @@
 ---
-// Consent banner. The site currently uses no tracking. The "statistics" choice is stored
-// so that analytics (e.g. Plausible/Matomo) can be switched on later only with consent:
-// listen for the "sion:consent" event or read localStorage "sion-consent-v1".
+// Consent banner. "Statistik" = Google Analytics 4 + remembering where the visit came from (sion-attr).
+// Accept and reject have equal weight on the first layer. Choice stored in localStorage "sion-consent-v1";
+// changes fire the "sion:consent" event (see scripts/track.ts and scripts/attribution.ts).
+// The banner opens by itself only while analytics is switched on (config.ts); "Cookie-Einstellungen"
+// in the footer always opens it.
 import { routes, type Lang } from '../i18n';
+import { analyticsActive } from '../config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
   de: {
     title: 'Datenschutz-Einstellungen',
-    text: 'Wir verwenden nur technisch notwendige Speicherungen, damit die Website funktioniert und Ihre Auswahl gespeichert bleibt. Statistik-Dienste setzen wir derzeit nicht ein. Sollte sich das ändern, nutzen wir sie nur mit Ihrer Einwilligung.',
+    text: analyticsActive
+      ? 'Mit Ihrer Einwilligung nutzen wir Google Analytics, um zu sehen, welche Seiten besucht werden und wie Besucher zu uns finden. Ohne Einwilligung funktioniert die Website genauso – auch alle Formulare. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ im Seitenfuß ändern.'
+      : 'Wir verwenden nur technisch notwendige Speicherungen, damit die Website funktioniert und Ihre Auswahl gespeichert bleibt. Statistik-Dienste setzen wir derzeit nicht ein.',
     more: 'Mehr in der Cookie-Richtlinie',
-    necessary: 'Notwendig (immer aktiv)', stats: 'Statistik',
-    onlyNecessary: 'Nur notwendige', save: 'Auswahl speichern', all: 'Alle akzeptieren',
+    necessary: 'Notwendig (immer aktiv)', stats: 'Statistik (Google Analytics)',
+    reject: 'Ablehnen', accept: 'Akzeptieren', save: 'Auswahl speichern',
   },
   en: {
     title: 'Privacy settings',
-    text: 'We only use technically necessary storage so the website works and your choice is remembered. We currently do not use any analytics services. If this changes, we will only use them with your consent.',
+    text: analyticsActive
+      ? 'With your consent we use Google Analytics to see which pages are visited and how visitors find us. Without consent the website works exactly the same – including all forms. You can change your choice at any time under “Cookie settings” in the footer.'
+      : 'We only use technically necessary storage so the website works and your choice is remembered. We currently do not use any analytics services.',
     more: 'More in our cookie policy',
-    necessary: 'Necessary (always on)', stats: 'Statistics',
-    onlyNecessary: 'Necessary only', save: 'Save selection', all: 'Accept all',
+    necessary: 'Necessary (always on)', stats: 'Statistics (Google Analytics)',
+    reject: 'Reject', accept: 'Accept', save: 'Save selection',
   },
 }[lang];
 ---
-<div class="cookie" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" hidden>
+<div class="cookie" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" data-auto={analyticsActive ? '1' : ''} hidden>
   <div class="cookie-inner">
     <p id="cookie-title" class="cookie-title">{t.title}</p>
     <p id="cookie-text" class="cookie-text">{t.text} <a href={routes.cookies[lang]}>{t.more}</a></p>
-    <div class="cookie-opts">
+    <details class="cookie-opts">
+      <summary>{lang === 'de' ? 'Einstellungen' : 'Settings'}</summary>
       <label><input type="checkbox" checked disabled /> {t.necessary}</label>
       <label><input type="checkbox" id="consent-stats" /> {t.stats}</label>
-    </div>
-    <div class="cookie-actions">
-      <button type="button" class="btn btn-ghost" data-consent="necessary">{t.onlyNecessary}</button>
-      <button type="button" class="btn btn-ghost" data-consent="save">{t.save}</button>
-      <button type="button" class="btn btn-dark" data-consent="all">{t.all}</button>
+      <button type="button" class="linklike" data-consent="save">{t.save}</button>
+    </details>
+    <div class="cookie-actions cookie-actions-equal">
+      <button type="button" class="btn btn-dark" data-consent="necessary">{t.reject}</button>
+      <button type="button" class="btn btn-dark" data-consent="all">{t.accept}</button>
     </div>
   </div>
 </div>
@@ -53,12 +61,13 @@ const t = {
   const open = () => {
     const current = read();
     if (statsBox) statsBox.checked = !!(current && current.stats);
+    const det = banner?.querySelector('details'); if (det) det.open = true;
     if (banner) banner.hidden = false;
   };
 
   if (banner) {
     // Show after the fonts are ready, so the banner doesn't change size (layout shift) while it is visible
-    if (!read()) {
+    if (!read() && banner.dataset.auto) {
       const show = () => { banner.hidden = false; };
       (document.fonts?.ready ?? Promise.resolve()).then(show, show);
     }

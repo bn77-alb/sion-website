@@ -1,6 +1,6 @@
 // Simple driver application form (DriverForm.astro).
 import { getAttribution } from './attribution';
-import { track } from './track';
+import { track, resetFormStart } from './track';
 
 document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) => {
   const d = form.dataset;
@@ -59,7 +59,8 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
       main.hidden = true; main.disabled = true;
       form.querySelector<HTMLElement>('.code95-q')!.hidden = true;
       show(d.msgOk || '', 'ok');
-      track('Bewerbung gesendet', { job: 'LKW', page: location.pathname });
+      track('application_submit', { form_type: 'applicant', service: 'LKW' });
+      resetFormStart(form);
     } catch {
       show(d.msgErr || '', 'err');
     } finally { btn.disabled = false; }

@@ -90,8 +90,9 @@ test('all internal links resolve', async () => {
   }
 });
 
-test('employer journey: inquiry with callback is sent once, with attribution', async () => {
+test('employer journey: inquiry with callback is sent once, with attribution (statistics allowed)', async () => {
   const { p, ctx, errors, posts } = await page({ viewport: { width: 1366, height: 900 } });
+  await ctx.addInitScript("localStorage.setItem('sion-consent-v1', JSON.stringify({necessary:true,stats:true}))");
   await p.goto(`${base}/kontakt/?utm_source=chatgpt.com`);
   const f = p.locator('form[data-form-type=employer]');
   await f.locator('[name=company]').fill('TEST GmbH');
@@ -113,6 +114,23 @@ test('employer journey: inquiry with callback is sent once, with attribution', a
   assert.equal(pl.attribution.channel, 'KI-Suche: ChatGPT');
   assert.match(await f.locator('.form-status').innerText(), /Vielen Dank|Danke/);
   assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('without statistics consent: no attribution stored, source sent as unknown; position preset from link', async () => {
+  const { p, ctx, posts } = await page({ viewport: { width: 1366, height: 900 } });
+  await p.goto(`${base}/kontakt/?utm_source=chatgpt.com&position=bau`);
+  assert.equal(await p.evaluate(() => sessionStorage.getItem('sion-attr')), null);
+  const f = p.locator('form[data-form-type=employer]');
+  assert.equal(await f.locator('[name=position]').inputValue(), 'Bau – Fachkräfte & Helfer');
+  await f.locator('[name=company]').fill('TEST GmbH');
+  await f.locator('[name=name]').fill('Test Person');
+  await f.locator('[name=email]').fill('test@example.com');
+  await f.locator('[name=consent]').check();
+  await f.locator('button[type=submit]').click();
+  await p.waitForTimeout(500);
+  assert.equal(posts.length, 1);
+  assert.equal(payloadOf(posts[0]).attribution.channel, 'unbekannt (keine Statistik-Einwilligung)');
   await ctx.close();
 });
 

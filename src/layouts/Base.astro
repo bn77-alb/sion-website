@@ -45,7 +45,9 @@ if (page === 'home') {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.name, item: abs(routes.home[lang]) },
-      { '@type': 'ListItem', position: 2, name: pageName, item: canonical },
+      // Guide articles sit below the guide overview: Home > Ratgeber > Article
+      ...(page.startsWith('rg') ? [{ '@type': 'ListItem', position: 2, name: lang === 'de' ? 'Ratgeber' : 'Guides', item: abs(routes.ratgeber[lang]) }] : []),
+      { '@type': 'ListItem', position: page.startsWith('rg') ? 3 : 2, name: pageName, item: canonical },
     ],
   });
 }
@@ -85,21 +87,14 @@ const allSchema = [...(schema ? (Array.isArray(schema) ? schema : [schema]) : []
     <link rel="sitemap" href="/sitemap-index.xml" />
     {allSchema.map((sc) => <script type="application/ld+json" set:html={JSON.stringify(sc)} />)}
     <script>
-      // First page of the visit: remember channel, referrer and UTM parameters for the forms
-      import { classify } from '../scripts/attribution';
-      try {
-        if (!sessionStorage.getItem('sion-attr')) {
-          const q = new URLSearchParams(location.search);
-          const utm: Record<string, string> = {};
-          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); });
-          let ref = '';
-          try { const r = new URL(document.referrer); if (r.host !== location.host) ref = r.origin; } catch { /* none */ }
-          sessionStorage.setItem('sion-attr', JSON.stringify({ ...utm, referrer: ref, landingPage: location.pathname, channel: classify(ref, utm) }));
-        }
-      } catch { /* storage blocked */ }
+      // First page of the visit: remember channel, referrer and UTM parameters for the forms (only with consent)
+      import { rememberAttribution } from '../scripts/attribution';
+      rememberAttribution();
+      document.addEventListener('sion:consent', (e) => { if ((e as CustomEvent).detail?.stats) rememberAttribution(true); });
+      import '../scripts/track';
     </script>
   </head>
-  <body>
+  <body data-page={page} data-audience={audience}>
     <a class="skip" href="#main">{ui[lang].skip}</a>
     <Header lang={lang} page={page} audience={audience} layout={layout} />
     <main id="main"><slot /></main>
