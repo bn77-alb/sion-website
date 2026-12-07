@@ -1,0 +1,20 @@
+/ <link rel="canonical" href="https://www.sionconsulting.de/">
+/ <title>Personalvermittlung für LKW-Fahrer &amp; Logistik | SION
+/ logo-header
+/ og-logo
+/lkw-fahrer/ <link rel="canonical" href="https://www.sionconsulting.de/lkw-fahrer/">
+/lkw-fahrer/ <title>Personalvermittlung LKW-Fahrer: CE-Fahrer finden | SION
+/lkw-fahrer/ logo-header
+/lkw-fahrer/ og-logo
+/bau/ <link rel="canonical" href="https://www.sionconsulting.de/bau/">
+/bau/ <title>Bauhelfer &amp; Bauarbeiter vermitteln | SION Consulting
+/bau/ logo-header
+/bau/ og-logo
+/kueche-gastronomie/ <link rel="canonical" href="https://www.sionconsulting.de/kueche-gastronomie/">
+/kueche-gastronomie/ <title>Küchenhilfen &amp; Küchenpersonal vermitteln | SION
+/kueche-gastronomie/ logo-header
+/kueche-gastronomie/ og-logo
+/en/ <link rel="canonical" href="https://www.sionconsulting.de/en/">
+/en/ <title>Recruitment Agency for Truck Drivers &amp; Logistics | SION
+/en/ logo-header
+/en/ og-logo

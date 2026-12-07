@@ -1,0 +1,5 @@
+/ performance=95 accessibility=100 best-practices=100 seo=100 LCP=1.4 s CLS=0.133 TBT=50 ms FCP=1.0 s LCPel="<p class=\"lead hero-lead\">"
+/lkw-fahrer/ performance=99 accessibility=100 best-practices=100 seo=100 LCP=1.4 s CLS=0.071 TBT=0 ms FCP=1.1 s LCPel="<p class=\"lead\">"
+/ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/ performance=100 accessibility=100 best-practices=100 seo=100 LCP=1.3 s CLS=0 TBT=0 ms FCP=1.1 s LCPel="<p class=\"lead\">"
+/kontakt/ performance=100 accessibility=100 best-practices=100 seo=100 LCP=1.4 s CLS=0.008 TBT=0 ms FCP=1.1 s LCPel="<p class=\"lead\">"
+/lkw-fahrer-aus-der-eu/ performance=100 accessibility=100 best-practices=96 seo=100 LCP=1.7 s CLS=0.004 TBT=0 ms FCP=1.2 s LCPel="<h1>"

@@ -1,0 +1,65 @@
+== http://sionconsulting.de/
+200 final=https://www.sionconsulting.de/ redirects=1
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: https://www.sionconsulting.de/
+== https://sionconsulting.de/
+200 final=https://www.sionconsulting.de/ redirects=1
+HTTP/2 301 
+content-type: text/html
+location: https://www.sionconsulting.de/
+== http://www.sionconsulting.de/
+200 final=https://www.sionconsulting.de/ redirects=1
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: https://www.sionconsulting.de/
+== https://www.sionconsulting.de/lkw-fahrer
+200 final=https://www.sionconsulting.de/lkw-fahrer/ redirects=1
+HTTP/2 301 
+content-type: text/html
+location: https://www.sionconsulting.de/lkw-fahrer/
+cache-control: max-age=600
+== https://www.sionconsulting.de/lkw-fahrer/
+200 final=https://www.sionconsulting.de/lkw-fahrer/ redirects=0
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cache-control: max-age=600
+== https://www.sionconsulting.de/bewerber/
+200 final=https://www.sionconsulting.de/bewerber/ redirects=0
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cache-control: max-age=600
+== https://www.sionconsulting.de/en/applicants/
+200 final=https://www.sionconsulting.de/en/applicants/ redirects=0
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cache-control: max-age=600
+== https://www.sionconsulting.de/en/cleaning-staff/
+200 final=https://www.sionconsulting.de/en/cleaning-staff/ redirects=0
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+cache-control: max-age=600
+== https://www.sionconsulting.de/gibt-es-nicht/
+404 final=https://www.sionconsulting.de/gibt-es-nicht/ redirects=0
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+== https://www.sionconsulting.de/robots.txt
+200 final=https://www.sionconsulting.de/robots.txt redirects=0
+HTTP/2 200 
+content-type: text/plain; charset=utf-8
+cache-control: max-age=600
+== https://www.sionconsulting.de/sitemap-index.xml
+200 final=https://www.sionconsulting.de/sitemap-index.xml redirects=0
+HTTP/2 200 
+content-type: application/xml
+cache-control: max-age=600
+== https://www.sionconsulting.de/sitemap-0.xml
+200 final=https://www.sionconsulting.de/sitemap-0.xml redirects=0
+HTTP/2 200 
+content-type: application/xml
+cache-control: max-age=600
+== https://www.sionconsulting.de/llms.txt
+200 final=https://www.sionconsulting.de/llms.txt redirects=0
+HTTP/2 200 
+content-type: text/plain; charset=utf-8
+cache-control: max-age=600
