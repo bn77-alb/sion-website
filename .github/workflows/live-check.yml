@@ -1,0 +1,39 @@
+name: Live check (temporary)
+on:
+  push:
+    branches: [photo-candidates]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p report
+          B=https://www.sionconsulting.de
+          # 1. Redirects for host / scheme / trailing slash / old URLs
+          for u in http://sionconsulting.de/ https://sionconsulting.de/ http://www.sionconsulting.de/ $B/lkw-fahrer $B/lkw-fahrer/ $B/bewerber/ $B/en/applicants/ $B/en/cleaning-staff/ $B/gibt-es-nicht/ $B/robots.txt $B/sitemap-index.xml $B/sitemap-0.xml $B/llms.txt; do
+            echo "== $u" >> report/redirects.txt
+            curl -sS -o /dev/null -L --max-redirs 10 -w '%{http_code} final=%{url_effective} redirects=%{num_redirects}\n' "$u" >> report/redirects.txt 2>&1
+            curl -sSI "$u" 2>&1 | grep -iE '^(HTTP|location|cache-control|content-type)' >> report/redirects.txt
+          done
+          # 2. Status of every sitemap URL
+          curl -sS $B/sitemap-0.xml | grep -oE '<loc>[^<]+' | sed 's/<loc>//' > report/sitemap-urls.txt
+          while read u; do curl -sS -o /dev/null -w "%{http_code} $u\n" "$u"; done < report/sitemap-urls.txt > report/sitemap-status.txt
+          # 3. Live HTML checks of key pages
+          for p in / /lkw-fahrer/ /bau/ /kueche-gastronomie/ /en/; do
+            curl -sS "$B$p" | grep -oE '<title>[^<]+|<link rel="canonical"[^>]+>|logo-header|og-logo' | sort -u | sed "s#^#$p #" >> report/html.txt
+          done
+          # 4. Lighthouse mobile (lab data)
+          npm i -g lighthouse@12 >/dev/null 2>&1
+          for p in / /lkw-fahrer/ /ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/ /kontakt/ /lkw-fahrer-aus-der-eu/; do
+            n=$(echo "$p" | tr '/' '_')
+            lighthouse "$B$p" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="report/lh$n.json" || true
+            node -e "const r=require('./report/lh$n.json');const c=r.categories,a=r.audits;console.log('$p',Object.entries(c).map(([k,v])=>k+'='+Math.round(v.score*100)).join(' '),'LCP='+a['largest-contentful-paint'].displayValue,'CLS='+a['cumulative-layout-shift'].displayValue,'TBT='+a['total-blocking-time'].displayValue,'FCP='+a['first-contentful-paint'].displayValue,'LCPel='+JSON.stringify((a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet||'').slice(0,120)))" >> report/lighthouse.txt || true
+          done
+          rm -f report/lh*.json
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add report; git commit -m "Live check report" || true; git push
