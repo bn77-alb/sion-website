@@ -189,9 +189,6 @@ const schema = {
 </Base>
 
 <script>
-  import { track } from '../scripts/track';
-  track('Kontaktseite besucht', { page: location.pathname });
-
   // Code 95 check: runs only in the browser, nothing is sent or stored.
   document.querySelectorAll<HTMLElement>('[data-self-check]').forEach((box) => {
     const yes = box.querySelector<HTMLElement>('[data-check-yes]')!;

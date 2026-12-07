@@ -14,17 +14,17 @@ const { lang } = Astro.props;
 const c = {
   de: {
     title: 'Personalvermittlung LKW-Fahrer: CE-Fahrer finden | SION',
-    description: 'CE-Fahrer aus der EU, dem Westbalkan und Deutschland – direkte Anstellung, keine Zeitarbeit, keine Anzahlung. Rechnung erst nach 30 Arbeitstagen.',
+    description: 'CE-Fahrer aus Deutschland und der EU – direkte Anstellung, keine Zeitarbeit, keine Anzahlung. Rechnung erst nach 30 Arbeitstagen.',
     eyebrow: 'Personalvermittlung für Transport & Logistik',
-    h1: 'Personalvermittlung LKW-Fahrer',
-    lead: 'Wir vermitteln qualifizierte CE-Fahrer und Berufskraftfahrer aus der EU, dem Westbalkan und Deutschland an Transport- und Logistikunternehmen in ganz Deutschland – von der Kandidatensuche bis zum ersten Arbeitstag.',
-    cta: 'LKW-Fahrer anfragen', cta2: 'Kostenloses Erstgespräch',
+    h1: 'Personalvermittlung für LKW-Fahrer: CE-Fahrer finden und direkt einstellen',
+    lead: 'Wir vermitteln qualifizierte CE-Fahrer und Berufskraftfahrer aus Deutschland, der EU und darüber hinaus an Transport- und Logistikunternehmen in ganz Deutschland – von der Kandidatensuche bis zum ersten Arbeitstag.',
+    cta: 'CE-Fahrer anfragen', cta2: 'Kostenloses Erstgespräch', driverLink: 'Sie sind LKW-Fahrer und suchen einen Job? Hier bewerben',
     alt: 'Personalvermittlung LKW-Fahrer: Sattelzug auf einer Landstraße',
     areas: ['Fernverkehr', 'Nahverkehr', 'Verteilerverkehr', 'Sattelzug & Hängerzug'],
     servicesEyebrow: 'Leistungen', servicesH2: 'Was wir bei der Vermittlung von Berufskraftfahrern übernehmen',
     services: [
       { icon: 'truck', h: 'Rekrutierung von CE-Fahrern', p: 'Gezielte Suche nach Fahrern, die zu Ihren Touren, Fahrzeugen und Arbeitszeiten passen.' },
-      { icon: 'globe', h: 'Fahrer aus der EU, dem Westbalkan und Deutschland', p: 'Fahrer mit Aufenthalt in einem EU-Land, Fahrer aus dem Westbalkan und Fahrer, die bereits in Deutschland leben.' },
+      { icon: 'globe', h: 'Fahrer aus Deutschland, der EU und darüber hinaus', p: 'Fahrer, die bereits in Deutschland leben, Fahrer mit Aufenthalt in einem EU-Land und – wo rechtlich möglich – Fahrer aus Drittstaaten, z. B. über die Westbalkanregelung.' },
       { icon: 'search', h: 'Vorauswahl (Pre-Screening)', p: 'Führerschein, Fahrpraxis, Fahrzeugtypen und Unterlagen werden vor der Vorstellung geprüft.' },
       { icon: 'users', h: 'Vorstellungsgespräche', p: 'Sie lernen die Kandidaten vor Ort oder per Video kennen und entscheiden selbst.' },
       { icon: 'doc', h: 'Arbeitsvertrag', p: 'Wir koordinieren den Ablauf rund um Ihr Vertragsangebot und die benötigten Unterlagen.' },
@@ -34,6 +34,11 @@ const c = {
       { icon: 'plane', h: 'Relocation & Onboarding', p: 'Hilfe bei Anreise, Unterkunftssuche, Anmeldung und den ersten Wochen im neuen Job.' },
       { icon: 'handshake', h: 'Direkte Anstellung', p: 'Der Fahrer wird direkt bei Ihnen angestellt – keine Arbeitnehmerüberlassung.' },
     ],
+    checkH2: 'Was wir prüfen, bevor wir Ihnen einen Fahrer vorstellen',
+    checks: ['Führerschein Klasse C/CE – Original, Klassen und Ablaufdatum', 'Code 95 bzw. Fahrerqualifizierungsnachweis – gültig bis', 'Fahrerkarte für den Fahrtenschreiber', 'Reisepass und – bei Fahrern ohne EU-Pass – Aufenthaltsstatus und möglicher Weg zur Arbeitserlaubnis in Deutschland', 'Fahrpraxis, Fahrzeugtypen und bisherige Einsätze laut Lebenslauf und Gespräch', 'Sprachkenntnisse – wir nennen sie Ihnen ehrlich im Profil'],
+    checkGuide: 'Checkliste: Welche Unterlagen eine Spedition selbst prüfen sollte',
+    needH2: 'Was wir von Ihnen brauchen',
+    needs: ['Einsatzart und Touren (Fern-, Nah- oder Verteilerverkehr)', 'Fahrzeugtyp und Aufbau (z. B. Sattelzug, Kühlauflieger, Wechselbrücke)', 'Einsatzort und Arbeitszeiten bzw. Schichtmodell', 'Bruttolohn bzw. Lohnspanne und ob eine Unterkunft gestellt oder bei der Suche geholfen wird', 'Anzahl der Fahrer und gewünschter Starttermin', 'Bei Fahrern aus Drittstaaten: Ihr Arbeitsvertrag und die Angaben für die Bundesagentur für Arbeit – wir bereiten die Unterlagen mit Ihnen vor'],
     qualEyebrow: 'Gut zu wissen',
     qualH2: 'Führerschein, Code 95 und Fahrerqualifizierungsnachweis',
     qualText: [
@@ -44,7 +49,7 @@ const c = {
     procEyebrow: 'Ablauf', procH2: 'So läuft die Vermittlung von LKW-Fahrern ab',
     steps: [
       ['Bedarf mitteilen', 'Touren, Fahrzeugtyp, Einsatzort, Arbeitszeiten und gewünschte Anzahl an Fahrern.'],
-      ['Suche & Vorauswahl', 'Wir suchen in der EU, im Westbalkan und in Deutschland, führen Vorgespräche und prüfen Führerschein und Unterlagen.'],
+      ['Suche & Vorauswahl', 'Wir suchen in Deutschland, der EU und bei Bedarf international, führen Vorgespräche und prüfen Führerschein und Unterlagen.'],
       ['Vorstellungsgespräch', 'Sie sprechen mit den vorgeschlagenen Fahrern – auch per Video – und treffen Ihre Wahl.'],
       ['Vertrag & Unterlagen', 'Sie erstellen das Vertragsangebot, wir unterstützen bei Anträgen und Unterlagen – z. B. für die Zustimmung der Bundesagentur für Arbeit.'],
       ['Umzug & Onboarding', 'Anmeldung, Wohnungssuche, ggf. Führerscheinumschreibung und Qualifikation – wir begleiten organisatorisch.'],
@@ -59,7 +64,7 @@ const c = {
       { q: 'Können Fahrer zunächst in einer anderen Tätigkeit anfangen?', a: 'Unter bestimmten Voraussetzungen ist das möglich, etwa eine Beschäftigung im Lager, während die Qualifikation erworben wird. Ob das in Ihrem Fall in Frage kommt, entscheidet die Bundesagentur für Arbeit. Wir unterstützen bei der Vorbereitung der Unterlagen.' },
       { q: 'Welche Erfahrung bringen die Fahrer mit?', a: 'Wir vermitteln Fahrer mit Berufserfahrung. Fahrpraxis, Fahrzeugtypen und bisherige Einsätze klären wir im Gespräch und nennen sie Ihnen im Profil.' },
       { q: 'Wer trägt die Kosten für Umschreibung und Code 95?', a: 'Die Kosten für Führerscheinumschreibung und Grundqualifikation trägt der Fahrer. Wir organisieren und begleiten den Ablauf.' },
-      { q: 'Aus welchen Ländern kommen Ihre Fahrer?', a: 'Aus der EU, dem Westbalkan und Deutschland: Fahrer, die bereits mit Aufenthaltstitel in einem EU-Land leben und arbeiten (oft mit EU-Führerschein und Code 95), Staatsangehörige aus Albanien, Kosovo, Nordmazedonien, Serbien, Montenegro sowie Bosnien und Herzegowina, EU-Bürger und Fahrer, die bereits in Deutschland leben.' },
+      { q: 'Aus welchen Ländern kommen Ihre Fahrer?', a: 'Aus Deutschland, der EU und darüber hinaus: Fahrer, die bereits mit Aufenthaltstitel in einem EU-Land leben und arbeiten (oft mit EU-Führerschein und Code 95), Staatsangehörige aus Albanien, Kosovo, Nordmazedonien, Serbien, Montenegro sowie Bosnien und Herzegowina, EU-Bürger und Fahrer, die bereits in Deutschland leben.' },
       { q: 'Können wir mehrere Fahrer gleichzeitig anfragen?', a: 'Ja. Teilen Sie uns die gewünschte Anzahl mit – wir planen die Auswahl entsprechend.' },
     ],
     euEyebrow: 'Schnellster Weg', euH2: 'Fahrer mit EU-Führerschein und Code 95 – bereits in der EU tätig',
@@ -72,17 +77,17 @@ const c = {
   },
   en: {
     title: 'Truck Driver Recruitment: Hire CE Drivers | SION',
-    description: 'CE drivers from the EU, the Western Balkans and Germany – direct employment, no temporary agency, no deposit. Invoice only after 30 working days.',
+    description: 'CE drivers from Germany and the EU – direct employment, no temporary agency, no deposit. Invoice only after 30 working days.',
     eyebrow: 'Recruitment for transport & logistics',
-    h1: 'Truck driver recruitment',
-    lead: 'We place qualified CE drivers and professional drivers from the EU, the Western Balkans and Germany with transport and logistics companies across Germany – from the candidate search to the first working day.',
-    cta: 'Request truck drivers', cta2: 'Free initial consultation',
+    h1: 'Truck driver recruitment: find CE drivers and hire them directly',
+    lead: 'We place qualified CE drivers and professional drivers from Germany, the EU and beyond with transport and logistics companies across Germany – from the candidate search to the first working day.',
+    cta: 'Request CE drivers', cta2: 'Free initial consultation', driverLink: 'Are you a truck driver looking for a job? Apply here',
     alt: 'Truck driver recruitment: semi-trailer truck on a country road',
     areas: ['Long-haul', 'Regional transport', 'Distribution', 'Semi-trailer & drawbar'],
     servicesEyebrow: 'Services', servicesH2: 'What we take care of when recruiting professional drivers',
     services: [
       { icon: 'truck', h: 'CE driver recruitment', p: 'Targeted search for drivers who match your routes, vehicles and working hours.' },
-      { icon: 'globe', h: 'Drivers from the EU, the Western Balkans and Germany', p: 'Drivers living in an EU country, drivers from the Western Balkans and drivers already living in Germany.' },
+      { icon: 'globe', h: 'Drivers from Germany, the EU and beyond', p: 'Drivers already living in Germany, drivers living in an EU country and – where legally possible – drivers from non-EU countries, e.g. under the Western Balkans regulation.' },
       { icon: 'search', h: 'Pre-screening', p: 'Licence, driving experience, vehicle types and documents are checked before we present anyone.' },
       { icon: 'users', h: 'Employer interviews', p: 'You meet the candidates on site or by video and make the decision yourself.' },
       { icon: 'doc', h: 'Employment contract', p: 'We coordinate the process around your contract offer and the documents required.' },
@@ -92,6 +97,11 @@ const c = {
       { icon: 'plane', h: 'Relocation & onboarding', p: 'Help with travel, finding accommodation, registration and the first weeks in the new job.' },
       { icon: 'handshake', h: 'Direct employment', p: 'The driver is employed directly by you – no temporary agency work.' },
     ],
+    checkH2: 'What we check before we introduce a driver',
+    checks: ['C/CE driving licence – original, classes and expiry date', 'Code 95 or driver qualification card – valid until', 'Driver card for the tachograph', 'Passport and – for drivers without an EU passport – residence status and the possible route to a work permit in Germany', 'Driving experience, vehicle types and previous jobs according to CV and interview', 'Language skills – stated honestly in the profile'],
+    checkGuide: 'Checklist: which documents a haulier should check itself',
+    needH2: 'What we need from you',
+    needs: ['Kind of transport and routes (long-haul, regional or distribution)', 'Vehicle type and body (e.g. articulated, reefer, swap body)', 'Location and working hours or shift pattern', 'Gross pay or pay range and whether accommodation is provided or help with finding it', 'Number of drivers and preferred start date', 'For drivers from non-EU countries: your employment contract and the details for the Federal Employment Agency – we prepare the documents with you'],
     qualEyebrow: 'Good to know',
     qualH2: 'Driving licence, Code 95 and driver qualification card',
     qualText: [
@@ -102,7 +112,7 @@ const c = {
     procEyebrow: 'Process', procH2: 'How recruiting truck drivers works',
     steps: [
       ['Tell us what you need', 'Routes, vehicle type, location, working hours and the number of drivers.'],
-      ['Search & pre-selection', 'We search in the EU, the Western Balkans and Germany, hold first interviews and check licences and documents.'],
+      ['Search & pre-selection', 'We search in Germany, the EU and internationally where needed, hold first interviews and check licences and documents.'],
       ['Interview', 'You talk to the proposed drivers – also by video – and make your choice.'],
       ['Contract & documents', 'You issue the contract offer; we assist with applications and documents – e.g. for the approval of the Federal Employment Agency.'],
       ['Move & onboarding', 'Registration, finding a flat, licence conversion and qualification if needed – we provide organisational support.'],
@@ -117,7 +127,7 @@ const c = {
       { q: 'Can drivers start in a different role first?', a: 'Under certain conditions this is possible, for example working in the warehouse while the qualification is obtained. Whether this applies in your case is decided by the Federal Employment Agency. We assist with preparing the documents.' },
       { q: 'What experience do the drivers have?', a: 'We place drivers with professional experience. Driving experience, vehicle types and previous jobs are clarified in the interview and listed in the profile.' },
       { q: 'Who pays for licence conversion and Code 95?', a: 'The driver pays for the licence conversion and initial qualification. We organise and support the process.' },
-      { q: 'Which countries do your drivers come from?', a: 'From the EU, the Western Balkans and Germany: drivers who already live and work in an EU country with a residence permit (often with an EU licence and Code 95), citizens of Albania, Kosovo, North Macedonia, Serbia, Montenegro and Bosnia and Herzegovina, EU citizens and drivers already living in Germany.' },
+      { q: 'Which countries do your drivers come from?', a: 'From Germany, the EU and beyond: drivers who already live and work in an EU country with a residence permit (often with an EU licence and Code 95), citizens of Albania, Kosovo, North Macedonia, Serbia, Montenegro and Bosnia and Herzegovina, EU citizens and drivers already living in Germany.' },
       { q: 'Can we request several drivers at once?', a: 'Yes. Tell us how many you need and we plan the selection accordingly.' },
     ],
     euEyebrow: 'Fastest route', euH2: 'Drivers with an EU licence and Code 95 – already working in the EU',
@@ -148,6 +158,7 @@ const schema = {
           <a class="btn btn-ghost btn-lg" href={routes.kontakt[lang]}>{c.cta2}</a>
         </div>
         <ul class="chips">{c.areas.map((a) => <li><span class="chip">{a}</span></li>)}</ul>
+        <p class="driver-exit"><a class="link-arrow" href={routes.eufahrer[lang]}>{c.driverLink}</a></p>
       </div>
       <div class="media ratio-landscape hide-mobile-block">
         <Photo name="lkw-strasse" alt={c.alt} priority hideOnMobile sizes="(max-width: 760px) 1px, 50vw" />
@@ -166,6 +177,21 @@ const schema = {
             <p>{s.p}</p>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-soft">
+    <div class="container grid-2" style="align-items: start">
+      <div class="stack-lg">
+        <h2 class="h2-sm">{c.checkH2}</h2>
+        <ul class="checklist">{c.checks.map((x) => <li>{x}</li>)}</ul>
+        <a class="link-arrow" href={routes.rgCheckliste[lang]}>{c.checkGuide}</a>
+      </div>
+      <div class="stack-lg">
+        <h2 class="h2-sm">{c.needH2}</h2>
+        <ul class="checklist">{c.needs.map((x) => <li>{x}</li>)}</ul>
+        <div class="btn-row"><a class="btn btn-accent btn-lg" href="#anfrage">{c.cta}</a></div>
       </div>
     </div>
   </section>
@@ -221,7 +247,7 @@ const schema = {
     <div class="container narrow">
       <div class="section-head"><h2>{c.faqH2}</h2></div>
       <Faq items={c.faq} />
-      <p style="margin-top: 24px"><a class="link-arrow" href={routes.rgAusland[lang]}>{c.guide1}</a><br /><a class="link-arrow" href={routes.rgFuehrerschein[lang]}>{c.guide2}</a></p>
+      <p style="margin-top: 24px"><a class="link-arrow" href={routes.rgAusland[lang]}>{c.guide1}</a><br /><a class="link-arrow" href={routes.rgFuehrerschein[lang]}>{c.guide2}</a><br /><a class="link-arrow" href={routes.rgCheckliste[lang]}>{c.checkGuide}</a></p>
     </div>
   </section>
 

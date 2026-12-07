@@ -33,6 +33,13 @@ const schema = [
       <h1>{c.h1}</h1>
       <p class="lead">{c.lead}</p>
       <p class="muted"><time datetime={g.updated}>{updatedLabel}</time></p>
+      {(g.lkwCta || g.printable) && (
+        <div class="btn-row no-print">
+          {g.lkwCta && <a class="btn btn-accent btn-lg" href={`${routes.lkw[lang]}#anfrage`}>{t.ctaLkw}</a>}
+          {g.printable && <button type="button" class="btn btn-ghost btn-lg" data-print>{t.print}</button>}
+        </div>
+      )}
+      {g.lkwCta && <p class="no-print"><a class="link-arrow" href={routes.eufahrer[lang]}>{t.driverLink}</a></p>}
     </div>
   </section>
 
@@ -44,8 +51,22 @@ const schema = [
             <h2>{s.h}</h2>
             {s.p?.map((p) => <p>{p}</p>)}
             {s.list && <ul>{s.list.map((x) => <li>{x}</li>)}</ul>}
+            {s.checklist && <ul class="checklist-print">{s.checklist.map((x) => <li>{x}</li>)}</ul>}
           </section>
         ))}
+        {c.sources && (
+          <section>
+            <h2>{t.sourcesH2}</h2>
+            <ul class="sources">{c.sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.label}</a></li>)}</ul>
+            <p class="muted"><time datetime={g.updated}>{updatedLabel}</time></p>
+          </section>
+        )}
+        {g.lkwCta && (
+          <aside class="guide-cta no-print">
+            <p>{t.ctaLkwText}</p>
+            <a class="btn btn-accent" href={`${routes.lkw[lang]}#anfrage`}>{t.ctaLkw}</a>
+          </aside>
+        )}
         <p class="note">{t.note}</p>
       </article>
     </div>
@@ -58,7 +79,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section no-print">
     <div class="container grid-2" style="align-items: start">
       <div class="stack-lg">
         <h2 class="h2-sm">{t.relatedH2}</h2>
@@ -74,3 +95,7 @@ const schema = [
 
   <CtaBand lang={lang} />
 </Base>
+
+<script>
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+</script>

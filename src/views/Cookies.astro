@@ -13,11 +13,11 @@ const { lang } = Astro.props;
       {lang === 'de' ? (
         <>
           <h1>Cookie-Richtlinie</h1>
-          <p>Stand: Oktober 2026</p>
+          <p>Stand: Dezember 2026</p>
           <h2>Was sind Cookies?</h2>
           <p>Cookies sind kleine Textdateien, die beim Besuch einer Website auf Ihrem Gerät gespeichert werden. Ähnlich funktioniert der lokale Speicher („Local Storage“) Ihres Browsers.</p>
           <h2>Was wir verwenden</h2>
-          <p>Diese Website verzichtet auf Tracking-, Analyse- und Marketing-Cookies. Wir speichern ausschließlich Ihre Auswahl im Datenschutz-Hinweis, damit dieser nicht bei jedem Besuch erneut erscheint:</p>
+          <p>Ohne Ihre Einwilligung verzichtet diese Website auf Tracking-, Analyse- und Marketing-Cookies. Technisch notwendig ist nur die Speicherung Ihrer Auswahl, damit der Hinweis nicht bei jedem Besuch erneut erscheint:</p>
           <ul>
             <li><strong>Name:</strong> sion-consent-v1</li>
             <li><strong>Art:</strong> Local Storage (Browser), kein Cookie</li>
@@ -28,8 +28,16 @@ const { lang } = Astro.props;
           </ul>
           <h2>Statistik</h2>
           {analyticsActive
-            ? <p>Für eine anonyme Reichweitenmessung nutzen wir Plausible Analytics (Plausible Insights OÜ, Estland; Server in der EU). Plausible setzt keine Cookies und speichert nichts auf Ihrem Gerät; IP-Adressen werden nicht gespeichert. Wir sehen nur zusammengefasste Zahlen, z. B. wie viele Besucher eine Seite aufrufen und wie viele Bewerbungen abgeschickt werden. Details finden Sie in der Datenschutzerklärung.</p>
-            : <p>Derzeit setzen wir keine Statistik-Dienste ein. Sollten wir künftig eine datenschutzfreundliche Reichweitenmessung nutzen, wird diese Richtlinie entsprechend ergänzt.</p>}
+            ? <>
+              <p>Nur wenn Sie „Statistik“ erlauben, nutzen wir Google Analytics 4 (Google Ireland Limited) und merken uns die Herkunft Ihres Besuchs für unsere Formulare. Dabei werden gespeichert:</p>
+              <ul>
+                <li><strong>_ga</strong> – Cookie von Google Analytics, unterscheidet Browser; Laufzeit ca. 13 Monate</li>
+                <li><strong>_ga_&lt;ID&gt;</strong> – Cookie von Google Analytics, speichert den Sitzungsstatus; Laufzeit ca. 13 Monate</li>
+                <li><strong>sion-attr</strong> – Session Storage (kein Cookie): Kampagnenparameter, verweisende Domain und erste aufgerufene Seite; wird beim Schließen des Browsers gelöscht und nur mit einem abgesendeten Formular an uns übermittelt</li>
+              </ul>
+              <p>Rechtsgrundlage ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Werbefunktionen und Google-Signale sind deaktiviert. Beim Widerruf werden diese Einträge gelöscht und keine Daten mehr gesendet. Details finden Sie in der Datenschutzerklärung.</p>
+            </>
+            : <p>Derzeit setzen wir keine Statistik-Dienste ein. Sollten wir künftig eine Reichweitenmessung nutzen, geschieht das nur mit Ihrer Einwilligung, und diese Richtlinie wird entsprechend ergänzt.</p>}
           <h2>Externe Inhalte</h2>
           <p>Schriftarten werden von unserem eigenen Server geladen. Karten, Videos oder Social-Media-Plugins binden wir nicht ein. Links zu anderen Diensten werden erst aktiv, wenn Sie darauf klicken. Der KI-Chat setzt keine Cookies und überträgt erst Daten, wenn Sie ihn aktiv starten.</p>
           <h2>Auswahl ändern</h2>
@@ -39,11 +47,11 @@ const { lang } = Astro.props;
       ) : (
         <>
           <h1>Cookie policy</h1>
-          <p>Last updated: October 2026</p>
+          <p>Last updated: December 2026</p>
           <h2>What are cookies?</h2>
           <p>Cookies are small text files stored on your device when you visit a website. Your browser’s local storage works in a similar way.</p>
           <h2>What we use</h2>
-          <p>This website does not use tracking, analytics or marketing cookies. We only store your choice in the privacy notice so that it does not appear again on every visit:</p>
+          <p>Without your consent this website does not use tracking, analytics or marketing cookies. Only storing your choice is technically necessary, so that the notice does not appear again on every visit:</p>
           <ul>
             <li><strong>Name:</strong> sion-consent-v1</li>
             <li><strong>Type:</strong> local storage (browser), not a cookie</li>
@@ -54,8 +62,16 @@ const { lang } = Astro.props;
           </ul>
           <h2>Statistics</h2>
           {analyticsActive
-            ? <p>For anonymous audience measurement we use Plausible Analytics (Plausible Insights OÜ, Estonia; servers in the EU). Plausible sets no cookies and stores nothing on your device; IP addresses are not stored. We only see aggregated numbers, e.g. how many visitors open a page and how many applications are sent. Details are in the privacy policy.</p>
-            : <p>We currently do not use any analytics services. If we use privacy-friendly audience measurement in the future, we will update this policy accordingly.</p>}
+            ? <>
+              <p>Only if you allow “Statistics” do we use Google Analytics 4 (Google Ireland Limited) and remember where your visit came from for our forms. The following is stored:</p>
+              <ul>
+                <li><strong>_ga</strong> – Google Analytics cookie, distinguishes browsers; about 13 months</li>
+                <li><strong>_ga_&lt;ID&gt;</strong> – Google Analytics cookie, stores the session state; about 13 months</li>
+                <li><strong>sion-attr</strong> – session storage (not a cookie): campaign parameters, referring domain and first page opened; deleted when you close the browser and only sent to us with a submitted form</li>
+              </ul>
+              <p>The legal basis is your consent (Section 25(1) TDDDG, Art. 6(1)(a) GDPR). Advertising features and Google signals are switched off. If you withdraw consent, these entries are deleted and no more data is sent. Details are in the privacy policy.</p>
+            </>
+            : <p>We currently do not use any analytics services. If we use audience measurement in the future, it will only be with your consent and this policy will be updated accordingly.</p>}
           <h2>External content</h2>
           <p>Fonts are loaded from our own server. We do not embed maps, videos or social media plugins. Links to other services only become active when you click them. The AI chat sets no cookies and only transfers data once you actively start it.</p>
           <h2>Change your choice</h2>

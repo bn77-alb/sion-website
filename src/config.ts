@@ -21,10 +21,11 @@ export const site = {
   // Contact
   email: 'info@sionconsulting.de', // employers only
   applicationEmail: 'bewerbung@sionconsulting.de', // candidates only
-  // Web analytics: Plausible (cookieless, no consent needed). Replace [PLAUSIBLE-DOMAIN] with the site domain
-  // registered in Plausible (normally 'sionconsulting.de') to switch it on. Privacy and cookie pages update automatically.
-  // Goals to create in Plausible: "Bewerbung gesendet" and "Kontaktseite besucht".
-  analytics: { provider: 'plausible' as '' | 'ga4' | 'plausible', id: '[PLAUSIBLE-DOMAIN]' },
+  // Web analytics: Google Analytics 4, loaded only after "Statistik" consent (Basic Consent Mode).
+  // Replace [GA4-ID] with the Measurement ID of SION's GA4 web stream (looks like G-ABC123XYZ) to switch it on.
+  // Also allowed via the build variable PUBLIC_GA4_ID (used for tests). Privacy and cookie pages update automatically.
+  // Events: generate_lead, application_submit (mark both as key events in GA4), form_start, contact_click.
+  analytics: { provider: 'ga4' as '' | 'ga4', id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || '[GA4-ID]' },
   // Google Search Console: paste the verification code from Search Console here (HTML tag method).
   googleSiteVerification: '[CODE]',
 
@@ -142,4 +143,4 @@ export const sampleJobs: SampleJob[] = [
 
 /** true once a real value replaces a [PLACEHOLDER] */
 export const isSet = (v: string) => !!v && !v.startsWith('[');
-export const analyticsActive = !!site.analytics.provider && isSet(site.analytics.id);
+export const analyticsActive = site.analytics.provider === 'ga4' && /^G-[A-Z0-9]{4,}$/.test(site.analytics.id);

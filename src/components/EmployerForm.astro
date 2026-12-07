@@ -74,7 +74,7 @@ const id = (n: string) => `emp-${n}`;
         <span>{t.position} <span class="req" aria-hidden="true">*</span></span>
         <select id={id('position')} name="position" data-label={t.position} required>
           <option value="">{t.choose}</option>
-          {t.positions.filter(([v]) => variant !== 'saison' || v.startsWith('saison')).map(([v, l]) => <option value={l} selected={v === position}>{l}</option>)}
+          {t.positions.filter(([v]) => variant !== 'saison' || v.startsWith('saison')).map(([v, l]) => <option value={l} data-key={v} selected={v === position}>{l}</option>)}
         </select>
       </label>
     )}

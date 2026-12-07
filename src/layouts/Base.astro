@@ -1,6 +1,8 @@
 ---
 import headingFont from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
 import bodyFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+// 600 is used by chips and buttons above the fold; preloading it stops the hero from shifting when it arrives
+import bodyFontSemibold from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 import '@fontsource/space-grotesk/500.css';
 import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
@@ -45,7 +47,9 @@ if (page === 'home') {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: site.name, item: abs(routes.home[lang]) },
-      { '@type': 'ListItem', position: 2, name: pageName, item: canonical },
+      // Guide articles sit below the guide overview: Home > Ratgeber > Article
+      ...(page.startsWith('rg') ? [{ '@type': 'ListItem', position: 2, name: lang === 'de' ? 'Ratgeber' : 'Guides', item: abs(routes.ratgeber[lang]) }] : []),
+      { '@type': 'ListItem', position: page.startsWith('rg') ? 3 : 2, name: pageName, item: canonical },
     ],
   });
 }
@@ -63,6 +67,7 @@ const allSchema = [...(schema ? (Array.isArray(schema) ? schema : [schema]) : []
     {isSet(site.googleSiteVerification) && <meta name="google-site-verification" content={site.googleSiteVerification} />}
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFontSemibold} as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="de" href={abs(routes[page].de)} />
@@ -85,21 +90,14 @@ const allSchema = [...(schema ? (Array.isArray(schema) ? schema : [schema]) : []
     <link rel="sitemap" href="/sitemap-index.xml" />
     {allSchema.map((sc) => <script type="application/ld+json" set:html={JSON.stringify(sc)} />)}
     <script>
-      // First page of the visit: remember channel, referrer and UTM parameters for the forms
-      import { classify } from '../scripts/attribution';
-      try {
-        if (!sessionStorage.getItem('sion-attr')) {
-          const q = new URLSearchParams(location.search);
-          const utm: Record<string, string> = {};
-          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); });
-          let ref = '';
-          try { const r = new URL(document.referrer); if (r.host !== location.host) ref = r.origin; } catch { /* none */ }
-          sessionStorage.setItem('sion-attr', JSON.stringify({ ...utm, referrer: ref, landingPage: location.pathname, channel: classify(ref, utm) }));
-        }
-      } catch { /* storage blocked */ }
+      // First page of the visit: remember channel, referrer and UTM parameters for the forms (only with consent)
+      import { rememberAttribution } from '../scripts/attribution';
+      rememberAttribution();
+      document.addEventListener('sion:consent', (e) => { if ((e as CustomEvent).detail?.stats) rememberAttribution(true); });
+      import '../scripts/track';
     </script>
   </head>
-  <body>
+  <body data-page={page} data-audience={audience}>
     <a class="skip" href="#main">{ui[lang].skip}</a>
     <Header lang={lang} page={page} audience={audience} layout={layout} />
     <main id="main"><slot /></main>

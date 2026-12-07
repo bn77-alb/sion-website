@@ -6,7 +6,11 @@
 //   formType, lang, page, sentAt, website (spam trap), payload = JSON { fields, summary }
 
 import { getAttribution } from './attribution';
-import { track } from './track';
+import { track, resetFormStart } from './track';
+
+// Pre-select the position from a link such as /kontakt/?position=lkw#anfrage (service carried into the form)
+const preset = new URLSearchParams(location.search).get('position');
+if (preset) document.querySelectorAll<HTMLOptionElement>(`select[name="position"] option[data-key="${CSS.escape(preset)}"]`).forEach((o) => { o.selected = true; });
 
 document.querySelectorAll<HTMLFormElement>('[data-sion-form]').forEach((form) => {
   const status = form.querySelector<HTMLElement>('.form-status');
@@ -68,7 +72,9 @@ document.querySelectorAll<HTMLFormElement>('[data-sion-form]').forEach((form) =>
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       show(d.msgOk || '', 'ok');
-      track('generate_lead', { form: d.formType || 'employer', page: location.pathname });
+      // Counted once, only after the backend accepted the enquiry
+      track('generate_lead', { form_type: d.formType || 'employer', service: fields.position || '' });
+      resetFormStart(form);
     } catch {
       show(d.msgErr || '', 'err');
     } finally {
