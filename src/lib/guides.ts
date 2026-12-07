@@ -2,7 +2,7 @@
 // Legal facts: keep "updated" current and re-check the quota and regulations when they change.
 import type { Lang, PageKey } from '../i18n';
 
-export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste';
+export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste' | 'rgWestbalkan2027';
 type Section = { h: string; p?: string[]; list?: string[]; checklist?: string[] };
 type Content = {
   title: string; description: string; h1: string; lead: string; card: string;
@@ -13,7 +13,7 @@ type Content = {
 // lkwCta: show "CE-Fahrer anfragen" (employers) and "Als Fahrer bewerben" (drivers) in the article
 export type Guide = { key: GuideKey; icon: string; updated: string; related: PageKey[]; lkwCta?: boolean; printable?: boolean; de: Content; en: Content };
 
-export const guideKeys: GuideKey[] = ['rgCheckliste', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
+export const guideKeys: GuideKey[] = ['rgWestbalkan2027', 'rgCheckliste', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
 
 export const guideUi = {
   de: {
@@ -44,6 +44,91 @@ export const relatedLabels: Record<Lang, Partial<Record<PageKey, string>>> = {
 };
 
 export const guides: Record<GuideKey, Guide> = {
+  rgWestbalkan2027: {
+    key: 'rgWestbalkan2027', icon: 'globe', updated: '2026-12-07', related: ['westbalkan', 'lkw', 'personalvermittlung', 'saison'],
+    de: {
+      title: 'Westbalkanregelung 2027: Was Arbeitgeber jetzt tun | SION',
+      description: 'Ab 2027 soll das Kontingent der Westbalkanregelung von 50.000 auf 25.000 sinken. Was das für Ihre Personalplanung heißt und welche Wege es zusätzlich gibt.',
+      h1: 'Westbalkanregelung ab 2027: 25.000 statt 50.000 – was Arbeitgeber jetzt tun sollten',
+      lead: 'Die Bundesregierung will das Kontingent der Westbalkanregelung ab dem 1. Januar 2027 halbieren. Wer 2027 Mitarbeiter aus Albanien, Kosovo, Serbien, Nordmazedonien, Montenegro oder Bosnien und Herzegowina einstellen will, sollte früher planen als bisher und weitere Wege kennen.',
+      card: 'Kontingent 2027 halbiert: was sich ändert, was gleich bleibt und fünf Schritte für Ihre Personalplanung.',
+      sections: [
+        { h: 'Was sich ändern soll', p: [
+          'Nach dem Beschluss der Bundesregierung soll das jährliche Kontingent zum 1. Januar 2027 von 50.000 auf 25.000 erstmalige Zustimmungen der Bundesagentur für Arbeit sinken. Grundlage ist ein Entwurf zur Änderung der Beschäftigungsverordnung (Bundesrats-Drucksache 636/26).',
+          'Stand 7. Dezember 2026: Die Verordnung braucht noch die Zustimmung des Bundesrats. Er wird voraussichtlich am 18. Dezember 2026 darüber beraten. Wir aktualisieren diese Seite nach der Entscheidung.',
+          'Die Bundesagentur für Arbeit und Wirtschaftsverbände haben die Kürzung kritisiert. Das Kontingent von 50.000 war 2025 nach Medienberichten ausgeschöpft – bei der Hälfte der Plätze dürfte der Wettbewerb um Zustimmungen also zunehmen.',
+        ] },
+        { h: 'Was gleich bleibt', list: [
+          'Die Westbalkanregelung gilt für Staatsangehörige aus Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien.',
+          'Eine anerkannte Berufsausbildung ist nicht nötig – die Regelung gilt für LKW-Fahrer ebenso wie für Bau, Reinigung, Küche, Lager oder Produktion.',
+          'Nötig sind ein konkretes Arbeitsplatzangebot und die Zustimmung der Bundesagentur für Arbeit.',
+          'Zeitarbeit ist ausgeschlossen: Die Beschäftigung erfolgt direkt bei Ihrem Unternehmen.',
+        ] },
+        { h: 'Fünf Schritte für Ihre Personalplanung 2027', list: [
+          'Bedarf früh festlegen: Wie viele Mitarbeiter brauchen Sie 2027, in welchen Tätigkeiten und ab wann? Je früher das Verfahren startet, desto besser.',
+          'Arbeitsplatzangebot vollständig vorbereiten: Tätigkeit, Einsatzort, Arbeitszeit und Lohn, wie sie in Deutschland für vergleichbare Beschäftigte üblich sind. Unvollständige Unterlagen kosten Zeit.',
+          'Realistisch planen: Zwischen Arbeitsplatzangebot und Arbeitsbeginn liegen wegen Zustimmung und Visumtermin oft mehrere Monate.',
+          'Weitere Wege prüfen: Bewerber aus der EU brauchen keine Zustimmung. Für LKW-Fahrer aus Drittstaaten mit EU-Führerschein und Code 95 kommt § 24a Beschäftigungsverordnung in Betracht. Für Saisonspitzen gibt es die kontingentierte kurzzeitige Beschäftigung bis zu 8 Monaten.',
+          'Mitarbeiter halten: Wer bereits über die Westbalkanregelung bei Ihnen arbeitet, ist doppelt wertvoll. Achten Sie auf rechtzeitige Verlängerung des Aufenthaltstitels.',
+        ] },
+        { h: 'Wie SION Consulting hilft', p: [
+          'Wir suchen Bewerber aus dem Westbalkan, der EU und Drittstaaten, prüfen Erfahrung und Unterlagen und stellen Ihnen passende Kandidaten vor. Für das Verfahren bei der Bundesagentur für Arbeit und der Auslandsvertretung bereiten wir die Unterlagen mit Ihnen vor. Die Mitarbeiter werden direkt bei Ihnen angestellt; die Rechnung kommt erst nach 30 Arbeitstagen.',
+        ] },
+      ],
+      faq: [
+        { q: 'Gilt das Kontingent von 25.000 schon?', a: 'Nein, Stand 7. Dezember 2026 noch nicht. Die Bundesregierung hat die Halbierung beschlossen; die Verordnung braucht noch die Zustimmung des Bundesrats, der voraussichtlich am 18. Dezember 2026 berät. Inkrafttreten soll sie am 1. Januar 2027.' },
+        { q: 'Für welche Berufe gilt die Westbalkanregelung?', a: 'Für Beschäftigungen aller Art, ohne dass eine anerkannte Berufsausbildung nötig ist – zum Beispiel LKW-Fahrer, Bauhelfer, Reinigungskräfte, Küchenhelfer oder Lagermitarbeiter. Zeitarbeit ist ausgeschlossen.' },
+        { q: 'Welche Alternativen gibt es, wenn das Kontingent knapp wird?', a: 'Bewerber mit EU-Staatsangehörigkeit, Fachkräfte mit anerkanntem Abschluss, für LKW-Fahrer § 24a Beschäftigungsverordnung und für Saisonspitzen die kontingentierte kurzzeitige Beschäftigung. Welcher Weg passt, hängt von Tätigkeit und Bewerber ab – das klären wir vorab mit Ihnen.' },
+        { q: 'Was kostet die Vermittlung?', a: 'Sie zahlen eine einmalige Vermittlungsprämie je Mitarbeiter, ohne Anzahlung. Die Rechnung kommt erst nach 30 Arbeitstagen; scheidet der Mitarbeiter vorher aus, zahlen Sie nichts.' },
+      ],
+      sources: [
+        { label: 'Bundesrat, Drucksache 636/26: Neunte Verordnung zur Änderung der Beschäftigungsverordnung', url: 'https://dserver.bundestag.de/brd/2026/0636-26.pdf' },
+        { label: 'Land Baden-Württemberg: Pressemitteilung zur Westbalkanregelung (Beratung im Bundesrat)', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hildenbrand-fordert-erhalt-der-westbalkanregelung-und-oeffnung-fuer-ukraine' },
+        { label: '§ 26 BeschV – Beschäftigung bestimmter Staatsangehöriger', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+      ],
+    },
+    en: {
+      title: 'Western Balkans Regulation 2027: What Employers Do | SION',
+      description: 'From 2027 the Western Balkans regulation quota is to fall from 50,000 to 25,000. What this means for your staff planning and which other routes exist.',
+      h1: 'Western Balkans regulation from 2027: 25,000 instead of 50,000 – what employers should do now',
+      lead: 'The German government wants to halve the Western Balkans regulation quota from 1 January 2027. If you want to hire staff from Albania, Kosovo, Serbia, North Macedonia, Montenegro or Bosnia and Herzegovina in 2027, plan earlier than before and know the other routes.',
+      card: 'Quota halved for 2027: what changes, what stays the same and five steps for your staff planning.',
+      sections: [
+        { h: 'What is set to change', p: [
+          'Under the government decision, the annual quota is to fall from 50,000 to 25,000 first-time approvals by the Federal Employment Agency on 1 January 2027. The basis is a draft amendment to the Employment Ordinance (Bundesrat document 636/26).',
+          'As of 7 December 2026 the ordinance still needs the approval of the Bundesrat, which is expected to discuss it on 18 December 2026. We will update this page after the decision.',
+          'The Federal Employment Agency and business associations have criticised the cut. According to media reports the quota of 50,000 was used up in 2025 – with half the places, competition for approvals is likely to grow.',
+        ] },
+        { h: 'What stays the same', list: [
+          'The regulation applies to citizens of Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia.',
+          'No recognised vocational qualification is needed – it applies to truck drivers as well as construction, cleaning, kitchens, warehouses or production.',
+          'A concrete job offer and the approval of the Federal Employment Agency are required.',
+          'Temporary agency work is excluded: the employee is employed directly by your company.',
+        ] },
+        { h: 'Five steps for your 2027 staff planning', list: [
+          'Define your needs early: how many employees do you need in 2027, for which jobs and from when? The earlier the procedure starts, the better.',
+          'Prepare a complete job offer: tasks, location, working hours and pay customary in Germany for comparable employees. Incomplete documents cost time.',
+          'Plan realistically: approval and the visa appointment often mean several months between job offer and first working day.',
+          'Check other routes: EU applicants need no approval. For non-EU truck drivers with an EU licence and Code 95, Section 24a of the Employment Ordinance can apply. For seasonal peaks there is quota-based short-term employment of up to 8 months.',
+          'Keep your staff: employees already working for you under the regulation are doubly valuable. Make sure residence permits are extended in time.',
+        ] },
+        { h: 'How SION Consulting helps', p: [
+          'We find applicants from the Western Balkans, the EU and non-EU countries, check experience and documents and introduce suitable candidates. We prepare the documents for the Federal Employment Agency and the German mission abroad with you. Employees are hired directly by you; the invoice only comes after 30 working days.',
+        ] },
+      ],
+      faq: [
+        { q: 'Does the 25,000 quota already apply?', a: 'No, not as of 7 December 2026. The government has decided on the cut; the ordinance still needs the approval of the Bundesrat, expected to discuss it on 18 December 2026. It is to enter into force on 1 January 2027.' },
+        { q: 'Which jobs does the Western Balkans regulation cover?', a: 'Employment of any kind, without a recognised vocational qualification – for example truck drivers, construction helpers, cleaners, kitchen helpers or warehouse staff. Temporary agency work is excluded.' },
+        { q: 'What alternatives exist if the quota gets tight?', a: 'Applicants with EU citizenship, skilled workers with a recognised qualification, Section 24a of the Employment Ordinance for truck drivers and quota-based short-term employment for seasonal peaks. Which route fits depends on the job and the applicant – we clarify it with you in advance.' },
+        { q: 'What does recruitment cost?', a: 'You pay a one-off placement fee per employee, with no deposit. The invoice only comes after 30 working days; if the employee leaves before then, you pay nothing.' },
+      ],
+      sources: [
+        { label: 'Bundesrat document 636/26: Ninth ordinance amending the Employment Ordinance (German)', url: 'https://dserver.bundestag.de/brd/2026/0636-26.pdf' },
+        { label: 'State of Baden-Württemberg: press release on the Western Balkans regulation (German)', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hildenbrand-fordert-erhalt-der-westbalkanregelung-und-oeffnung-fuer-ukraine' },
+        { label: 'Section 26 BeschV – employment of certain nationals (German)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+      ],
+    },
+  },
   rgCheckliste: {
     key: 'rgCheckliste', icon: 'doc', updated: '2026-12-07', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true, printable: true,
     de: {
