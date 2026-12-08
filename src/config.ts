@@ -22,10 +22,10 @@ export const site = {
   email: 'info@sionconsulting.de', // employers only
   applicationEmail: 'bewerbung@sionconsulting.de', // candidates only
   // Web analytics: Google Analytics 4, loaded only after "Statistik" consent (Basic Consent Mode).
-  // Replace [GA4-ID] with the Measurement ID of SION's GA4 web stream (looks like G-ABC123XYZ) to switch it on.
+  // SION GA4 web stream "Website" (property SION Consulting Website, account info@norvia-solutions.de).
   // Also allowed via the build variable PUBLIC_GA4_ID (used for tests). Privacy and cookie pages update automatically.
   // Events: generate_lead, application_submit (mark both as key events in GA4), form_start, contact_click.
-  analytics: { provider: 'ga4' as '' | 'ga4', id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || '[GA4-ID]' },
+  analytics: { provider: 'ga4' as '' | 'ga4', id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-DSC1X8BP67' },
   // Google Search Console: paste the verification code from Search Console here (HTML tag method).
   googleSiteVerification: '[CODE]',
 
