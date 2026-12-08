@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const isPh = (v: string) => v.startsWith('[');
 ---
-<Base lang={lang} page="impressum"
+<Base lang={lang} page="impressum" noindex
   title={lang === 'de' ? 'Impressum | SION Consulting' : 'Legal notice | SION Consulting'}
   description={lang === 'de' ? 'Impressum und Anbieterkennzeichnung von SION Consulting, Tirana.' : 'Legal notice and provider information of SION Consulting, Tirana.'}>
   <section class="page-hero">
@@ -22,7 +22,7 @@ const isPh = (v: string) => v.startsWith('[');
             {site.countryDe}
           </address>
           <h3>Vertreten durch</h3>
-          <p><span class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span></p>
+          <p><span data-nosnippet class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span></p>
           <h3>Kontakt</h3>
           <p>E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />Kontaktformular: <a href="/kontakt/#anfrage">sionconsulting.de/kontakt</a></p>
           <h3>Registereintrag</h3>
@@ -48,7 +48,7 @@ const isPh = (v: string) => v.startsWith('[');
             {site.countryEn}
           </address>
           <h3>Represented by</h3>
-          <p><span class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span></p>
+          <p><span data-nosnippet class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span></p>
           <h3>Contact</h3>
           <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />Contact form: <a href="/en/contact/#anfrage">sionconsulting.de/en/contact</a></p>
           <h3>Registration</h3>

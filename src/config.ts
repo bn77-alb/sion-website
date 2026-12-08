@@ -6,7 +6,7 @@ export const site = {
 
   // Legal details (Impressum) – do not change without approval
   legalForm: '', // not shown on the site
-  representative: 'Egla Nela',
+  representative: 'Behar Nela, CEO',
   registry: 'M32405002D',
   vatId: '', // leave empty if none
   euRepresentative: '', // EU representative (Art. 27 GDPR) – section appears on the privacy page once filled in
@@ -60,14 +60,7 @@ export const testimonials: { quote: Bi; author: Bi; result?: Bi }[] = [];
 // "Ihr Ansprechpartner" on the About page. photo: file in public/images/team/, e.g. '/images/team/name.jpg'
 // { name: 'Vorname Nachname', role: { de: 'Geschäftsführung', en: 'Managing Director' }, languages: { de: 'Deutsch | Englisch', en: 'German | English' },
 //   email: 'info@sionconsulting.de', linkedin: '', photo: '' },
-export const team: { name: string; role: Bi; languages: Bi; phone?: string; phoneHref?: string; email?: string; linkedin?: string; photo?: string }[] = [
-  {
-    name: 'Egla Nela',
-    role: { de: 'Geschäftsführerin', en: 'Managing Director' },
-    languages: { de: 'Deutsch | Englisch', en: 'German | English' },
-    email: site.email,
-  },
-];
+export const team: { name: string; role: Bi; languages: Bi; phone?: string; phoneHref?: string; email?: string; linkedin?: string; photo?: string }[] = [];
 
 // ---------------------------------------------------------------------------
 // Sample jobs for drivers (shown on the EU drivers page, with JobPosting data for Google).

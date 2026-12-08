@@ -15,7 +15,7 @@ export default defineConfig({
   redirects,
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !Object.keys(redirects).some((r) => page.replace(/\/$/, '').endsWith(r)),
+      filter: (page) => !page.includes('/404') && !/\/(impressum|datenschutz|en\/legal-notice|en\/privacy-policy)\/?$/.test(page) && !Object.keys(redirects).some((r) => page.replace(/\/$/, '').endsWith(r)),
     }),
   ],
 });
