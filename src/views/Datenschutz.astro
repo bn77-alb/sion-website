@@ -9,7 +9,7 @@ const isPh = (v: string) => v.startsWith('[');
 const services = 'n8n GmbH, Novalisstraße 10, 10115 Berlin, Deutschland (Workflow-Plattform n8n Cloud – Empfang der Formulardaten und Weiterleitung per E-Mail); Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern (E-Mail-Postfach); Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (Google Workspace, Ablage von Unterlagen); Trello, ein Dienst der Atlassian-Gruppe mit Servern u. a. in den USA (Verwaltung von Anfragen). Für Übermittlungen in die USA gelten das EU-US Data Privacy Framework bzw. Standardvertragsklauseln.';
 const servicesEn = 'n8n GmbH, Novalisstraße 10, 10115 Berlin, Germany (n8n Cloud workflow platform – receiving form data and forwarding it by email); Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Cyprus (email mailbox); Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland (Google Workspace, document storage); Trello, a service of the Atlassian group with servers including in the USA (enquiry management). Transfers to the USA are based on the EU-US Data Privacy Framework or standard contractual clauses.';
 ---
-<Base lang={lang} page="datenschutz"
+<Base lang={lang} page="datenschutz" noindex
   title={lang === 'de' ? 'Datenschutzerklärung | SION Consulting' : 'Privacy policy | SION Consulting'}
   description={lang === 'de' ? 'Informationen zur Verarbeitung personenbezogener Daten auf sionconsulting.de gemäß DSGVO.' : 'Information on the processing of personal data on sionconsulting.de in accordance with the GDPR.'}>
   <section class="page-hero">
@@ -23,7 +23,7 @@ const servicesEn = 'n8n GmbH, Novalisstraße 10, 10115 Berlin, Germany (n8n Clou
           <address>
             {site.name}<br />
             {site.street}, {site.zip} {site.city}, {site.countryDe}<br />
-            Vertreten durch: <span class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span><br />
+            Vertreten durch: <span data-nosnippet class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span><br />
             E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
           </address>
 
@@ -89,7 +89,7 @@ const servicesEn = 'n8n GmbH, Novalisstraße 10, 10115 Berlin, Germany (n8n Clou
           <address>
             {site.name}<br />
             {site.street}, {site.zip} {site.city}, {site.countryEn}<br />
-            Represented by: <span class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span><br />
+            Represented by: <span data-nosnippet class:list={[{ ph: isPh(site.representative) }]}>{site.representative}</span><br />
             Email: <a href={`mailto:${site.email}`}>{site.email}</a>
           </address>
 
