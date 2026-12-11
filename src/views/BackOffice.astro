@@ -5,6 +5,7 @@ import BackOfficeForm from '../components/BackOfficeForm.astro';
 import Photo from '../components/Photo.astro';
 import { site } from '../config';
 import { type Lang } from '../i18n';
+import { serviceSchema } from '../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
@@ -79,7 +80,7 @@ const c = {
   },
 }[lang];
 ---
-<Base lang={lang} page="backoffice" title={c.title} description={c.description} stickyCta="#anfrage">
+<Base lang={lang} page="backoffice" title={c.title} description={c.description} schema={serviceSchema(lang, 'backoffice', c.h1, lang === 'de' ? 'Back-Office-Services' : 'Back-office services', c.description)} stickyCta="#anfrage">
   <section class="page-hero">
     <div class="container grid-2">
       <div class="hero-copy">

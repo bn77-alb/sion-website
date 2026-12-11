@@ -8,6 +8,8 @@ export const routes = {
   eufahrer: { de: '/lkw-fahrer-aus-der-eu/', en: '/en/truck-drivers-eu/' },
   westbalkan: { de: '/lkw-fahrer-westbalkan/', en: '/en/truck-drivers-western-balkans/' },
   kontaktFahrer: { de: '/kontakt-fuer-fahrer/', en: '/en/contact-drivers/' },
+  bus: { de: '/busfahrer/', en: '/en/bus-drivers/' },
+  rgBus: { de: '/ratgeber/busfahrer-aus-dem-ausland-einstellen/', en: '/en/guides/hiring-bus-drivers-from-abroad/' },
   paket: { de: '/paketzusteller/', en: '/en/parcel-delivery-drivers/' },
   lager: { de: '/lager-logistik/', en: '/en/warehouse-logistics/' },
   reinigung: { de: '/reinigung/', en: '/en/cleaning/' },

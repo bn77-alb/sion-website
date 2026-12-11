@@ -12,7 +12,7 @@ export const site = {
   euRepresentative: '', // EU representative (Art. 27 GDPR) – section appears on the privacy page once filled in
 
   // Official business address – used in footer, contact page, Impressum and Google data
-  street: 'Rruga Jordan Misja nr. 116',
+  street: 'Str. Jordan Misja Nr. 16',
   zip: '1001',
   city: 'Tirana',
   countryDe: 'Albanien',

@@ -8,6 +8,7 @@ import EmployerForm from '../components/EmployerForm.astro';
 import PricingBox from '../components/PricingBox.astro';
 import { routes, type Lang } from '../i18n';
 import { site } from '../config';
+import { serviceSchema } from '../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
@@ -140,11 +141,11 @@ const c = {
   },
 }[lang];
 
-const schema = {
+const schema = [serviceSchema(lang, 'lkw', c.h1, lang === 'de' ? 'Personalvermittlung LKW-Fahrer / Berufskraftfahrer' : 'Recruitment of truck drivers', c.description), {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+}];
 ---
 <Base lang={lang} page="lkw" title={c.title} description={c.description} schema={schema} stickyCta="#anfrage">
   <section class="page-hero">

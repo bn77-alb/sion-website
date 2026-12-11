@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import EmployerForm from '../components/EmployerForm.astro';
 import { routes, type Lang } from '../i18n';
 import { site } from '../config';
+import { serviceSchema } from '../lib/schema';
 import { hasPhoto } from '../lib/photos';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -114,11 +115,11 @@ const c = {
   },
 }[lang];
 
-const schema = {
+const schema = [serviceSchema(lang, 'saison', c.h1, lang === 'de' ? 'Vermittlung von Saisonkräften' : 'Recruitment of seasonal workers', c.description), {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+}];
 ---
 <Base lang={lang} page="saison" title={c.title} description={c.description} schema={schema} stickyCta="#anfrage">
   <section class="page-hero">
