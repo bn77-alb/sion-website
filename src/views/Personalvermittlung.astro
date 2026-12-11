@@ -8,6 +8,7 @@ import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import PricingBox from '../components/PricingBox.astro';
 import { routes, ui, requestHref, type Lang } from '../i18n';
+import { serviceSchema } from '../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
@@ -80,7 +81,7 @@ const c = {
   },
 }[lang];
 
-const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const schema = [serviceSchema(lang, 'personalvermittlung', c.h1, lang === 'de' ? 'Personalvermittlung' : 'Recruitment', c.description), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base lang={lang} page="personalvermittlung" title={c.title} description={c.description} schema={schema} stickyCta={requestHref(lang)}>
   <section class="page-hero">

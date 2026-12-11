@@ -1,6 +1,6 @@
 # SION Consulting
 
-> SION Consulting is a recruitment agency (Personalvermittlung) for companies in Germany. We find workers for transport, logistics, cleaning, construction, kitchens, production and back-office work and place them in direct employment with the client company – no temporary agency work (keine Arbeitnehmerüberlassung). Candidates come from Germany, the EU, the Western Balkans and non-EU countries such as India and Uzbekistan.
+> SION Consulting is a recruitment agency (Personalvermittlung) for companies in Germany. We find workers for transport (truck and bus drivers), logistics, building cleaning, construction, kitchens, production and back-office work and place them in direct employment with the client company – no temporary agency work (keine Arbeitnehmerüberlassung). Candidates come first from Germany and the EU and, where legally possible, from non-EU countries (e.g. under the Western Balkans regulation or section 24a BeschV for professional drivers).
 
 Key facts:
 - Service: recruitment into direct employment (Personalvermittlung). Not temporary staffing.
@@ -11,15 +11,16 @@ Key facts:
 - Candidates from abroad: we support documents for the Federal Employment Agency, visa procedure, arrival and onboarding. No legal advice; authorities decide.
 - Staff requests: https://www.sionconsulting.de/kontakt/#anfrage or info@sionconsulting.de
 - Job applications (candidates): bewerbung@sionconsulting.de
-- Office: Rruga Jordan Misja nr. 116, 1001 Tirana, Albania
+- Office: Str. Jordan Misja Nr. 16, 1001 Tirana, Albania
 
 ## Trades we recruit for (German pages)
 - [LKW-Fahrer / Berufskraftfahrer C/CE](https://www.sionconsulting.de/lkw-fahrer/): truck drivers with C/CE and Code 95
+- [Busfahrer](https://www.sionconsulting.de/busfahrer/): bus drivers with licence D/DE and Code 95 for public transport, coach and school transport
 - [LKW-Fahrer aus dem Westbalkan](https://www.sionconsulting.de/lkw-fahrer-westbalkan/): drivers under the Western Balkans regulation
 - [Paketzusteller](https://www.sionconsulting.de/paketzusteller/): parcel and courier drivers, licence B
 - [Lager & Logistik](https://www.sionconsulting.de/lager-logistik/): warehouse workers, order pickers, forklift drivers
-- [Reinigung](https://www.sionconsulting.de/reinigung/): cleaners for building, office, hotel and industrial cleaning
-- [Bau](https://www.sionconsulting.de/bau/): construction helpers, bricklayers, drywall installers, electricians, painters, civil engineering (Tiefbau)
+- [Reinigung / Gebäudereinigung](https://www.sionconsulting.de/reinigung/): cleaners for building cleaning companies, maintenance cleaning, facility management, hotels and industrial cleaning
+- [Bau](https://www.sionconsulting.de/bau/): construction helpers, excavator and construction machine operators (Baggerfahrer, Baumaschinenführer), bricklayers, drywall installers, electricians, painters, civil engineering (Tiefbau)
 - [Küche & Gastronomie](https://www.sionconsulting.de/kueche-gastronomie/): kitchen helpers, dishwashers, commis cooks, cooks for restaurants, hotels, canteens, catering
 - [Helfer & Produktion](https://www.sionconsulting.de/helfer-produktion/): production and assembly helpers, general workers
 - [Saisonarbeit](https://www.sionconsulting.de/saisonarbeit/): seasonal workers for up to 8 months
@@ -29,6 +30,7 @@ Key facts:
 ## English pages
 - [Recruitment](https://www.sionconsulting.de/en/recruitment/)
 - [Truck drivers](https://www.sionconsulting.de/en/truck-drivers/)
+- [Bus drivers](https://www.sionconsulting.de/en/bus-drivers/)
 - [Warehouse & logistics](https://www.sionconsulting.de/en/warehouse-logistics/)
 - [Cleaning](https://www.sionconsulting.de/en/cleaning/)
 - [Construction](https://www.sionconsulting.de/en/construction/)
@@ -37,6 +39,7 @@ Key facts:
 
 ## Guides
 - [Western Balkans regulation 2027: quota cut to 25,000 – what employers should do](https://www.sionconsulting.de/ratgeber/westbalkanregelung-2027/)
+- [Hiring bus drivers from abroad: licence D, Code 95, section 24a BeschV](https://www.sionconsulting.de/ratgeber/busfahrer-aus-dem-ausland-einstellen/)
 - [Hiring CE drivers: document checklist for hauliers](https://www.sionconsulting.de/ratgeber/ce-fahrer-einstellen-unterlagen-checkliste/)
 - [Hiring truck drivers from abroad](https://www.sionconsulting.de/ratgeber/lkw-fahrer-aus-dem-ausland-einstellen/)
 - [Licence conversion and Code 95](https://www.sionconsulting.de/ratgeber/fuehrerschein-umschreiben-code-95/)

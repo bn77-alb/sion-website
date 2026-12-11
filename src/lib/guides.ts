@@ -2,7 +2,7 @@
 // Legal facts: keep "updated" current and re-check the quota and regulations when they change.
 import type { Lang, PageKey } from '../i18n';
 
-export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste' | 'rgWestbalkan2027';
+export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste' | 'rgWestbalkan2027' | 'rgBus';
 type Section = { h: string; p?: string[]; list?: string[]; checklist?: string[] };
 type Content = {
   title: string; description: string; h1: string; lead: string; card: string;
@@ -13,21 +13,21 @@ type Content = {
 // lkwCta: show "CE-Fahrer anfragen" (employers) and "Als Fahrer bewerben" (drivers) in the article
 export type Guide = { key: GuideKey; icon: string; updated: string; related: PageKey[]; lkwCta?: boolean; printable?: boolean; de: Content; en: Content };
 
-export const guideKeys: GuideKey[] = ['rgWestbalkan2027', 'rgCheckliste', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
+export const guideKeys: GuideKey[] = ['rgWestbalkan2027', 'rgCheckliste', 'rgBus', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
 
 export const guideUi = {
   de: {
-    eyebrow: 'Ratgeber für Arbeitgeber', updated: 'Stand', sourcesH2: 'Quellen (amtliche Gesetzestexte)', print: 'Checkliste drucken', ctaLkw: 'CE-Fahrer anfragen', ctaLkwText: 'Sie suchen CE-Fahrer? Wir stellen Ihnen geprüfte Kandidaten vor – mit vollständigen Unterlagen.', driverLink: 'Sie sind LKW-Fahrer? Als Fahrer bewerben', faqH2: 'Häufige Fragen', moreH2: 'Weitere Ratgeber', relatedH2: 'Passende Leistungen',
+    eyebrow: 'Ratgeber für Arbeitgeber', updated: 'Stand', sourcesH2: 'Quellen', print: 'Checkliste drucken', ctaLkw: 'CE-Fahrer anfragen', ctaLkwText: 'Sie suchen CE-Fahrer? Wir stellen Ihnen geprüfte Kandidaten vor – mit vollständigen Unterlagen.', driverLink: 'Sie sind LKW-Fahrer? Als Fahrer bewerben', faqH2: 'Häufige Fragen', moreH2: 'Weitere Ratgeber', relatedH2: 'Passende Leistungen',
     note: 'Dieser Ratgeber gibt einen allgemeinen Überblick und ersetzt keine Rechtsberatung. Verbindlich entscheiden die zuständigen Behörden im Einzelfall.',
     indexTitle: 'Ratgeber: Personal aus dem Ausland einstellen | SION',
-    indexDescription: 'Ratgeber für Arbeitgeber: LKW-Fahrer aus dem Ausland einstellen, Führerschein und Code 95, Personalvermittlung oder Zeitarbeit – verständlich erklärt.',
+    indexDescription: 'Ratgeber für Arbeitgeber: LKW- und Busfahrer aus dem Ausland einstellen, Führerschein und Code 95, Personalvermittlung oder Zeitarbeit – verständlich erklärt.',
     indexH1: 'Ratgeber für Arbeitgeber',
     indexLead: 'Wie stellen Sie Fahrer und Mitarbeiter aus dem Ausland ein? Welche Wege gibt es, was ist mit Führerschein und Qualifikation, und worin unterscheiden sich Personalvermittlung und Zeitarbeit? Hier finden Sie die wichtigsten Antworten.',
     read: 'Ratgeber lesen',
     months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
   },
   en: {
-    eyebrow: 'Guides for employers', updated: 'Last updated', sourcesH2: 'Sources (official legal texts, in German)', print: 'Print checklist', ctaLkw: 'Request CE drivers', ctaLkwText: 'Looking for CE drivers? We introduce checked candidates – with complete documents.', driverLink: 'Are you a truck driver? Apply as a driver', faqH2: 'Frequently asked questions', moreH2: 'More guides', relatedH2: 'Related services',
+    eyebrow: 'Guides for employers', updated: 'Last updated', sourcesH2: 'Sources (in German)', print: 'Print checklist', ctaLkw: 'Request CE drivers', ctaLkwText: 'Looking for CE drivers? We introduce checked candidates – with complete documents.', driverLink: 'Are you a truck driver? Apply as a driver', faqH2: 'Frequently asked questions', moreH2: 'More guides', relatedH2: 'Related services',
     note: 'This guide gives a general overview and is not legal advice. The competent authorities make the binding decision in each individual case.',
     indexTitle: 'Guides: Hiring Staff from Abroad in Germany | SION',
     indexDescription: 'Guides for employers in Germany: hiring truck drivers from abroad, licence conversion and Code 95, recruitment versus temporary staffing – clearly explained.',
@@ -39,8 +39,8 @@ export const guideUi = {
 };
 
 export const relatedLabels: Record<Lang, Partial<Record<PageKey, string>>> = {
-  de: { lkw: 'Personalvermittlung LKW-Fahrer', westbalkan: 'LKW-Fahrer über die Westbalkanregelung', personalvermittlung: 'Personalvermittlung für Unternehmen', unternehmen: 'Zusammenarbeit und Konditionen', saison: 'Saisonarbeit' },
-  en: { lkw: 'Truck driver recruitment', westbalkan: 'Truck drivers under the Western Balkans regulation', personalvermittlung: 'Recruitment for companies', unternehmen: 'Working with us and terms', saison: 'Seasonal work' },
+  de: { bus: 'Personalvermittlung Busfahrer', lkw: 'Personalvermittlung LKW-Fahrer', westbalkan: 'LKW-Fahrer über die Westbalkanregelung', personalvermittlung: 'Personalvermittlung für Unternehmen', unternehmen: 'Zusammenarbeit und Konditionen', saison: 'Saisonarbeit' },
+  en: { bus: 'Bus driver recruitment', lkw: 'Truck driver recruitment', westbalkan: 'Truck drivers under the Western Balkans regulation', personalvermittlung: 'Recruitment for companies', unternehmen: 'Working with us and terms', saison: 'Seasonal work' },
 };
 
 export const guides: Record<GuideKey, Guide> = {
@@ -129,6 +129,112 @@ export const guides: Record<GuideKey, Guide> = {
       ],
     },
   },
+  rgBus: {
+    key: 'rgBus', icon: 'bus', updated: '2026-12-11', related: ['bus', 'lkw', 'personalvermittlung'],
+    de: {
+      title: 'Busfahrer aus dem Ausland einstellen: D-Schein & Code 95',
+      description: 'Busfahrer aus dem Ausland einstellen: Führerschein D/DE, Code 95, § 24a BeschV und Umschreibung nach Anlage 11 FeV – verständlich erklärt für Busunternehmen.',
+      h1: 'Busfahrer aus dem Ausland einstellen: Führerschein, Code 95 und Zustimmung',
+      lead: 'Busunternehmen und Verkehrsbetriebe suchen zunehmend im Ausland nach Fahrern. Ob ein Busfahrer sofort starten kann oder erst qualifiziert werden muss, hängt von drei Dingen ab: Fahrerlaubnis, Berufskraftfahrerqualifikation und Aufenthaltsrecht. Dieser Ratgeber erklärt die Wege für Arbeitgeber.',
+      card: 'Führerschein D/DE, Code 95, § 24a BeschV und Anlage 11 FeV – welche Fahrer sofort starten können und welche erst qualifiziert werden.',
+      sections: [
+        { h: 'Was ein Busfahrer in Deutschland braucht', list: [
+          'Eine in Deutschland gültige Fahrerlaubnis der Klasse D oder DE (für Kleinbusse mit bis zu 16 Fahrgastplätzen D1).',
+          'Die Berufskraftfahrerqualifikation: Grundqualifikation oder beschleunigte Grundqualifikation, nachgewiesen mit Schlüsselzahl 95 oder Fahrerqualifizierungsnachweis. Sie ist zusätzlich zum Führerschein nötig.',
+          'Weiterbildung: 35 Stunden alle fünf Jahre, damit die Qualifikation gültig bleibt.',
+          'Eine Fahrerkarte für Fahrzeuge mit digitalem Fahrtenschreiber.',
+          'Für Staatsangehörige außerhalb von EU und EWR: einen deutschen Aufenthaltstitel zur Beschäftigung (§ 19c Abs. 1 AufenthG) mit Zustimmung der Bundesagentur für Arbeit nach § 24a BeschV.',
+        ] },
+        { h: 'Fahrer aus der EU oder mit EU-Führerschein und Code 95', p: [
+          'EU- und EWR-Bürger brauchen keine Arbeitserlaubnis. Ihr Führerschein gilt in Deutschland, ebenso die in der EU erworbene Berufskraftfahrerqualifikation.',
+          'Viele Busfahrer aus Drittstaaten leben und arbeiten bereits in einem anderen EU-Land und haben dort einen EU-Führerschein und Code 95 erworben. Ein Aufenthaltstitel aus Polen, Litauen oder einem anderen EU-Land erlaubt aber keine feste Anstellung in Deutschland. Sie brauchen einen deutschen Aufenthaltstitel; die Bundesagentur für Arbeit kann nach § 24a Abs. 1 BeschV zustimmen, weil Fahrerlaubnis und Qualifikation schon vorhanden sind. Das beschleunigte Fachkräfteverfahren kann die Visumserteilung verkürzen.',
+        ] },
+        { h: 'Fahrer mit Führerschein aus einem Drittstaat', p: [
+          'Mit einem Führerschein aus einem Staat außerhalb von EU und EWR darf in Deutschland nur befristet gefahren werden; für den gewerblichen Busverkehr fehlt in der Regel die Berufskraftfahrerqualifikation. Der Führerschein muss umgeschrieben werden.',
+          'Ob die Klasse D ohne Prüfung umgeschrieben werden kann, regelt Anlage 11 der Fahrerlaubnis-Verordnung für jedes Land und jede Klasse einzeln. Steht ein Land nicht in Anlage 11, muss der Fahrer die theoretische und die praktische Prüfung in Deutschland ablegen. Die Liste wird geändert – laut IHK wurden zuletzt zum Beispiel Montenegro und die Ukraine aufgenommen. Prüfen Sie deshalb immer die aktuelle Fassung.',
+          'Eine Berufskraftfahrerqualifikation aus einem Drittstaat wird in der Regel nicht anerkannt. Dann ist die (beschleunigte) Grundqualifikation mit Prüfung bei der IHK nötig. Ausnahme Besitzstand: Wer die Fahrerlaubnis der D-Klassen schon vor dem 10. September 2008 hatte, gilt als grundqualifiziert und braucht nur die Weiterbildung.',
+        ] },
+        { h: 'Qualifizierung in Deutschland nach § 24a Abs. 2 BeschV', p: [
+          'Fehlen die EU-Fahrerlaubnis, die Grundqualifikation oder beides, kann die Bundesagentur für Arbeit der Einreise für die Qualifizierung zustimmen. Voraussetzung ist unter anderem ein konkretes Arbeitsplatzangebot als Busfahrer für die Zeit danach. Während der Qualifizierung darf die Person noch nicht als Busfahrer arbeiten.',
+          'Planen Sie für diesen Weg Fahrschule, Prüfungen, Grundqualifikation und Deutschkenntnisse ein. Er dauert deutlich länger als die Einstellung eines Fahrers, der Führerschein und Code 95 schon mitbringt.',
+        ] },
+        { h: 'So läuft die Einstellung ab', list: [
+          'Bedarf festlegen: Linienverkehr, Reiseverkehr oder Schülerverkehr, Anzahl, Einsatzort, Start, nötige Deutschkenntnisse.',
+          'Unterlagen prüfen: Führerschein mit Ausstellungsland und Klassen, Code 95 oder Fahrerqualifizierungsnachweis, Fahrerkarte, Berufserfahrung.',
+          'Weg klären: sofortige Beschäftigung (§ 24a Abs. 1 BeschV) oder Qualifizierung in Deutschland (§ 24a Abs. 2 BeschV).',
+          'Arbeitsvertrag und Zustimmung der Bundesagentur für Arbeit, danach Visum bei der deutschen Auslandsvertretung.',
+          'Nach der Einreise: Anmeldung, gegebenenfalls Umschreibung des Führerscheins, Einarbeitung auf Linien und Fahrzeugen.',
+        ] },
+        { h: 'Wie SION Consulting hilft', p: [
+          'Wir suchen Busfahrer in Deutschland, in der EU und – wo rechtlich möglich – in Drittstaaten, prüfen Führerschein und Qualifikation vor der Vorstellung und unterstützen bei Unterlagen und Terminen. Die Fahrer werden direkt bei Ihnen angestellt; verbindlich entscheiden die zuständigen Behörden.',
+        ] },
+      ],
+      faq: [
+        { q: 'Darf ein Busfahrer mit Code 95 aus Polen in Deutschland fahren?', a: 'Ja, Führerschein und Berufskraftfahrerqualifikation aus einem EU-Land gelten in Deutschland. Ist der Fahrer kein EU-Bürger, braucht er für eine feste Stelle in Deutschland zusätzlich einen deutschen Aufenthaltstitel mit Zustimmung der Bundesagentur für Arbeit.' },
+        { q: 'Gilt § 24a BeschV auch für Busfahrer?', a: 'Ja. Die Vorschrift gilt für Berufskraftfahrer im Güterkraftverkehr und im Personenverkehr mit Kraftomnibussen.' },
+        { q: 'Wie lange darf ein Busfahrer mit einem Führerschein aus einem Drittstaat fahren?', a: 'Privat darf er nach der Wohnsitznahme in Deutschland noch bis zu sechs Monate fahren. Für den gewerblichen Busverkehr braucht er in der Regel vorher die Umschreibung und die Berufskraftfahrerqualifikation.' },
+        { q: 'Kann ich Busfahrer über Zeitarbeit aus dem Ausland holen?', a: 'Für Drittstaatsangehörige, deren Beschäftigung eine Zustimmung der Bundesagentur für Arbeit braucht, ist Leiharbeit in der Regel ausgeschlossen. Der Fahrer wird direkt bei Ihnen angestellt.' },
+      ],
+      sources: [
+        { label: '§ 24a Beschäftigungsverordnung (BeschV)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__24a.html' },
+        { label: 'Anlage 11 Fahrerlaubnis-Verordnung (FeV)', url: 'https://www.gesetze-im-internet.de/fev_2010/anlage_11.html' },
+        { label: 'Make it in Germany: Berufskraftfahrer aus Drittstaaten', url: 'https://www.make-it-in-germany.com/de/unternehmen/einreise/arbeitsmarktzulassung/berufskraftfahrer' },
+        { label: 'IHK Heilbronn-Franken: Grundqualifikation von Busfahrern', url: 'https://www.ihk.de/heilbronn-franken/produktmarken/branchen/verkehr/berufskraftfahrerqualifikation/grundqualifikation-und-beschleunigte-grundqualifikation-von-busfahrern-4892842' },
+      ],
+    },
+    en: {
+      title: 'Hiring Bus Drivers from Abroad: Licence D & Code 95',
+      description: 'Hiring bus drivers from abroad in Germany: licence D/DE, Code 95, section 24a BeschV and licence conversion under Annex 11 FeV – explained for bus companies.',
+      h1: 'Hiring bus drivers from abroad: licence, Code 95 and approval',
+      lead: 'Bus companies and transport operators in Germany increasingly look abroad for drivers. Whether a bus driver can start right away or first needs qualification depends on three things: driving licence, professional driver qualification and right of residence. This guide explains the routes for employers.',
+      card: 'Licence D/DE, Code 95, section 24a BeschV and Annex 11 FeV – which drivers can start right away and which need qualification first.',
+      sections: [
+        { h: 'What a bus driver needs in Germany', list: [
+          'A driving licence of class D or DE valid in Germany (D1 for minibuses with up to 16 passenger seats).',
+          'The professional driver qualification: initial or accelerated initial qualification, shown by Code 95 or a driver qualification card. It is required in addition to the licence.',
+          'Periodic training: 35 hours every five years to keep the qualification valid.',
+          'A tachograph card for vehicles with a digital tachograph.',
+          'For nationals from outside the EU and EEA: a German residence permit for employment (section 19c(1) Residence Act) with approval of the Federal Employment Agency under section 24a BeschV.',
+        ] },
+        { h: 'Drivers from the EU or with an EU licence and Code 95', p: [
+          'EU and EEA citizens do not need a work permit. Their licence is valid in Germany, as is a professional driver qualification obtained in the EU.',
+          'Many bus drivers from non-EU countries already live and work in another EU country and obtained an EU licence and Code 95 there. A residence permit from Poland, Lithuania or another EU country does not allow permanent employment in Germany, though. They need a German residence permit; the Federal Employment Agency can approve it under section 24a(1) BeschV because licence and qualification already exist. The fast-track procedure for skilled workers can shorten the visa process.',
+        ] },
+        { h: 'Drivers with a licence from a non-EU country', p: [
+          'A licence from outside the EU and EEA may only be used in Germany for a limited time; for commercial bus transport the professional driver qualification is usually missing. The licence has to be converted.',
+          'Whether class D can be converted without a test is set out in Annex 11 of the Driving Licence Ordinance for each country and class. If a country is not listed in Annex 11, the driver has to pass the theory and practical test in Germany. The list changes – according to the IHK, Montenegro and Ukraine were recently added, for example. Always check the current version.',
+          'A professional driver qualification from a non-EU country is usually not recognised. The (accelerated) initial qualification with an IHK exam is then required. Exception for existing rights: anyone who held a D-class licence before 10 September 2008 counts as initially qualified and only needs periodic training.',
+        ] },
+        { h: 'Qualification in Germany under section 24a(2) BeschV', p: [
+          'If the EU licence, the initial qualification or both are missing, the Federal Employment Agency can approve entry for qualification. One requirement is a concrete job offer as a bus driver for the time afterwards. During the qualification phase the person may not yet work as a bus driver.',
+          'For this route, plan for driving school, exams, initial qualification and German language skills. It takes considerably longer than hiring a driver who already has the licence and Code 95.',
+        ] },
+        { h: 'How hiring works', list: [
+          'Define the need: scheduled services, coach or school transport, number, location, start, required German level.',
+          'Check documents: licence with issuing country and classes, Code 95 or driver qualification card, tachograph card, work experience.',
+          'Clarify the route: immediate employment (section 24a(1) BeschV) or qualification in Germany (section 24a(2) BeschV).',
+          'Employment contract and approval of the Federal Employment Agency, then the visa at the German mission abroad.',
+          'After arrival: registration, licence conversion if needed, induction on routes and vehicles.',
+        ] },
+        { h: 'How SION Consulting helps', p: [
+          'We look for bus drivers in Germany, in the EU and – where legally possible – in non-EU countries, check licence and qualification before introducing them and help with documents and appointments. The drivers are employed directly by you; the competent authorities make the binding decision.',
+        ] },
+      ],
+      faq: [
+        { q: 'Can a bus driver with Code 95 from Poland drive in Germany?', a: 'Yes, a licence and professional driver qualification from an EU country are valid in Germany. If the driver is not an EU citizen, a permanent job in Germany also requires a German residence permit with approval of the Federal Employment Agency.' },
+        { q: 'Does section 24a BeschV also apply to bus drivers?', a: 'Yes. It covers professional drivers in goods transport and in passenger transport by bus.' },
+        { q: 'How long may a bus driver with a non-EU licence drive?', a: 'Privately for up to six months after taking up residence in Germany. For commercial bus transport the conversion and the professional driver qualification are usually needed first.' },
+        { q: 'Can I bring bus drivers from abroad through temporary staffing?', a: 'For non-EU nationals whose employment needs approval from the Federal Employment Agency, temporary agency work is generally excluded. The driver is employed directly by you.' },
+      ],
+      sources: [
+        { label: 'Section 24a Employment Ordinance (BeschV)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__24a.html' },
+        { label: 'Annex 11 Driving Licence Ordinance (FeV)', url: 'https://www.gesetze-im-internet.de/fev_2010/anlage_11.html' },
+        { label: 'Make it in Germany: professional drivers from non-EU countries', url: 'https://www.make-it-in-germany.com/de/unternehmen/einreise/arbeitsmarktzulassung/berufskraftfahrer' },
+        { label: 'IHK Heilbronn-Franken: initial qualification of bus drivers', url: 'https://www.ihk.de/heilbronn-franken/produktmarken/branchen/verkehr/berufskraftfahrerqualifikation/grundqualifikation-und-beschleunigte-grundqualifikation-von-busfahrern-4892842' },
+      ],
+    },
+  },
+
   rgCheckliste: {
     key: 'rgCheckliste', icon: 'doc', updated: '2026-12-07', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true, printable: true,
     de: {

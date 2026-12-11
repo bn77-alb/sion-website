@@ -10,7 +10,7 @@ import EmployerForm from '../components/EmployerForm.astro';
 import { routes, type Lang } from '../i18n';
 import { site } from '../config';
 import { hasPhoto } from '../lib/photos';
-type Key = 'paket' | 'lager' | 'reinigung' | 'bau' | 'kueche' | 'helfer';
+type Key = 'paket' | 'lager' | 'reinigung' | 'bau' | 'kueche' | 'helfer' | 'bus';
 interface Props { lang: Lang; service: Key }
 const { lang, service } = Astro.props;
 
@@ -154,35 +154,76 @@ const pages = {
       ],
     },
   },
+  bus: {
+    image: 'busfahrer', icon: 'bus', focus: undefined, origins: ['de', 'eu', 'wb', 'third'],
+    guide: { key: 'rgBus', de: 'Ratgeber: Busfahrer aus dem Ausland einstellen', en: 'Guide: hiring bus drivers from abroad' },
+    alt: { de: 'Linienbus an einer Haltestelle', en: 'City bus at a bus stop' },
+    de: {
+      title: 'Busfahrer finden – Personalvermittlung Busfahrer | SION',
+      description: 'Busfahrer mit Führerschein D/DE und Code 95 für Busunternehmen und ÖPNV in ganz Deutschland. Direkte Anstellung, keine Anzahlung, Rechnung nach 30 Arbeitstagen.',
+      eyebrow: 'Personalvermittlung', h1: 'Busfahrer für Ihr Verkehrsunternehmen',
+      lead: 'Busfahrerinnen und Busfahrer mit Führerschein D oder DE und Berufskraftfahrerqualifikation (Code 95) für Linien-, Reise- und Schülerverkehr – bundesweit, aus Deutschland, der EU und darüber hinaus.',
+      serviceType: 'Personalvermittlung Busfahrer',
+      areas: ['Linienverkehr / ÖPNV', 'Reise- & Fernbusverkehr', 'Schülerverkehr', 'Werks- & Shuttleverkehr'],
+      roles: ['Busfahrer im Linienverkehr (ÖPNV)', 'Reisebusfahrer', 'Fernbusfahrer', 'Busfahrer für Schüler- und Werksverkehr', 'Fahrer für Kleinbusse (Klasse D1) – je nach Verfügbarkeit'],
+      req: ['Führerschein Klasse D oder DE – aus der EU/dem EWR oder in Deutschland umschreibbar', 'Berufskraftfahrerqualifikation (Schlüsselzahl 95 oder Fahrerqualifizierungsnachweis) und Fahrerkarte', 'Erfahrung im Personenverkehr – Jahre und Einsatzart stehen im Profil', 'Deutschkenntnisse je nach Kandidat – im Linienverkehr mit Fahrgastkontakt besonders wichtig; wir nennen sie Ihnen ehrlich vorab'],
+      faq: [
+        { q: 'Welche Unterlagen braucht ein Busfahrer für den Einsatz in Deutschland?', a: 'Eine gültige Fahrerlaubnis der Klasse D oder DE (für Kleinbusse D1), die Berufskraftfahrerqualifikation mit Schlüsselzahl 95 oder Fahrerqualifizierungsnachweis und eine Fahrerkarte für Fahrzeuge mit digitalem Fahrtenschreiber. Die Qualifikation muss alle fünf Jahre mit 35 Stunden Weiterbildung erneuert werden. Wir prüfen die Unterlagen, bevor wir Ihnen einen Kandidaten vorstellen.' },
+        { q: 'Dürfen Busfahrer aus Drittstaaten in Deutschland arbeiten?', a: 'Ja. § 24a der Beschäftigungsverordnung gilt ausdrücklich auch für den Personenverkehr mit Kraftomnibussen. Hat der Fahrer bereits eine EU-Fahrerlaubnis und die EU-Grundqualifikation, kann die Bundesagentur für Arbeit der Beschäftigung zustimmen. Fehlt beides oder eines davon, ist eine Zustimmung für die Qualifizierung in Deutschland möglich – in dieser Zeit darf er noch nicht als Busfahrer arbeiten.' },
+        { q: 'Wird ein ausländischer Busführerschein anerkannt?', a: 'Ein Führerschein aus der EU oder dem EWR gilt in Deutschland. Bei Führerscheinen aus Drittstaaten entscheidet Anlage 11 der Fahrerlaubnis-Verordnung, ob die Klasse D ohne Prüfung umgeschrieben werden kann; sonst muss der Fahrer die Prüfungen ablegen. Eine Berufskraftfahrerqualifikation aus einem Drittstaat wird in der Regel nicht anerkannt – dann ist die (beschleunigte) Grundqualifikation in der EU nötig.' },
+        'speed:Busfahrer', 'cost', 'direct',
+      ],
+    },
+    en: {
+      title: 'Bus Driver Recruitment in Germany | SION Consulting',
+      description: 'Bus drivers with licence D/DE and Code 95 for bus companies and public transport across Germany. Direct employment, no deposit, invoice after 30 working days.',
+      eyebrow: 'Recruitment', h1: 'Bus drivers for your transport company',
+      lead: 'Bus drivers with a class D or DE licence and the professional driver qualification (Code 95) for scheduled, coach and school transport – nationwide, from Germany, the EU and beyond.',
+      serviceType: 'Recruitment of bus drivers',
+      areas: ['Scheduled services / public transport', 'Coach & long-distance bus', 'School transport', 'Shuttle & works transport'],
+      roles: ['Bus drivers for scheduled public transport', 'Coach drivers', 'Long-distance bus drivers', 'Bus drivers for school and works transport', 'Minibus drivers (class D1) – depending on availability'],
+      req: ['Driving licence class D or DE – from the EU/EEA or convertible in Germany', 'Professional driver qualification (Code 95 or driver qualification card) and tachograph card', 'Experience in passenger transport – years and type of work are stated in the profile', 'German skills vary by candidate – especially important in scheduled services with passenger contact; we tell you honestly in advance'],
+      faq: [
+        { q: 'Which documents does a bus driver need to work in Germany?', a: 'A valid class D or DE licence (D1 for minibuses), the professional driver qualification with Code 95 or a driver qualification card, and a tachograph card for vehicles with a digital tachograph. The qualification must be renewed every five years with 35 hours of periodic training. We check the documents before we introduce a candidate.' },
+        { q: 'Can bus drivers from non-EU countries work in Germany?', a: 'Yes. Section 24a of the Employment Ordinance (BeschV) expressly covers passenger transport by bus. If the driver already holds an EU licence and the EU initial qualification, the Federal Employment Agency can approve the employment. If one or both are missing, approval is possible for qualification in Germany – during that time the person may not yet work as a bus driver.' },
+        { q: 'Is a foreign bus licence recognised?', a: 'A licence from the EU or EEA is valid in Germany. For licences from non-EU countries, Annex 11 of the Driving Licence Ordinance decides whether class D can be converted without a test; otherwise the driver has to pass the tests. A professional driver qualification from a non-EU country is usually not recognised – then the (accelerated) initial qualification in the EU is required.' },
+        'speed:bus drivers', 'cost', 'direct',
+      ],
+    },
+  },
   reinigung: {
     image: 'reinigung', icon: 'sparkle', focus: undefined, origins: ['de', 'eu', 'wb', 'third'],
     alt: { de: 'Reinigungskraft reinigt einen Büroschreibtisch', en: 'Cleaner cleaning an office desk' },
     de: {
-      title: 'Reinigungskräfte vermitteln | SION Consulting',
-      description: 'Reinigungskräfte für Gebäude-, Büro-, Unterhalts- und Hotelreinigung in ganz Deutschland. Keine Anzahlung, Rechnung erst nach 30 Arbeitstagen.',
-      eyebrow: 'Personalvermittlung', h1: 'Reinigungskräfte für Ihr Unternehmen',
-      lead: 'Zuverlässiges Reinigungspersonal für Gebäudereinigungen, Hotels und Unternehmen – bundesweit, aus Deutschland, der EU und – wo rechtlich möglich – aus Drittstaaten.',
+      title: 'Reinigungskräfte & Gebäudereiniger vermitteln | SION',
+      description: 'Reinigungskräfte für Gebäudereinigung, Unterhaltsreinigung, Facility Management und Hotels in ganz Deutschland. Keine Anzahlung, Rechnung nach 30 Arbeitstagen.',
+      eyebrow: 'Personalvermittlung', h1: 'Reinigungskräfte für Gebäudereinigung und Facility Management',
+      lead: 'Zuverlässiges Reinigungspersonal für Gebäudereinigungsunternehmen, Facility-Management-Dienstleister, Hotels und Unternehmen – bundesweit, aus Deutschland, der EU und – wo rechtlich möglich – aus Drittstaaten.',
       serviceType: 'Personalvermittlung Reinigungskräfte',
-      areas: ['Büroreinigung', 'Unterhaltsreinigung', 'Objektreinigung', 'Hotels & Gastronomie'],
-      roles: ['Reinigungskräfte für Büro- und Unterhaltsreinigung', 'Gebäudereiniger', 'Zimmermädchen und Roomboys für Hotels', 'Reinigungskräfte für Industrie- und Objektreinigung', 'Vorarbeiter Reinigung – je nach Verfügbarkeit'],
+      areas: ['Unterhaltsreinigung', 'Büro- & Objektreinigung', 'Industriereinigung', 'Facility Management', 'Hotels & Gastronomie'],
+      roles: ['Reinigungskräfte für Büro- und Unterhaltsreinigung', 'Gebäudereiniger', 'Zimmermädchen und Roomboys für Hotels', 'Reinigungskräfte für Industrie- und Objektreinigung', 'Mitarbeiter für Facility-Services in der Objektbetreuung', 'Vorarbeiter Reinigung – je nach Verfügbarkeit'],
       req: ['Erfahrung in der Reinigung – je nach Kandidat', 'Sorgfalt und Zuverlässigkeit', 'Flexible Arbeitszeiten nach Absprache, auch früh morgens oder abends', 'Deutschkenntnisse je nach Kandidat – wir nennen sie Ihnen ehrlich vorab'],
       faq: [
         { q: 'Vermitteln Sie Reinigungskräfte an Gebäudereinigungsfirmen?', a: 'Ja. Wir vermitteln an Gebäudereinigungen, Hotels und Unternehmen mit eigenem Reinigungspersonal – in Vollzeit oder Teilzeit, je nach Ihrem Bedarf.' },
+        { q: 'Arbeiten Sie auch mit Facility-Management-Unternehmen?', a: 'Ja. Wir suchen Reinigungspersonal für die Objekte Ihrer Kunden – auch für mehrere Standorte und Schichten. Nennen Sie uns Objektart, Einsatzzeiten und Anzahl, dann sagen wir Ihnen, wie viele Kandidaten realistisch sind und ab wann.' },
+        { q: 'Was gilt bei der Vergütung in der Gebäudereinigung?', a: 'Für das Gebäudereiniger-Handwerk gelten allgemeinverbindliche Tarifverträge mit Branchenmindestlöhnen. Die Vergütung legen Sie im Arbeitsvertrag fest; wir nennen selbst keine Gehälter und weisen die Kandidaten auf die Bedingungen hin.' },
         { q: 'Können die Reinigungskräfte auch früh morgens oder abends arbeiten?', a: 'Ja, nach Absprache. Nennen Sie uns die Einsatzzeiten und Objekte – wir stellen nur Kandidaten vor, die dazu passen.' },
         'speed:Reinigungskräfte', 'abroad', 'cost', 'direct',
       ],
     },
     en: {
-      title: 'Cleaning Staff Recruitment | SION Consulting',
-      description: 'Cleaning staff for building, office, maintenance and hotel cleaning across Germany. No deposit, invoice only after 30 working days.',
-      eyebrow: 'Recruitment', h1: 'Cleaning staff for your company',
-      lead: 'Reliable cleaning staff for cleaning companies, hotels and businesses – nationwide, from Germany, the EU and – where legally possible – non-EU countries.',
+      title: 'Cleaning Staff & Building Cleaners Recruitment | SION',
+      description: 'Cleaning staff for building cleaning companies, maintenance cleaning, facility management and hotels across Germany. No deposit, invoice after 30 working days.',
+      eyebrow: 'Recruitment', h1: 'Cleaning staff for building cleaning and facility management',
+      lead: 'Reliable cleaning staff for building cleaning companies, facility management providers, hotels and businesses – nationwide, from Germany, the EU and – where legally possible – non-EU countries.',
       serviceType: 'Recruitment of cleaning staff',
-      areas: ['Office cleaning', 'Maintenance cleaning', 'Commercial cleaning', 'Hotels & hospitality'],
-      roles: ['Cleaners for office and maintenance cleaning', 'Building cleaners', 'Room attendants for hotels', 'Cleaners for industrial and commercial cleaning', 'Cleaning supervisors – depending on availability'],
+      areas: ['Maintenance cleaning', 'Office & commercial cleaning', 'Industrial cleaning', 'Facility management', 'Hotels & hospitality'],
+      roles: ['Cleaners for office and maintenance cleaning', 'Building cleaners', 'Room attendants for hotels', 'Cleaners for industrial and commercial cleaning', 'Facility services staff for building management', 'Cleaning supervisors – depending on availability'],
       req: ['Experience in cleaning – depending on the candidate', 'Care and reliability', 'Flexible working hours as agreed, including early mornings or evenings', 'German skills vary by candidate – we tell you honestly in advance'],
       faq: [
         { q: 'Do you place cleaning staff with cleaning companies?', a: 'Yes. We recruit for cleaning companies, hotels and businesses with their own cleaning staff – full-time or part-time, depending on your needs.' },
+        { q: 'Do you work with facility management companies?', a: 'Yes. We find cleaning staff for your clients\' sites – including several locations and shifts. Tell us the type of site, working hours and number, and we tell you how many candidates are realistic and from when.' },
+        { q: 'What applies to pay in building cleaning?', a: 'In the German building cleaning trade, generally binding collective agreements with sector minimum wages apply. You set the pay in the employment contract; we do not quote salaries ourselves and inform candidates about the conditions.' },
         { q: 'Can the cleaners work early mornings or evenings?', a: 'Yes, as agreed. Tell us the working hours and sites – we only introduce candidates who fit.' },
         'speed:cleaning staff', 'abroad', 'cost', 'direct',
       ],
@@ -192,16 +233,17 @@ const pages = {
     image: 'bau', icon: 'helmet', focus: undefined, origins: ['de', 'eu', 'wb', 'third'],
     alt: { de: 'Bauarbeiter auf einer Baustelle', en: 'Construction workers on a building site' },
     de: {
-      title: 'Bauhelfer & Bauarbeiter vermitteln | SION Consulting',
-      description: 'Bauhelfer, Maurer, Trockenbauer, Elektriker, Maler und Tiefbauer für Bauunternehmen in ganz Deutschland. Direkte Anstellung, keine Anzahlung.',
+      title: 'Bauhelfer, Baggerfahrer & Bauarbeiter vermitteln | SION',
+      description: 'Bauhelfer, Baggerfahrer, Baumaschinenführer, Maurer, Trockenbauer, Elektriker und Tiefbauer für Bauunternehmen in ganz Deutschland. Direkte Anstellung.',
       eyebrow: 'Personalvermittlung', h1: 'Bauarbeiter und Bauhelfer für Ihr Unternehmen',
       lead: 'Fachkräfte und Helfer für Hochbau, Tiefbau und Ausbau – direkt bei Ihnen angestellt, bundesweit, aus Deutschland, der EU und – wo rechtlich möglich – aus Drittstaaten.',
       serviceType: 'Personalvermittlung Bau',
-      areas: ['Hochbau', 'Tiefbau', 'Trockenbau & Ausbau', 'Elektro', 'Malerarbeiten'],
-      roles: ['Bauhelfer', 'Maurer', 'Trockenbauer', 'Elektriker', 'Maler und Lackierer', 'Tiefbauer und Helfer im Tiefbau'],
+      areas: ['Hochbau', 'Tiefbau', 'Erdbau & Baumaschinen', 'Trockenbau & Ausbau', 'Elektro', 'Malerarbeiten'],
+      roles: ['Bauhelfer', 'Baggerfahrer und Baumaschinenführer (Bagger, Radlader, Walze)', 'Maurer', 'Trockenbauer', 'Elektriker', 'Maler und Lackierer', 'Tiefbauer und Helfer im Tiefbau'],
       req: ['Erfahrung auf dem Bau – Tätigkeiten und Jahre nennen wir im Profil', 'Für Fachkräfte: Berufsabschluss oder nachweisbare Berufserfahrung – ob eine Anerkennung nötig ist, prüfen wir vorab', 'Körperliche Belastbarkeit und Arbeit im Freien', 'Deutschkenntnisse je nach Kandidat – wir nennen sie Ihnen ehrlich vorab'],
       faq: [
         { q: 'Welche Bauberufe vermitteln Sie?', a: 'Bauhelfer, Maurer, Trockenbauer, Elektriker, Maler sowie Tiefbauer und Helfer im Tiefbau. Brauchen Sie einen anderen Beruf, fragen Sie uns – wir sagen Ihnen ehrlich, ob wir passende Kandidaten haben.' },
+        { q: 'Vermitteln Sie Baggerfahrer und Baumaschinenführer?', a: 'Ja – Fahrer für Bagger, Radlader, Walzen und andere Erdbaumaschinen mit nachweisbarer Erfahrung. Im Profil nennen wir Maschinentypen, Jahre und vorhandene Nachweise. Erdbaumaschinen dürfen nur geeignete, unterwiesene und vom Unternehmen schriftlich beauftragte Personen führen; für Fahrten auf öffentlichen Straßen kann zusätzlich eine passende Fahrerlaubnis nötig sein.' },
         { q: 'Können Sie mehrere Bauarbeiter für ein Projekt vermitteln?', a: 'Ja. Nennen Sie uns Anzahl, Gewerk, Einsatzort und Zeitraum. Wir sagen Ihnen vorab, wie viele Kandidaten realistisch sind und ab wann.' },
         { q: 'Werden die Bauarbeiter überlassen oder bei uns angestellt?', a: 'Die Mitarbeiter werden direkt bei Ihnen angestellt. Wir sind keine Zeitarbeitsfirma und überlassen keine Arbeitnehmer.' },
         { q: 'Haben die Fachkräfte einen anerkannten Abschluss?', a: 'Das ist je nach Kandidat unterschiedlich. Für Fachkräfte wie Elektriker oder Maurer aus dem Ausland kann eine Anerkennung des Berufsabschlusses nötig sein. Wir prüfen Abschluss und Erfahrung vorab und unterstützen bei den Unterlagen.' },
@@ -209,16 +251,17 @@ const pages = {
       ],
     },
     en: {
-      title: 'Construction Workers & Helpers Recruitment | SION',
-      description: 'Construction helpers, bricklayers, drywall installers, electricians, painters and civil engineering workers for companies across Germany. Direct employment.',
+      title: 'Construction Workers & Machine Operators | SION',
+      description: 'Construction helpers, excavator and construction machine operators, bricklayers, drywall installers, electricians and civil engineering workers across Germany.',
       eyebrow: 'Recruitment', h1: 'Construction workers and helpers for your company',
       lead: 'Skilled workers and helpers for building construction, civil engineering and interior finishing – employed directly by you, nationwide, from Germany, the EU and – where legally possible – non-EU countries.',
       serviceType: 'Recruitment of construction workers',
-      areas: ['Building construction', 'Civil engineering', 'Drywall & interior finishing', 'Electrical', 'Painting'],
-      roles: ['Construction helpers', 'Bricklayers', 'Drywall installers', 'Electricians', 'Painters and decorators', 'Civil engineering workers and helpers'],
+      areas: ['Building construction', 'Civil engineering', 'Earthworks & machinery', 'Drywall & interior finishing', 'Electrical', 'Painting'],
+      roles: ['Construction helpers', 'Excavator and construction machine operators (excavator, wheel loader, roller)', 'Bricklayers', 'Drywall installers', 'Electricians', 'Painters and decorators', 'Civil engineering workers and helpers'],
       req: ['Experience in construction – tasks and years are stated in the profile', 'For skilled workers: vocational qualification or proven work experience – we check in advance whether recognition is needed', 'Physical fitness and outdoor work', 'German skills vary by candidate – we tell you honestly in advance'],
       faq: [
         { q: 'Which construction jobs do you recruit for?', a: 'Construction helpers, bricklayers, drywall installers, electricians, painters and civil engineering workers and helpers. If you need another trade, ask us – we will tell you honestly whether we have suitable candidates.' },
+        { q: 'Do you recruit excavator and construction machine operators?', a: 'Yes – operators for excavators, wheel loaders, rollers and other earthmoving machines with proven experience. The profile states machine types, years and existing certificates. Earthmoving machines may only be operated by suitable, instructed persons authorised in writing by the company; driving on public roads may also require a suitable driving licence.' },
         { q: 'Can you place several construction workers for one project?', a: 'Yes. Tell us the number, trade, location and period. We tell you in advance how many candidates are realistic and from when.' },
         { q: 'Are the workers leased or employed by us?', a: 'The workers are employed directly by you. We are not a temporary staffing agency and do not lease workers.' },
         { q: 'Do the skilled workers have a recognised qualification?', a: 'This differs by candidate. For skilled workers from abroad, such as electricians or bricklayers, recognition of the qualification may be required. We check qualifications and experience in advance and help with the documents.' },
@@ -305,17 +348,17 @@ const faq = p.faq.map((f) => {
   return shared[f as 'cost' | 'direct' | 'region' | 'abroad'];
 });
 const origins = page.origins.map((k) => common.origins[k as keyof typeof common.origins]);
-const others = (['lkw', 'paket', 'lager', 'reinigung', 'bau', 'kueche', 'helfer', 'saison', 'backoffice'] as const).filter((k) => k !== service);
+const others = (['lkw', 'bus', 'paket', 'lager', 'reinigung', 'bau', 'kueche', 'helfer', 'saison', 'backoffice'] as const).filter((k) => k !== service);
 const otherLabels = {
-  de: { lkw: 'LKW-Fahrer', paket: 'Paketzusteller', lager: 'Lager & Logistik', reinigung: 'Reinigung', bau: 'Bau', kueche: 'Küche & Gastronomie', helfer: 'Helfer & Produktion', saison: 'Saisonarbeit', backoffice: 'Back Office' },
-  en: { lkw: 'Truck drivers', paket: 'Parcel delivery', lager: 'Warehouse & logistics', reinigung: 'Cleaning', bau: 'Construction', kueche: 'Kitchen & hospitality', helfer: 'Helpers & production', saison: 'Seasonal work', backoffice: 'Back office' },
+  de: { lkw: 'LKW-Fahrer', bus: 'Busfahrer', paket: 'Paketzusteller', lager: 'Lager & Logistik', reinigung: 'Reinigung', bau: 'Bau', kueche: 'Küche & Gastronomie', helfer: 'Helfer & Produktion', saison: 'Saisonarbeit', backoffice: 'Back Office' },
+  en: { lkw: 'Truck drivers', bus: 'Bus drivers', paket: 'Parcel delivery', lager: 'Warehouse & logistics', reinigung: 'Cleaning', bau: 'Construction', kueche: 'Kitchen & hospitality', helfer: 'Helpers & production', saison: 'Seasonal work', backoffice: 'Back office' },
 }[lang];
 const url = new URL(routes[service][lang], site.url).href;
 const schema = [
   {
     '@context': 'https://schema.org', '@type': 'Service',
     name: p.h1, serviceType: p.serviceType, description: p.description, url, inLanguage: lang,
-    provider: { '@type': 'EmploymentAgency', name: site.name, url: `${site.url}/`, email: site.email, logo: `${site.url}/icon-512.png` },
+    provider: { '@type': 'EmploymentAgency', '@id': `${site.url}/#organization`, name: site.name, url: `${site.url}/`, email: site.email, logo: `${site.url}/icon-512.png` },
     areaServed: { '@type': 'Country', name: common.area },
     audience: { '@type': 'BusinessAudience', name: lang === 'de' ? 'Unternehmen in Deutschland' : 'Companies in Germany' },
     ...(p.roles.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: common.rolesH2, itemListElement: p.roles.map((r) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: r } })) } } : {}),
@@ -403,6 +446,7 @@ const schema = [
     <div class="container narrow">
       <div class="section-head"><h2>{common.faqH2}</h2></div>
       <Faq items={faq} />
+      {(page as any).guide && <p style="margin-top: 24px"><a class="link-arrow" href={routes[(page as any).guide.key as 'rgBus'][lang]}>{(page as any).guide[lang]}</a></p>}
       <h2 class="h2-sm" style="margin-top: 40px">{common.other}</h2>
       <ul class="chips">{others.map((k) => <li><a class="chip" href={routes[k][lang]}>{otherLabels[k]}</a></li>)}</ul>
     </div>
