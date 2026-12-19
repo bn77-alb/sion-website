@@ -2,7 +2,7 @@
 // Legal facts: keep "updated" current and re-check the quota and regulations when they change.
 import type { Lang, PageKey } from '../i18n';
 
-export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste' | 'rgWestbalkan2027' | 'rgBus';
+export type GuideKey = 'rgAusland' | 'rgFuehrerschein' | 'rgVermittlung' | 'rgCheckliste' | 'rgWestbalkan2027' | 'rgBus' | 'rgReinigung' | 'rgBaumaschinen';
 type Section = { h: string; p?: string[]; list?: string[]; checklist?: string[] };
 type Content = {
   title: string; description: string; h1: string; lead: string; card: string;
@@ -13,7 +13,7 @@ type Content = {
 // lkwCta: show "CE-Fahrer anfragen" (employers) and "Als Fahrer bewerben" (drivers) in the article
 export type Guide = { key: GuideKey; icon: string; updated: string; related: PageKey[]; lkwCta?: boolean; printable?: boolean; de: Content; en: Content };
 
-export const guideKeys: GuideKey[] = ['rgWestbalkan2027', 'rgCheckliste', 'rgBus', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
+export const guideKeys: GuideKey[] = ['rgWestbalkan2027', 'rgCheckliste', 'rgBus', 'rgReinigung', 'rgBaumaschinen', 'rgAusland', 'rgFuehrerschein', 'rgVermittlung'];
 
 export const guideUi = {
   de: {
@@ -39,8 +39,8 @@ export const guideUi = {
 };
 
 export const relatedLabels: Record<Lang, Partial<Record<PageKey, string>>> = {
-  de: { bus: 'Personalvermittlung Busfahrer', lkw: 'Personalvermittlung LKW-Fahrer', westbalkan: 'LKW-Fahrer über die Westbalkanregelung', personalvermittlung: 'Personalvermittlung für Unternehmen', unternehmen: 'Zusammenarbeit und Konditionen', saison: 'Saisonarbeit' },
-  en: { bus: 'Bus driver recruitment', lkw: 'Truck driver recruitment', westbalkan: 'Truck drivers under the Western Balkans regulation', personalvermittlung: 'Recruitment for companies', unternehmen: 'Working with us and terms', saison: 'Seasonal work' },
+  de: { reinigung: 'Personalvermittlung Reinigungskräfte', bau: 'Personalvermittlung Bau', bus: 'Personalvermittlung Busfahrer', lkw: 'Personalvermittlung LKW-Fahrer', westbalkan: 'LKW-Fahrer über die Westbalkanregelung', personalvermittlung: 'Personalvermittlung für Unternehmen', unternehmen: 'Zusammenarbeit und Konditionen', saison: 'Saisonarbeit' },
+  en: { reinigung: 'Cleaning staff recruitment', bau: 'Construction recruitment', bus: 'Bus driver recruitment', lkw: 'Truck driver recruitment', westbalkan: 'Truck drivers under the Western Balkans regulation', personalvermittlung: 'Recruitment for companies', unternehmen: 'Working with us and terms', saison: 'Seasonal work' },
 };
 
 export const guides: Record<GuideKey, Guide> = {
@@ -239,6 +239,208 @@ export const guides: Record<GuideKey, Guide> = {
     },
   },
 
+  rgReinigung: {
+    key: 'rgReinigung', icon: 'sparkle', updated: '2026-12-19', related: ['reinigung', 'saison', 'personalvermittlung'],
+    de: {
+      title: 'Reinigungskräfte finden: Personal für Gebäudereinigung',
+      description: 'Reinigungskräfte für Gebäudereinigung und Facility Management finden: wo Personal herkommt, was im Angebot stehen sollte, Tarif und wie die Vermittlung abläuft.',
+      h1: 'Reinigungskräfte finden: so gewinnen Gebäudereinigungen und Facility-Dienstleister Personal',
+      lead: 'Die Gebäudereinigung ist das beschäftigungsstärkste Handwerk in Deutschland – und viele Betriebe suchen ständig Personal für Unterhalts-, Büro- und Objektreinigung. Dieser Ratgeber zeigt, wo Sie Reinigungskräfte finden, was ein gutes Stellenangebot enthält und welche Regeln Sie beachten sollten.',
+      card: 'Wo Reinigungspersonal herkommt, was ins Angebot gehört, Tarif und Einarbeitung – für Gebäudereinigungen und Facility Management.',
+      sections: [
+        { h: 'Warum Reinigungspersonal so schwer zu finden ist', p: [
+          'Reinigungsarbeit findet oft früh morgens, abends oder am Wochenende statt, häufig in Teilzeit und an wechselnden Objekten. Viele Bewerber suchen dagegen feste Zeiten und einen festen Einsatzort. Dazu kommt eine hohe Fluktuation: Wer neu eingestellt wird, muss oft schnell ersetzt werden.',
+          'Gute Chancen haben Betriebe, die klare Einsatzzeiten, einen planbaren Einsatzort und – wo möglich – Vollzeit oder feste Teams anbieten. Für Bewerber aus dem Ausland zählen außerdem Hilfe bei der Wohnungssuche und ein fester Ansprechpartner in den ersten Wochen.',
+        ] },
+        { h: 'Woher Sie Reinigungskräfte bekommen', list: [
+          'Bewerber, die bereits in Deutschland leben und arbeiten dürfen – auch Arbeitgeberwechsler.',
+          'Bürger aus EU- und EWR-Staaten: Sie brauchen keine Arbeitserlaubnis und können sofort starten.',
+          'Staatsangehörige aus Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien über die Westbalkanregelung – mit Kontingent und meist mehreren Monaten Vorlauf.',
+          'Saisonkräfte für Spitzen (z. B. Hotels) über die kontingentierte kurzzeitige Beschäftigung bis zu 8 Monaten, wenn Ihr Betrieb tarifgebunden ist.',
+          'Zeitarbeit ist für Drittstaatsangehörige, deren Beschäftigung eine Zustimmung der Bundesagentur für Arbeit braucht, in der Regel ausgeschlossen – die Anstellung erfolgt direkt bei Ihnen.',
+        ] },
+        { h: 'Was in ein gutes Stellenangebot gehört', list: [
+          'Objektart und Tätigkeiten: Unterhaltsreinigung, Büro, Praxis, Industrie, Glas oder Sonderreinigung.',
+          'Einsatzzeiten und Wochenstunden – ehrlich, auch wenn es früh oder spät ist.',
+          'Einsatzort oder Einsatzgebiet und ob ein Führerschein oder Fahrzeug nötig ist.',
+          'Lohngruppe nach Tarif und Zuschläge.',
+          'Einarbeitung, Arbeitskleidung und wer der Ansprechpartner vor Ort ist.',
+        ] },
+        { h: 'Tarif und Branchenmindestlohn', p: [
+          'Im Gebäudereiniger-Handwerk gelten allgemeinverbindliche Tarifverträge. Der Branchenmindestlohn liegt über dem gesetzlichen Mindestlohn und gilt für alle gewerblich Beschäftigten in der Gebäudereinigung, unabhängig von der Tarifbindung des Betriebs.',
+          'Der Mindestlohn-Tarifvertrag läuft Ende 2026 aus; die Tarifparteien verhandeln über die Löhne ab 2027. Prüfen Sie deshalb vor jedem Angebot die aktuelle Lohngruppe. Bei Einstellungen aus dem Ausland prüft die Bundesagentur für Arbeit außerdem, ob die Bedingungen mit vergleichbaren inländischen Beschäftigten übereinstimmen.',
+        ] },
+        { h: 'Einarbeitung und Bindung', list: [
+          'Unterweisung zu Reinigungsmitteln, Gefahrstoffen und Arbeitsschutz vor dem ersten Einsatz.',
+          'Ein fester Ansprechpartner in den ersten Wochen – besonders für Kräfte, die neu in Deutschland sind.',
+          'Einfache, schriftliche Objektpläne; bei Bedarf in einfachem Deutsch oder Englisch.',
+          'Möglichst feste Teams und Objekte: Das senkt die Fluktuation spürbar.',
+        ] },
+        { h: 'Wie SION Consulting hilft', p: [
+          'Wir suchen Reinigungskräfte in Deutschland, der EU und – wo rechtlich möglich – im Westbalkan, prüfen Erfahrung und Unterlagen und stellen Ihnen passende Kandidaten vor. Bei Einstellungen aus dem Ausland bereiten wir die Unterlagen für die Bundesagentur für Arbeit und die Auslandsvertretung mit Ihnen vor. Die Mitarbeiter werden direkt bei Ihnen angestellt; die Rechnung kommt erst nach 30 Arbeitstagen.',
+        ] },
+      ],
+      faq: [
+        { q: 'Wie schnell bekomme ich Reinigungskräfte?', a: 'Kandidaten, die bereits in Deutschland oder der EU leben, können oft innerhalb weniger Wochen starten. Über die Westbalkanregelung dauert es wegen Zustimmung und Visumtermin meist mehrere Monate.' },
+        { q: 'Gilt der Branchenmindestlohn auch für Reinigungskräfte aus dem Ausland?', a: 'Ja. Der allgemeinverbindliche Branchenmindestlohn gilt für alle gewerblich Beschäftigten in der Gebäudereinigung in Deutschland, unabhängig von ihrer Herkunft.' },
+        { q: 'Vermitteln Sie auch für mehrere Objekte oder Standorte?', a: 'Ja. Nennen Sie uns Objekte, Einsatzzeiten und Anzahl pro Standort – wir sagen Ihnen vorab, wie viele Kandidaten realistisch sind und ab wann.' },
+        { q: 'Ist das Zeitarbeit?', a: 'Nein. Die Reinigungskräfte werden direkt bei Ihnen angestellt. Sie zahlen eine einmalige Vermittlungsprämie, ohne Anzahlung; die Rechnung kommt erst nach 30 Arbeitstagen.' },
+      ],
+      sources: [
+        { label: 'Bundesinnungsverband des Gebäudereiniger-Handwerks: Tarifpolitik', url: 'https://www.die-gebaeudedienstleister.de/die-branche/tarifpolitik/' },
+        { label: 'Deutsche Handwerks Zeitung: Tariflohn in der Gebäudereinigung', url: 'https://www.deutsche-handwerks-zeitung.de/tariflohn-gebaeudereinigung-2025-2026-337962/' },
+        { label: '§ 26 BeschV – Westbalkanregelung', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+        { label: '§ 15d BeschV – kontingentierte kurzzeitige Beschäftigung', url: 'https://www.gesetze-im-internet.de/beschv_2013/__15d.html' },
+      ],
+    },
+    en: {
+      title: 'Finding Cleaning Staff for Building Cleaning in Germany',
+      description: 'Finding cleaning staff for building cleaning and facility management in Germany: where staff come from, what a job offer needs, collective pay and onboarding.',
+      h1: 'Finding cleaning staff: how building cleaning and facility companies win staff',
+      lead: 'Building cleaning is the largest trade in Germany by number of employees – and many companies are constantly looking for staff for maintenance, office and commercial cleaning. This guide shows where to find cleaning staff, what a good job offer contains and which rules apply.',
+      card: 'Where cleaning staff come from, what belongs in the offer, collective pay and onboarding – for building cleaning and facility management.',
+      sections: [
+        { h: 'Why cleaning staff are hard to find', p: [
+          'Cleaning work often takes place early in the morning, in the evening or at weekends, frequently part-time and at changing sites. Many applicants, on the other hand, look for fixed hours and a fixed place of work. On top of that, turnover is high: new hires often have to be replaced quickly.',
+          'Companies that offer clear working hours, a predictable site and – where possible – full-time work or fixed teams have good chances. For applicants from abroad, help with finding accommodation and a fixed contact person in the first weeks also count.',
+        ] },
+        { h: 'Where to get cleaning staff', list: [
+          'Applicants who already live in Germany and are allowed to work – including people changing employer.',
+          'Citizens of EU and EEA countries: they need no work permit and can start right away.',
+          'Nationals of Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia under the Western Balkans regulation – with a quota and usually several months of lead time.',
+          'Seasonal workers for peaks (e.g. hotels) through quota-based short-term employment of up to 8 months, if your company is bound by a collective agreement.',
+          'For non-EU nationals whose employment needs approval from the Federal Employment Agency, temporary agency work is generally excluded – they are employed directly by you.',
+        ] },
+        { h: 'What belongs in a good job offer', list: [
+          'Type of site and tasks: maintenance, office, medical practice, industrial, glass or special cleaning.',
+          'Working hours and weekly hours – honestly, even if they are early or late.',
+          'Place or area of work and whether a driving licence or vehicle is needed.',
+          'Pay group under the collective agreement and supplements.',
+          'Induction, work clothing and who the contact person on site is.',
+        ] },
+        { h: 'Collective pay and sector minimum wage', p: [
+          'In the German building cleaning trade, generally binding collective agreements apply. The sector minimum wage is above the statutory minimum wage and applies to all commercial employees in building cleaning, regardless of whether the company is bound by a collective agreement.',
+          'The minimum wage agreement expires at the end of 2026; the parties are negotiating pay from 2027. Check the current pay group before every offer. When hiring from abroad, the Federal Employment Agency also checks that conditions match those of comparable domestic employees.',
+        ] },
+        { h: 'Onboarding and retention', list: [
+          'Instruction on cleaning agents, hazardous substances and occupational safety before the first assignment.',
+          'A fixed contact person in the first weeks – especially for staff who are new to Germany.',
+          'Simple written site plans; in plain German or English if needed.',
+          'Fixed teams and sites where possible: this noticeably reduces turnover.',
+        ] },
+        { h: 'How SION Consulting helps', p: [
+          'We look for cleaning staff in Germany, the EU and – where legally possible – the Western Balkans, check experience and documents and introduce suitable candidates. For hires from abroad we prepare the documents for the Federal Employment Agency and the German mission with you. Employees are hired directly by you; the invoice only comes after 30 working days.',
+        ] },
+      ],
+      faq: [
+        { q: 'How quickly can I get cleaning staff?', a: 'Candidates who already live in Germany or the EU can often start within a few weeks. Under the Western Balkans regulation it usually takes several months because of the approval and the visa appointment.' },
+        { q: 'Does the sector minimum wage also apply to cleaning staff from abroad?', a: 'Yes. The generally binding sector minimum wage applies to all commercial employees in building cleaning in Germany, regardless of their origin.' },
+        { q: 'Do you recruit for several sites or locations?', a: 'Yes. Tell us the sites, working hours and number per location – we tell you in advance how many candidates are realistic and from when.' },
+        { q: 'Is this temporary staffing?', a: 'No. The cleaning staff are employed directly by you. You pay a one-off placement fee with no deposit; the invoice only comes after 30 working days.' },
+      ],
+      sources: [
+        { label: 'Federal guild of the building cleaning trade: collective bargaining (German)', url: 'https://www.die-gebaeudedienstleister.de/die-branche/tarifpolitik/' },
+        { label: 'Deutsche Handwerks Zeitung: pay in building cleaning (German)', url: 'https://www.deutsche-handwerks-zeitung.de/tariflohn-gebaeudereinigung-2025-2026-337962/' },
+        { label: 'Section 26 BeschV – Western Balkans regulation (German)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+        { label: 'Section 15d BeschV – quota-based short-term employment (German)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__15d.html' },
+      ],
+    },
+  },
+  rgBaumaschinen: {
+    key: 'rgBaumaschinen', icon: 'helmet', updated: '2026-12-19', related: ['bau', 'saison', 'personalvermittlung'],
+    de: {
+      title: 'Baggerfahrer & Baumaschinenführer finden: Ratgeber',
+      description: 'Baggerfahrer und Baumaschinenführer finden: welche Nachweise nötig sind (DGUV Regel 100-500), was Sie prüfen sollten und wie Sie Fahrer aus dem Ausland einstellen.',
+      h1: 'Baggerfahrer und Baumaschinenführer finden: Nachweise, Beauftragung und Wege',
+      lead: 'Bagger- und Radladerfahrer gehören zu den gefragtesten Kräften im Tief-, Straßen- und Erdbau. Wer neue Maschinenführer einstellt, muss nicht nur Erfahrung prüfen, sondern auch die Regeln der Berufsgenossenschaft einhalten. Dieser Ratgeber zeigt, worauf es ankommt.',
+      card: 'Welche Nachweise Baggerfahrer brauchen, wie Sie sie beauftragen und wie Sie Maschinenführer aus dem Ausland einstellen.',
+      sections: [
+        { h: 'Wer Erdbaumaschinen führen darf', p: [
+          'Nach der DGUV Regel 100-500, Kapitel 2.12 (Betreiben von Erdbaumaschinen) dürfen mit dem selbstständigen Führen oder Warten von Erdbaumaschinen nur Personen beschäftigt werden, die mindestens 18 Jahre alt sind, körperlich und geistig geeignet sind, im Führen oder Warten der Maschine unterwiesen sind und ihre Befähigung dem Unternehmer nachgewiesen haben – und von denen zu erwarten ist, dass sie ihre Aufgaben zuverlässig erfüllen.',
+          'Außerdem muss der Unternehmer sie zum Führen der Maschine bestimmen. Die BG BAU empfiehlt, diese Beauftragung schriftlich festzuhalten und die Unterweisung regelmäßig zu wiederholen.',
+        ] },
+        { h: 'Welche Nachweise es gibt', list: [
+          'IHK-Prüfung bzw. Berufsausbildung als Baugeräteführer/Baugeräteführerin.',
+          'Lehrgang "Geprüfter Baumaschinenführer/Geprüfte Baumaschinenführerin in der Bauwirtschaft" nach ZUMBau, z. B. Maschinenkategorie Bagger/Lader.',
+          'Seminare und Befähigungsnachweise von Bildungsträgern (z. B. TÜV) nach DGUV Regel 100-500.',
+          'Langjährige, zeitnah ausgeübte Tätigkeit auf der Maschine – der Unternehmer muss die Befähigung dann selbst prüfen und dokumentieren.',
+          'Für Fahrten auf öffentlichen Straßen zusätzlich die passende Fahrerlaubnis für das Fahrzeug.',
+        ] },
+        { h: 'Was Sie bei Bewerbern prüfen sollten', list: [
+          'Maschinentypen und Gewichtsklassen (Mobil- oder Kettenbagger, Radlader, Walze, Grader) und Jahre auf der jeweiligen Maschine.',
+          'Einsatzbereiche: Kanalbau, Straßenbau, Leitungsbau, Abbruch, GaLaBau.',
+          'Vorhandene Nachweise und Fahrerlaubnisse – im Original oder als Kopie.',
+          'Arbeit mit Laser, Maschinensteuerung oder GPS, falls Sie damit arbeiten.',
+          'Eine kurze praktische Probe auf Ihrer Baustelle, bevor Sie die schriftliche Beauftragung ausstellen.',
+        ] },
+        { h: 'Maschinenführer aus dem Ausland einstellen', p: [
+          'EU- und EWR-Bürger können ohne Arbeitserlaubnis starten. Staatsangehörige aus Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien können über die Westbalkanregelung eingestellt werden – auch ohne anerkannte Berufsausbildung, aber mit Kontingent und meist mehreren Monaten Vorlauf. Die vom Bund geplante Halbierung des Kontingents ab 2027 hat der Bundesrat am 18. Dezember 2026 vorerst von der Tagesordnung genommen.',
+          'Ausländische Zertifikate werden von der Berufsgenossenschaft nicht automatisch als Befähigungsnachweis anerkannt. Planen Sie deshalb Unterweisung, Probe und gegebenenfalls einen Lehrgang in Deutschland ein, bevor der Fahrer selbstständig auf der Maschine arbeitet.',
+        ] },
+        { h: 'Wie SION Consulting hilft', p: [
+          'Wir suchen Baggerfahrer und Baumaschinenführer in Deutschland, der EU und – wo rechtlich möglich – im Westbalkan, fragen Maschinentypen, Erfahrung und Nachweise vorab ab und stellen Ihnen passende Kandidaten vor. Die Beauftragung und Unterweisung bleibt Ihre Aufgabe als Unternehmer; wir helfen bei Unterlagen und Terminen. Die Mitarbeiter werden direkt bei Ihnen angestellt.',
+        ] },
+      ],
+      faq: [
+        { q: 'Braucht ein Baggerfahrer einen "Baggerführerschein"?', a: 'Einen staatlichen Baggerführerschein gibt es nicht. Nötig sind Eignung, Unterweisung und ein Befähigungsnachweis gegenüber dem Unternehmer sowie dessen Beauftragung. Als Nachweis dienen z. B. die Ausbildung zum Baugeräteführer oder ein Lehrgang nach ZUMBau.' },
+        { q: 'Muss die Beauftragung schriftlich sein?', a: 'Die BG BAU empfiehlt die schriftliche Beauftragung. So können Sie im Zweifel nachweisen, dass Sie den Fahrer bestimmt und unterwiesen haben.' },
+        { q: 'Darf ein Baggerfahrer mit der Maschine auf die Straße?', a: 'Dafür braucht er zusätzlich die passende Fahrerlaubnis für das jeweilige Fahrzeug. Welche Klasse nötig ist, hängt von Maschine und Gewicht ab.' },
+        { q: 'Was kostet die Vermittlung?', a: 'Sie zahlen eine einmalige Vermittlungsprämie je Mitarbeiter, ohne Anzahlung. Die Rechnung kommt erst nach 30 Arbeitstagen; scheidet der Mitarbeiter vorher aus, zahlen Sie nichts.' },
+      ],
+      sources: [
+        { label: 'DGUV Regel 100-500, Kapitel 2.12: Betreiben von Erdbaumaschinen', url: 'https://publikationen.dguv.de/media/pdf/f7/bb/ef/R500_212.pdf' },
+        { label: 'DGUV Fachbereich Bauwesen: FAQ Erd- und Straßenbau', url: 'https://dguv.de/fb-bauwesen/sachgebiete/tiefbau/erd-und-strassenbau/faq/index.jsp' },
+        { label: 'BG BAU: Baustein B 182 – Lader, Muldenfahrzeuge, Planiergeräte', url: 'https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/b_182/b_182.pdf' },
+        { label: '§ 26 BeschV – Westbalkanregelung', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+      ],
+    },
+    en: {
+      title: 'Finding Excavator & Construction Machine Operators in Germany',
+      description: 'Finding excavator and construction machine operators in Germany: required proof (DGUV rule 100-500), what to check and how to hire operators from abroad.',
+      h1: 'Finding excavator and construction machine operators: proof, authorisation and routes',
+      lead: 'Excavator and wheel loader operators are among the most sought-after workers in civil engineering, road building and earthworks. When hiring new operators, you have to check not only their experience but also follow the rules of the German accident insurance institution. This guide shows what matters.',
+      card: 'Which proof operators need, how to authorise them and how to hire machine operators from abroad.',
+      sections: [
+        { h: 'Who may operate earthmoving machines', p: [
+          'Under DGUV rule 100-500, chapter 2.12 (operating earthmoving machines), only persons may independently operate or maintain earthmoving machines who are at least 18, physically and mentally suitable, instructed in operating or maintaining the machine and have proven their competence to the employer – and who can be expected to carry out their tasks reliably.',
+          'The employer must also designate them to operate the machine. The construction trade accident insurance (BG BAU) recommends recording this authorisation in writing and repeating the instruction regularly.',
+        ] },
+        { h: 'What proof exists', list: [
+          'IHK exam or vocational training as a construction equipment operator (Baugeräteführer).',
+          'Course "Certified construction machine operator in the construction industry" under ZUMBau, e.g. machine category excavator/loader.',
+          'Seminars and proof of competence from training providers (e.g. TÜV) under DGUV rule 100-500.',
+          'Many years of recent work on the machine – the employer then has to check and document competence himself.',
+          'For driving on public roads, a suitable driving licence for the vehicle as well.',
+        ] },
+        { h: 'What to check with applicants', list: [
+          'Machine types and weight classes (wheeled or crawler excavator, wheel loader, roller, grader) and years on each machine.',
+          'Fields of work: sewer construction, road building, pipeline construction, demolition, landscaping.',
+          'Existing certificates and driving licences – originals or copies.',
+          'Work with laser, machine control or GPS, if you use them.',
+          'A short practical test on your site before you issue the written authorisation.',
+        ] },
+        { h: 'Hiring operators from abroad', p: [
+          'EU and EEA citizens can start without a work permit. Nationals of Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia can be hired under the Western Balkans regulation – even without a recognised qualification, but with a quota and usually several months of lead time. On 18 December 2026 the Bundesrat removed the government\'s planned halving of the quota from 2027 from its agenda for now.',
+          'Foreign certificates are not automatically accepted by the accident insurance institution as proof of competence. Plan for instruction, a practical test and possibly a course in Germany before the operator works independently on the machine.',
+        ] },
+        { h: 'How SION Consulting helps', p: [
+          'We look for excavator and construction machine operators in Germany, the EU and – where legally possible – the Western Balkans, ask about machine types, experience and certificates in advance and introduce suitable candidates. Authorisation and instruction remain your task as the employer; we help with documents and appointments. Employees are hired directly by you.',
+        ] },
+      ],
+      faq: [
+        { q: 'Does an excavator operator need an "excavator licence"?', a: 'There is no state excavator licence in Germany. What is needed is suitability, instruction, proof of competence to the employer and the employer\'s authorisation. Proof can be, for example, training as a construction equipment operator or a ZUMBau course.' },
+        { q: 'Does the authorisation have to be in writing?', a: 'BG BAU recommends written authorisation. That way you can prove, if needed, that you designated and instructed the operator.' },
+        { q: 'May an excavator operator drive the machine on public roads?', a: 'That requires a suitable driving licence for the vehicle as well. Which class depends on the machine and its weight.' },
+        { q: 'What does recruitment cost?', a: 'You pay a one-off placement fee per employee, with no deposit. The invoice only comes after 30 working days; if the employee leaves before then, you pay nothing.' },
+      ],
+      sources: [
+        { label: 'DGUV rule 100-500, chapter 2.12: operating earthmoving machines (German)', url: 'https://publikationen.dguv.de/media/pdf/f7/bb/ef/R500_212.pdf' },
+        { label: 'DGUV construction department: FAQ earthworks and road building (German)', url: 'https://dguv.de/fb-bauwesen/sachgebiete/tiefbau/erd-und-strassenbau/faq/index.jsp' },
+        { label: 'BG BAU: module B 182 – loaders, dumpers, graders (German)', url: 'https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/b_182/b_182.pdf' },
+        { label: 'Section 26 BeschV – Western Balkans regulation (German)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
+      ],
+    },
+  },
   rgCheckliste: {
     key: 'rgCheckliste', icon: 'doc', updated: '2026-12-07', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true, printable: true,
     de: {

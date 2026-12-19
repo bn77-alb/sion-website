@@ -9,6 +9,8 @@ export const routes = {
   westbalkan: { de: '/lkw-fahrer-westbalkan/', en: '/en/truck-drivers-western-balkans/' },
   kontaktFahrer: { de: '/kontakt-fuer-fahrer/', en: '/en/contact-drivers/' },
   bus: { de: '/busfahrer/', en: '/en/bus-drivers/' },
+  rgReinigung: { de: '/ratgeber/reinigungskraefte-finden-gebaeudereinigung/', en: '/en/guides/finding-cleaning-staff-building-cleaning/' },
+  rgBaumaschinen: { de: '/ratgeber/baggerfahrer-baumaschinenfuehrer-finden/', en: '/en/guides/finding-excavator-operators/' },
   rgBus: { de: '/ratgeber/busfahrer-aus-dem-ausland-einstellen/', en: '/en/guides/hiring-bus-drivers-from-abroad/' },
   paket: { de: '/paketzusteller/', en: '/en/parcel-delivery-drivers/' },
   lager: { de: '/lager-logistik/', en: '/en/warehouse-logistics/' },
