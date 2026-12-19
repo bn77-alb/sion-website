@@ -132,6 +132,7 @@ const schema = [serviceSchema(lang, 'saison', c.h1, lang === 'de' ? 'Vermittlung
         <a class="btn btn-ghost btn-lg" href={routes.kontakt[lang]}>{c.cta2}</a>
       </div>
       <ul class="chips">{c.chips.map((x) => <li><span class="chip">{x}</span></li>)}</ul>
+      <p class="driver-exit"><a class="link-arrow" href={routes.bewerber[lang]}>{lang === 'de' ? 'Sie suchen selbst einen Job in Deutschland? Hier bewerben' : 'Looking for a job in Germany yourself? Apply here'}</a></p>
     </div>
   </section>
 

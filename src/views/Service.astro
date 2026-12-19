@@ -378,6 +378,7 @@ const schema = [
           <a class="btn btn-ghost btn-lg" href={routes.kontakt[lang]}>{common.cta2}</a>
         </div>
         <ul class="chips">{p.areas.map((a) => <li><span class="chip">{a}</span></li>)}</ul>
+        <p class="driver-exit"><a class="link-arrow" href={routes.bewerber[lang]}>{lang === 'de' ? 'Sie suchen selbst einen Job in Deutschland? Hier bewerben' : 'Looking for a job in Germany yourself? Apply here'}</a></p>
       </div>
       {hasPhoto(page.image) ? (
         <div class="media ratio-landscape hide-mobile-block">

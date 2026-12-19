@@ -360,8 +360,8 @@ export const guides: Record<GuideKey, Guide> = {
   rgAusland: {
     key: 'rgAusland', icon: 'globe', updated: '2026-12-19', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true,
     de: {
-      title: 'LKW-Fahrer aus dem Ausland einstellen: 4 Wege | SION',
-      description: 'LKW-Fahrer aus dem Ausland einstellen: vier Wege im Vergleich – EU-Bürger, Fahrer mit Aufenthalt in der EU, Westbalkanregelung und § 24a BeschV.',
+      title: 'LKW-Fahrer aus dem Ausland einstellen – so geht es 2027',
+      description: 'So stellen Sie 2027 LKW-Fahrer aus dem Ausland ein: EU-Bürger, Fahrer mit EU-Führerschein und Code 95, Westbalkanregelung oder § 24a BeschV – mit Ablauf.',
       h1: 'LKW-Fahrer aus dem Ausland einstellen: vier Wege im Überblick',
       lead: 'Welcher Weg für Ihr Unternehmen passt, hängt vor allem von zwei Fragen ab: Welche Staatsangehörigkeit hat der Fahrer – und hat er bereits einen EU-Führerschein mit Berufskraftfahrer-Qualifikation?',
       card: 'Vier Wege im Vergleich: EU-Bürger, Fahrer mit Aufenthalt in der EU, Westbalkanregelung und § 24a BeschV.',
