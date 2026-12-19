@@ -192,6 +192,7 @@ const pages = {
     },
   },
   reinigung: {
+    guide: { key: 'rgReinigung', de: 'Ratgeber: Reinigungskräfte finden', en: 'Guide: finding cleaning staff' },
     image: 'reinigung', icon: 'sparkle', focus: undefined, origins: ['de', 'eu', 'wb', 'third'],
     alt: { de: 'Reinigungskraft reinigt einen Büroschreibtisch', en: 'Cleaner cleaning an office desk' },
     de: {
@@ -230,6 +231,7 @@ const pages = {
     },
   },
   bau: {
+    guide: { key: 'rgBaumaschinen', de: 'Ratgeber: Baggerfahrer und Baumaschinenführer finden', en: 'Guide: finding excavator and machine operators' },
     image: 'bau', icon: 'helmet', focus: undefined, origins: ['de', 'eu', 'wb', 'third'],
     alt: { de: 'Bauarbeiter auf einer Baustelle', en: 'Construction workers on a building site' },
     de: {
@@ -447,7 +449,7 @@ const schema = [
     <div class="container narrow">
       <div class="section-head"><h2>{common.faqH2}</h2></div>
       <Faq items={faq} />
-      {(page as any).guide && <p style="margin-top: 24px"><a class="link-arrow" href={routes[(page as any).guide.key as 'rgBus'][lang]}>{(page as any).guide[lang]}</a></p>}
+      {(page as any).guide && <p style="margin-top: 24px"><a class="link-arrow" href={routes[(page as any).guide.key as 'rgBus' | 'rgReinigung' | 'rgBaumaschinen'][lang]}>{(page as any).guide[lang]}</a></p>}
       <h2 class="h2-sm" style="margin-top: 40px">{common.other}</h2>
       <ul class="chips">{others.map((k) => <li><a class="chip" href={routes[k][lang]}>{otherLabels[k]}</a></li>)}</ul>
     </div>
