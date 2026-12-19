@@ -45,18 +45,18 @@ export const relatedLabels: Record<Lang, Partial<Record<PageKey, string>>> = {
 
 export const guides: Record<GuideKey, Guide> = {
   rgWestbalkan2027: {
-    key: 'rgWestbalkan2027', icon: 'globe', updated: '2026-12-07', related: ['westbalkan', 'lkw', 'personalvermittlung', 'saison'],
+    key: 'rgWestbalkan2027', icon: 'globe', updated: '2026-12-19', related: ['westbalkan', 'lkw', 'personalvermittlung', 'saison'],
     de: {
-      title: 'Westbalkanregelung 2027: Was Arbeitgeber jetzt tun | SION',
-      description: 'Ab 2027 soll das Kontingent der Westbalkanregelung von 50.000 auf 25.000 sinken. Was das für Ihre Personalplanung heißt und welche Wege es zusätzlich gibt.',
-      h1: 'Westbalkanregelung ab 2027: 25.000 statt 50.000 – was Arbeitgeber jetzt tun sollten',
-      lead: 'Die Bundesregierung will das Kontingent der Westbalkanregelung ab dem 1. Januar 2027 halbieren. Wer 2027 Mitarbeiter aus Albanien, Kosovo, Serbien, Nordmazedonien, Montenegro oder Bosnien und Herzegowina einstellen will, sollte früher planen als bisher und weitere Wege kennen.',
-      card: 'Kontingent 2027 halbiert: was sich ändert, was gleich bleibt und fünf Schritte für Ihre Personalplanung.',
+      title: 'Westbalkanregelung 2027: Kürzung vorerst gestoppt | SION',
+      description: 'Der Bundesrat hat die Halbierung der Westbalkanregelung am 18.12.2026 vorerst gestoppt. Was das für Arbeitgeber 2027 heißt und wie Sie jetzt planen.',
+      h1: 'Westbalkanregelung 2027: Halbierung vorerst gestoppt – was Arbeitgeber jetzt tun sollten',
+      lead: 'Die Bundesregierung wollte das Kontingent der Westbalkanregelung ab dem 1. Januar 2027 von 50.000 auf 25.000 halbieren. Der Bundesrat hat die Verordnung am 18. Dezember 2026 von seiner Tagesordnung genommen – das bisherige Kontingent gilt vorerst weiter, endgültig entschieden ist aber nichts. Wer 2027 Mitarbeiter aus Albanien, Kosovo, Serbien, Nordmazedonien, Montenegro oder Bosnien und Herzegowina einstellen will, sollte trotzdem früh planen und weitere Wege kennen.',
+      card: 'Halbierung auf 25.000 vorerst gestoppt: was das für 2027 bedeutet, was gleich bleibt und fünf Schritte für Ihre Personalplanung.',
       sections: [
-        { h: 'Was sich ändern soll', p: [
-          'Nach dem Beschluss der Bundesregierung soll das jährliche Kontingent zum 1. Januar 2027 von 50.000 auf 25.000 erstmalige Zustimmungen der Bundesagentur für Arbeit sinken. Grundlage ist ein Entwurf zur Änderung der Beschäftigungsverordnung (Bundesrats-Drucksache 636/26).',
-          'Stand 7. Dezember 2026: Die Verordnung braucht noch die Zustimmung des Bundesrats. Er wird voraussichtlich am 18. Dezember 2026 darüber beraten. Wir aktualisieren diese Seite nach der Entscheidung.',
-          'Die Bundesagentur für Arbeit und Wirtschaftsverbände haben die Kürzung kritisiert. Das Kontingent von 50.000 war 2025 nach Medienberichten ausgeschöpft – bei der Hälfte der Plätze dürfte der Wettbewerb um Zustimmungen also zunehmen.',
+        { h: 'Was der Bundesrat entschieden hat', p: [
+          'Die Bundesregierung hat am 4. November 2026 beschlossen, das jährliche Kontingent zum 1. Januar 2027 von 50.000 auf 25.000 erstmalige Zustimmungen der Bundesagentur für Arbeit zu senken (Bundesrats-Drucksache 636/26). Die Verordnung braucht die Zustimmung des Bundesrats.',
+          'Stand 19. Dezember 2026: Der Bundesrat hat die Verordnung von der Tagesordnung seiner Sitzung am 18. Dezember 2026 genommen. Damit tritt die Kürzung nicht wie geplant zum 1. Januar 2027 in Kraft; das bisherige Kontingent von 50.000 gilt zunächst weiter. Ob und wann die Verordnung erneut beraten wird, ist offen – wir aktualisieren diese Seite, sobald es Neuigkeiten gibt.',
+          'Entspannt ist die Lage damit nicht: Nach Angaben der Bundesagentur für Arbeit reichte schon das Kontingent von 50.000 im Jahr 2025 nicht für alle Anträge. Frühe Anträge bleiben deshalb wichtig.',
         ] },
         { h: 'Was gleich bleibt', list: [
           'Die Westbalkanregelung gilt für Staatsangehörige aus Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien.',
@@ -76,28 +76,30 @@ export const guides: Record<GuideKey, Guide> = {
         ] },
       ],
       faq: [
-        { q: 'Gilt das Kontingent von 25.000 schon?', a: 'Nein, Stand 7. Dezember 2026 noch nicht. Die Bundesregierung hat die Halbierung beschlossen; die Verordnung braucht noch die Zustimmung des Bundesrats, der voraussichtlich am 18. Dezember 2026 berät. Inkrafttreten soll sie am 1. Januar 2027.' },
+        { q: 'Gilt ab 2027 das Kontingent von 25.000?', a: 'Nach dem Stand vom 19. Dezember 2026 nicht. Der Bundesrat hat die Verordnung am 18. Dezember 2026 von der Tagesordnung genommen; damit gilt zunächst weiter das Kontingent von 50.000 Zustimmungen pro Jahr. Die Bundesregierung kann die Verordnung erneut vorlegen – eine endgültige Entscheidung steht aus.' },
         { q: 'Für welche Berufe gilt die Westbalkanregelung?', a: 'Für Beschäftigungen aller Art, ohne dass eine anerkannte Berufsausbildung nötig ist – zum Beispiel LKW-Fahrer, Bauhelfer, Reinigungskräfte, Küchenhelfer oder Lagermitarbeiter. Zeitarbeit ist ausgeschlossen.' },
         { q: 'Welche Alternativen gibt es, wenn das Kontingent knapp wird?', a: 'Bewerber mit EU-Staatsangehörigkeit, Fachkräfte mit anerkanntem Abschluss, für LKW-Fahrer § 24a Beschäftigungsverordnung und für Saisonspitzen die kontingentierte kurzzeitige Beschäftigung. Welcher Weg passt, hängt von Tätigkeit und Bewerber ab – das klären wir vorab mit Ihnen.' },
         { q: 'Was kostet die Vermittlung?', a: 'Sie zahlen eine einmalige Vermittlungsprämie je Mitarbeiter, ohne Anzahlung. Die Rechnung kommt erst nach 30 Arbeitstagen; scheidet der Mitarbeiter vorher aus, zahlen Sie nichts.' },
       ],
       sources: [
         { label: 'Bundesrat, Drucksache 636/26: Neunte Verordnung zur Änderung der Beschäftigungsverordnung', url: 'https://dserver.bundestag.de/brd/2026/0636-26.pdf' },
-        { label: 'Land Baden-Württemberg: Pressemitteilung zur Westbalkanregelung (Beratung im Bundesrat)', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hildenbrand-fordert-erhalt-der-westbalkanregelung-und-oeffnung-fuer-ukraine' },
+        { label: 'Zentralverband Deutsches Baugewerbe: Halbierung der Westbalkanregelung gestoppt (18.12.2026)', url: 'https://www.presseportal.de/pm/24058/6413343' },
+        { label: 'Handelsblatt: Bundesrat nimmt Verordnung von der Tagesordnung (17.12.2026)', url: 'https://www.handelsblatt.com/politik/deutschland/migration-union-will-weniger-westbalkan-arbeiter-und-scheitert-vorerst/100278515.html' },
+        { label: 'Bundesagentur für Arbeit: BA plädiert für unverändertes Kontingent', url: 'https://www.arbeitsagentur.de/presse/2026-40-hohe-arbeitsmarktintegration-bei-westbalkan-regelung-ba-plaediert-fuer-unveraendertes-kontingent' },
         { label: '§ 26 BeschV – Beschäftigung bestimmter Staatsangehöriger', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
       ],
     },
     en: {
-      title: 'Western Balkans Regulation 2027: What Employers Do | SION',
-      description: 'From 2027 the Western Balkans regulation quota is to fall from 50,000 to 25,000. What this means for your staff planning and which other routes exist.',
-      h1: 'Western Balkans regulation from 2027: 25,000 instead of 50,000 – what employers should do now',
-      lead: 'The German government wants to halve the Western Balkans regulation quota from 1 January 2027. If you want to hire staff from Albania, Kosovo, Serbia, North Macedonia, Montenegro or Bosnia and Herzegovina in 2027, plan earlier than before and know the other routes.',
-      card: 'Quota halved for 2027: what changes, what stays the same and five steps for your staff planning.',
+      title: 'Western Balkans Regulation 2027: Quota Cut on Hold | SION',
+      description: 'The Bundesrat put the planned halving of the Western Balkans quota on hold on 18 Dec 2026. What this means for employers in 2027 and how to plan now.',
+      h1: 'Western Balkans regulation 2027: quota cut on hold – what employers should do now',
+      lead: 'The German government wanted to halve the Western Balkans regulation quota from 50,000 to 25,000 from 1 January 2027. On 18 December 2026 the Bundesrat removed the ordinance from its agenda – the current quota continues for now, but nothing is final. If you want to hire staff from Albania, Kosovo, Serbia, North Macedonia, Montenegro or Bosnia and Herzegovina in 2027, still plan early and know the other routes.',
+      card: 'Cut to 25,000 on hold: what this means for 2027, what stays the same and five steps for your staff planning.',
       sections: [
-        { h: 'What is set to change', p: [
-          'Under the government decision, the annual quota is to fall from 50,000 to 25,000 first-time approvals by the Federal Employment Agency on 1 January 2027. The basis is a draft amendment to the Employment Ordinance (Bundesrat document 636/26).',
-          'As of 7 December 2026 the ordinance still needs the approval of the Bundesrat, which is expected to discuss it on 18 December 2026. We will update this page after the decision.',
-          'The Federal Employment Agency and business associations have criticised the cut. According to media reports the quota of 50,000 was used up in 2025 – with half the places, competition for approvals is likely to grow.',
+        { h: 'What the Bundesrat decided', p: [
+          'On 4 November 2026 the German government decided to cut the annual quota from 50,000 to 25,000 first-time approvals by the Federal Employment Agency from 1 January 2027 (Bundesrat document 636/26). The ordinance needs the approval of the Bundesrat.',
+          'As of 19 December 2026: the Bundesrat removed the ordinance from the agenda of its session on 18 December 2026. The cut therefore does not take effect on 1 January 2027 as planned; the current quota of 50,000 continues for now. Whether and when the ordinance will be discussed again is open – we will update this page as soon as there is news.',
+          'This does not make things easy: according to the Federal Employment Agency, even the quota of 50,000 was not enough for all applications in 2025. Applying early remains important.',
         ] },
         { h: 'What stays the same', list: [
           'The regulation applies to citizens of Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia.',
@@ -117,14 +119,16 @@ export const guides: Record<GuideKey, Guide> = {
         ] },
       ],
       faq: [
-        { q: 'Does the 25,000 quota already apply?', a: 'No, not as of 7 December 2026. The government has decided on the cut; the ordinance still needs the approval of the Bundesrat, expected to discuss it on 18 December 2026. It is to enter into force on 1 January 2027.' },
+        { q: 'Will the 25,000 quota apply from 2027?', a: 'Not as of 19 December 2026. The Bundesrat removed the ordinance from its agenda on 18 December 2026, so the quota of 50,000 approvals per year continues for now. The government can submit the ordinance again – a final decision is still pending.' },
         { q: 'Which jobs does the Western Balkans regulation cover?', a: 'Employment of any kind, without a recognised vocational qualification – for example truck drivers, construction helpers, cleaners, kitchen helpers or warehouse staff. Temporary agency work is excluded.' },
         { q: 'What alternatives exist if the quota gets tight?', a: 'Applicants with EU citizenship, skilled workers with a recognised qualification, Section 24a of the Employment Ordinance for truck drivers and quota-based short-term employment for seasonal peaks. Which route fits depends on the job and the applicant – we clarify it with you in advance.' },
         { q: 'What does recruitment cost?', a: 'You pay a one-off placement fee per employee, with no deposit. The invoice only comes after 30 working days; if the employee leaves before then, you pay nothing.' },
       ],
       sources: [
         { label: 'Bundesrat document 636/26: Ninth ordinance amending the Employment Ordinance (German)', url: 'https://dserver.bundestag.de/brd/2026/0636-26.pdf' },
-        { label: 'State of Baden-Württemberg: press release on the Western Balkans regulation (German)', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hildenbrand-fordert-erhalt-der-westbalkanregelung-und-oeffnung-fuer-ukraine' },
+        { label: 'German Construction Federation (ZDB): halving of the Western Balkans regulation stopped, 18 Dec 2026 (German)', url: 'https://www.presseportal.de/pm/24058/6413343' },
+        { label: 'Handelsblatt: Bundesrat removes ordinance from its agenda, 17 Dec 2026 (German)', url: 'https://www.handelsblatt.com/politik/deutschland/migration-union-will-weniger-westbalkan-arbeiter-und-scheitert-vorerst/100278515.html' },
+        { label: 'Federal Employment Agency: BA argues for unchanged quota (German)', url: 'https://www.arbeitsagentur.de/presse/2026-40-hohe-arbeitsmarktintegration-bei-westbalkan-regelung-ba-plaediert-fuer-unveraendertes-kontingent' },
         { label: 'Section 26 BeschV – employment of certain nationals (German)', url: 'https://www.gesetze-im-internet.de/beschv_2013/__26.html' },
       ],
     },
@@ -354,7 +358,7 @@ export const guides: Record<GuideKey, Guide> = {
   },
 
   rgAusland: {
-    key: 'rgAusland', icon: 'globe', updated: '2026-11-24', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true,
+    key: 'rgAusland', icon: 'globe', updated: '2026-12-19', related: ['lkw', 'westbalkan', 'unternehmen'], lkwCta: true,
     de: {
       title: 'LKW-Fahrer aus dem Ausland einstellen: 4 Wege | SION',
       description: 'LKW-Fahrer aus dem Ausland einstellen: vier Wege im Vergleich – EU-Bürger, Fahrer mit Aufenthalt in der EU, Westbalkanregelung und § 24a BeschV.',
@@ -373,7 +377,7 @@ export const guides: Record<GuideKey, Guide> = {
         ] },
         { h: '3. Fahrer aus dem Westbalkan (Westbalkanregelung)', p: [
           'Staatsangehörige aus Albanien, Bosnien und Herzegowina, Kosovo, Montenegro, Nordmazedonien und Serbien können über die Westbalkanregelung (§ 26 Abs. 2 Beschäftigungsverordnung) in Deutschland arbeiten – auch ohne anerkannte Berufsausbildung. Voraussetzung sind ein konkretes Arbeitsplatzangebot und die Zustimmung der Bundesagentur für Arbeit. Zeitarbeit ist ausgeschlossen.',
-          'Die Zahl der Zustimmungen ist begrenzt: derzeit bis zu 50.000 pro Jahr. Die Bundesregierung hat im November 2026 beschlossen, das Kontingent ab 2027 auf 25.000 zu halbieren; die Zustimmung des Bundesrats stand zu diesem Zeitpunkt noch aus. Wer über diesen Weg einstellen will, sollte früh planen.',
+          'Die Zahl der Zustimmungen ist begrenzt: derzeit bis zu 50.000 pro Jahr. Die geplante Halbierung auf 25.000 ab 2027 hat der Bundesrat am 18. Dezember 2026 vorerst von der Tagesordnung genommen; das bisherige Kontingent gilt zunächst weiter. Wer über diesen Weg einstellen will, sollte trotzdem früh planen.',
         ] },
         { h: '4. Fahrer aus Drittstaaten ohne EU-Führerschein oder Grundqualifikation', p: [
           'Fehlen EU-Fahrerlaubnis, Grundqualifikation oder beides, kann die Bundesagentur für Arbeit nach § 24a Abs. 2 Beschäftigungsverordnung trotzdem zustimmen. Der Arbeitsvertrag muss den Fahrer dann verpflichten, an den Maßnahmen teilzunehmen, mit denen er die fehlenden Voraussetzungen in Deutschland erwirbt.',
@@ -416,7 +420,7 @@ export const guides: Record<GuideKey, Guide> = {
         ] },
         { h: '3. Drivers from the Western Balkans', p: [
           'Citizens of Albania, Bosnia and Herzegovina, Kosovo, Montenegro, North Macedonia and Serbia can work in Germany under the Western Balkans regulation (Section 26(2) of the Employment Ordinance) – even without a recognised vocational qualification. A concrete job offer and the approval of the Federal Employment Agency are required. Temporary agency work is excluded.',
-          'The number of approvals is capped: currently up to 50,000 per year. In November 2026 the German government decided to halve the quota to 25,000 from 2027; the approval of the Bundesrat was still pending at that time. Employers who want to use this route should plan early.',
+          'The number of approvals is capped: currently up to 50,000 per year. On 18 December 2026 the Bundesrat put the planned cut to 25,000 from 2027 on hold by removing it from its agenda; the current quota continues for now. Employers who want to use this route should still plan early.',
         ] },
         { h: '4. Non-EU drivers without an EU licence or initial qualification', p: [
           'If the EU licence, the initial qualification or both are missing, the Federal Employment Agency can still approve under Section 24a(2) of the Employment Ordinance. The employment contract must then oblige the driver to take part in the measures through which he obtains the missing requirements in Germany.',
