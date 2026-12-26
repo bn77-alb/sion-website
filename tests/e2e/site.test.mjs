@@ -238,6 +238,13 @@ test('simple driver form: Code 95 "Nein" sends nothing, "Ja" sends name + contac
   assert.equal(await f.locator('[name=name]').isVisible(), false);
   await f.locator('.yes-no label').nth(0).click();
   assert.equal(await f.locator('[data-code95-no]').isVisible(), false);
+  assert.equal(await f.locator('[name=name]').isVisible(), false, 'fields hidden until "lives in the EU" = Ja');
+  await f.locator('[data-live-q] .yes-no label').nth(1).click();
+  assert.equal(await f.locator('[data-live-no]').isVisible(), true, 'outside the EU: note, no form');
+  assert.equal(await f.locator('[name=name]').isVisible(), false);
+  await f.locator('[data-live-q] .yes-no label').nth(0).click();
+  assert.equal(await f.locator('[data-live-no]').isVisible(), false);
+  assert.equal(await f.locator('[name=residenceCode] option[value=GB]').count(), 0, 'only EU/EEA countries in the list');
   await f.locator('[name=name]').fill('Ivan Test');
   await f.locator('button[type=submit]').click();
   assert.equal(await f.locator('.form-status').innerText(), 'Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.');
@@ -254,6 +261,7 @@ test('simple driver form: Code 95 "Nein" sends nothing, "Ja" sends name + contac
   assert.equal(pl.formType, 'candidate');
   assert.equal(pl.fields.variant, 'driver');
   assert.equal(pl.fields.code95EU, 'ja');
+  assert.equal(pl.fields.livesInEuWithPermit, 'ja');
   assert.equal(pl.fields.residence, 'Polen');
   assert.equal(pl.fields.phone, '+48 600 000 000');
   assert.equal(pl.fields.email, undefined);

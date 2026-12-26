@@ -1,6 +1,7 @@
 ---
 // Simple application form for truck drivers (driver pages). One screen:
-// 1) EU licence with Code 95? – "Nein" shows a short note and nothing is sent.
+// 1) EU licence with Code 95? and 2) living in an EU/EEA country with a valid residence permit or EU passport?
+//    "Nein" to either shows a short note and nothing is sent. Residence list: EU/EEA only.
 // 2) Name, email or phone, country of residence, optional message, consent.
 // Sent to the n8n workflow as formType "candidate" with variant "driver".
 import { routes, type Lang } from '../i18n';
@@ -11,6 +12,8 @@ const { lang, idPrefix = 'drv' } = Astro.props;
 const t = {
   de: {
     q: 'Haben Sie einen EU-Führerschein C/CE mit Code 95?', yes: 'Ja', no: 'Nein',
+    q2: 'Leben Sie in einem EU-Land – mit gültigem Aufenthaltstitel oder EU-Pass?',
+    noLive: 'Wir vermitteln über dieses Formular nur Fahrer, die bereits mit gültigem Aufenthaltstitel in einem EU-Land leben. Bewerbungen von außerhalb der EU können wir leider nicht bearbeiten. Staatsangehörige aus dem Westbalkan?',
     noText: 'Im Moment können wir leider nur Fahrer mit EU-Führerschein und Code 95 vermitteln. Mit EU-Pass oder aus dem Westbalkan?', noLink: 'Hier entlang',
     name: 'Vor- und Nachname', email: 'E-Mail', phone: 'Telefon', either: 'E-Mail oder Telefon – eins reicht.',
     residence: 'Land, in dem Sie leben', choose: 'Bitte wählen',
@@ -20,10 +23,12 @@ const t = {
     ok: 'Vielen Dank! Ihre Bewerbung ist eingegangen. Sie erhalten gleich eine Bestätigung per E-Mail. Wir melden uns innerhalb von 1–2 Werktagen.',
     err: `Das Senden hat leider nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie an ${site.applicationEmail}.`,
     contactHint: 'Fragen vor der Bewerbung?', contactLink: 'Kontakt für Fahrer',
-    messages: { code95: 'Bitte beantworten Sie die Frage zum Code 95.', name: 'Bitte geben Sie Ihren Namen ein.', either: 'Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', residence: 'Bitte wählen Sie das Land, in dem Sie leben.', consent: 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.' },
+    messages: { code95: 'Bitte beantworten Sie die Frage zum Code 95.', live: 'Bitte beantworten Sie die Frage zu Ihrem Wohnsitz.', name: 'Bitte geben Sie Ihren Namen ein.', either: 'Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.', email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', residence: 'Bitte wählen Sie das Land, in dem Sie leben.', consent: 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.' },
   },
   en: {
     q: 'Do you have an EU driving licence C/CE with Code 95?', yes: 'Yes', no: 'No',
+    q2: 'Do you live in an EU country – with a valid residence permit or an EU passport?',
+    noLive: 'With this form we can only place drivers who already live in an EU country with a valid residence permit. We cannot process applications from outside the EU. Citizen of a Western Balkans country?',
     noText: 'At the moment we can only place drivers with an EU licence and Code 95. With an EU passport or from the Western Balkans?', noLink: 'Go here',
     name: 'Full name', email: 'Email', phone: 'Phone', either: 'Email or phone – one is enough.',
     residence: 'Country you live in', choose: 'Please choose',
@@ -33,7 +38,7 @@ const t = {
     ok: 'Thank you! We have your application. You will get a confirmation by email shortly. We will contact you within 1–2 working days.',
     err: `Sending did not work. Please try again later or write to ${site.applicationEmail}.`,
     contactHint: 'Questions before you apply?', contactLink: 'Contact for drivers',
-    messages: { code95: 'Please answer the Code 95 question.', name: 'Please enter your name.', either: 'Please enter an email address or a phone number.', email: 'Please enter a valid email address.', residence: 'Please choose the country you live in.', consent: 'Please confirm that you have read the privacy policy.' },
+    messages: { code95: 'Please answer the Code 95 question.', live: 'Please answer the question about where you live.', name: 'Please enter your name.', either: 'Please enter an email address or a phone number.', email: 'Please enter a valid email address.', residence: 'Please choose the country you live in.', consent: 'Please confirm that you have read the privacy policy.' },
   },
 }[lang];
 const id = (n: string) => `${idPrefix}-${n}`;
@@ -47,6 +52,19 @@ const id = (n: string) => `${idPrefix}-${n}`;
       <label><input type="radio" name="code95" value="nein" /><span>{t.no}</span></label>
     </div>
   </fieldset>
+
+  <fieldset class="code95-q" data-live-q hidden>
+    <legend>{t.q2}</legend>
+    <div class="yes-no">
+      <label><input type="radio" name="liveEu" value="ja" /><span>{t.yes}</span></label>
+      <label><input type="radio" name="liveEu" value="nein" /><span>{t.no}</span></label>
+    </div>
+  </fieldset>
+
+  <div class="not-eligible" data-live-no role="status" aria-live="polite" hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    <p>{t.noLive} <a href={routes.bewerber[lang]}>{t.noLink} →</a></p>
+  </div>
 
   <div class="not-eligible" data-code95-no role="status" aria-live="polite" hidden>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
@@ -73,7 +91,7 @@ const id = (n: string) => `${idPrefix}-${n}`;
       <span>{t.residence} <span class="req" aria-hidden="true">*</span></span>
       <select id={id('residence')} name="residenceCode" autocomplete="country">
         <option value="">{t.choose}</option>
-        {driverResidenceGroups(lang).map((g) => <optgroup label={g.label}>{g.items.map((c) => <option value={c.code}>{c.name}</option>)}</optgroup>)}
+        {driverResidenceGroups(lang).filter((g) => g.eu).map((g) => <optgroup label={g.label}>{g.items.map((c) => <option value={c.code}>{c.name}</option>)}</optgroup>)}
       </select>
     </label>
     <label class="field" for={id('message')}>
