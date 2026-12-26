@@ -1,4 +1,5 @@
 ---
+import LangHint from '../components/LangHint.astro';
 import headingFont from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
 import bodyFont from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
 // 600 is used by chips and buttons above the fold; preloading it stops the hero from shifting when it arrives
@@ -100,6 +101,7 @@ const allSchema = [...(schema ? (Array.isArray(schema) ? schema : [schema]) : []
   <body data-page={page} data-audience={audience}>
     <a class="skip" href="#main">{ui[lang].skip}</a>
     <Header lang={lang} page={page} audience={audience} layout={layout} />
+    {lang === 'de' && audience === 'candidate' && <LangHint href={routes[page].en} />}
     <main id="main"><slot /></main>
     <Footer lang={lang} audience={audience} />
     <MobileBar lang={lang} audience={audience} layout={layout} onApplyPage={page === 'eufahrer'} />

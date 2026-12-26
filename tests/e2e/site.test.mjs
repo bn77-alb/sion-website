@@ -284,3 +284,19 @@ test('Code 95 question on the driver contact page', async () => {
   assert.equal(posts.length, 0);
   await ctx.close();
 });
+
+test('language hint: English browsers on German driver pages see "Switch to English", German browsers and employer pages do not', async () => {
+  const en = await page({ ...devices['iPhone 13'], locale: 'en-GB' });
+  await en.p.goto(`${base}/lkw-fahrer-aus-der-eu/`);
+  assert.equal(await en.p.locator('[data-lang-hint]').isVisible(), true);
+  assert.equal(await en.p.locator('.lang-hint-go').getAttribute('href'), '/en/truck-drivers-eu/');
+  await en.p.locator('[data-lang-hint-close]').click();
+  assert.equal(await en.p.locator('[data-lang-hint]').isVisible(), false);
+  await en.p.goto(`${base}/lkw-fahrer/`);
+  assert.equal(await en.p.locator('[data-lang-hint]').count(), 0);
+  await en.ctx.close();
+  const de = await page({ ...devices['iPhone 13'], locale: 'de-DE' });
+  await de.p.goto(`${base}/fuer-bewerber/`);
+  assert.equal(await de.p.locator('[data-lang-hint]').isVisible(), false);
+  await de.ctx.close();
+});
