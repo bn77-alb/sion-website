@@ -10,10 +10,15 @@ test('Western Balkans citizens are eligible wherever they live', () => {
   for (const c of ['AL', 'XK', 'MK', 'RS', 'ME', 'BA']) assert.equal(e(c, c), 'yes');
   assert.equal(e('AL', 'PK'), 'yes');
 });
-test('EU/EEA citizens are eligible', () => {
+test('EU/EEA citizens are eligible when they live in the EU/EEA or the Western Balkans', () => {
   assert.equal(e('PL', 'PL'), 'yes');
-  assert.equal(e('RO', 'GB'), 'yes');
   assert.equal(e('NO', 'NO'), 'yes');
+  assert.equal(e('IT', 'AL'), 'yes');
+});
+test('EU/EEA citizens living elsewhere are not eligible', () => {
+  assert.equal(e('RO', 'GB'), 'no');
+  assert.equal(e('DE', 'IN'), 'no');
+  assert.equal(e('IT', 'BR'), 'no');
 });
 test('anyone living in Germany is eligible', () => {
   assert.equal(e('IN', 'DE'), 'yes');

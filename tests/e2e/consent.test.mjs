@@ -85,6 +85,7 @@ test('reject: no Google requests, no cookies, no attribution; choice remembered;
   assert.equal(await p.locator('#cookie-banner').isVisible(), false, 'not shown again');
   const f = p.locator('[data-driver-form]');
   await f.locator('.yes-no label').nth(0).click();
+  await f.locator('[data-live-q] .yes-no label').nth(0).click();
   await f.locator('[name=name]').fill('Test Fahrer');
   await f.locator('[name=phone]').fill('+48 600 000 000');
   await f.locator('[name=residenceCode]').selectOption('PL');
@@ -153,6 +154,7 @@ test('applicant: application_submit once after accepted submission', async (t) =
   await p.goto(`${base}/lkw-fahrer-aus-der-eu/`);
   const f = p.locator('[data-driver-form]');
   await f.locator('.yes-no label').nth(0).click();
+  await f.locator('[data-live-q] .yes-no label').nth(0).click();
   await f.locator('[name=name]').fill('Test Fahrer');
   await f.locator('[name=email]').fill('fahrer@example.com');
   await f.locator('[name=residenceCode]').selectOption('PL');

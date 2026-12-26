@@ -16,17 +16,27 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
   form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute?.('aria-invalid'));
   form.addEventListener('change', (e) => (e.target as HTMLElement).removeAttribute?.('aria-invalid'));
 
-  form.querySelectorAll<HTMLInputElement>('[name="code95"]').forEach((r) => r.addEventListener('change', () => {
-    const yes = r.value === 'ja' && r.checked;
-    main.hidden = !yes; main.disabled = !yes;
-    no.hidden = yes;
+  // Two gates before the form opens: EU licence with Code 95, and living in an EU country with a valid permit
+  const liveQ = form.querySelector<HTMLElement>('[data-live-q]')!;
+  const liveNo = form.querySelector<HTMLElement>('[data-live-no]')!;
+  const val = (n: string) => form.querySelector<HTMLInputElement>(`[name="${n}"]:checked`)?.value || '';
+  const gate = () => {
+    const c95 = val('code95'), live = val('liveEu');
+    no.hidden = c95 !== 'nein';
+    liveQ.hidden = c95 !== 'ja';
+    liveNo.hidden = !(c95 === 'ja' && live === 'nein');
+    const open = c95 === 'ja' && live === 'ja';
+    const wasOpen = !main.hidden;
+    main.hidden = !open; main.disabled = !open;
     status.hidden = true;
-    if (yes) q<HTMLInputElement>('[name="name"]').focus();
-  }));
+    if (open && !wasOpen) q<HTMLInputElement>('[name="name"]').focus();
+  };
+  form.querySelectorAll<HTMLInputElement>('[name="code95"], [name="liveEu"]').forEach((r) => r.addEventListener('change', gate));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (form.querySelector<HTMLInputElement>('[name="code95"]:checked')?.value !== 'ja') return fail(q('[name="code95"]'), 'code95');
+    if (val('code95') !== 'ja') return fail(q('[name="code95"]'), 'code95');
+    if (val('liveEu') !== 'ja') return fail(q('[name="liveEu"]'), 'live');
     const name = q<HTMLInputElement>('[name="name"]'), email = q<HTMLInputElement>('[name="email"]'), phone = q<HTMLInputElement>('[name="phone"]');
     const res = q<HTMLSelectElement>('[name="residenceCode"]'), consent = q<HTMLInputElement>('[name="consent"]');
     if (!name.value.trim()) return fail(name, 'name');
@@ -36,7 +46,7 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
     if (!consent.checked) return fail(consent, 'consent');
 
     const fields: Record<string, string> = {
-      variant: 'driver', job: 'LKW', code95: 'ja', code95EU: 'ja',
+      variant: 'driver', job: 'LKW', code95: 'ja', code95EU: 'ja', livesInEuWithPermit: 'ja',
       name: name.value.trim().slice(0, 200), email: email.value.trim().slice(0, 200), phone: phone.value.trim().slice(0, 60),
       residence: names[res.value] || res.value, residenceCode: res.value,
       message: q<HTMLTextAreaElement>('[name="message"]').value.trim().slice(0, 2000),
@@ -57,7 +67,7 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
       if (!r.ok) throw new Error(String(r.status));
       form.reset();
       main.hidden = true; main.disabled = true;
-      form.querySelector<HTMLElement>('.code95-q')!.hidden = true;
+      form.querySelectorAll<HTMLElement>('.code95-q').forEach((el) => { el.hidden = true; });
       show(d.msgOk || '', 'ok');
       track('application_submit', { form_type: 'applicant', service: 'LKW' });
       resetFormStart(form);

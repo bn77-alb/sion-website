@@ -650,14 +650,21 @@ export const guides: Record<GuideKey, Guide> = {
   },
 
   rgFuehrerschein: {
-    key: 'rgFuehrerschein', icon: 'idcard', updated: '2026-11-24', related: ['lkw', 'westbalkan'], lkwCta: true,
+    key: 'rgFuehrerschein', icon: 'idcard', updated: '2026-12-26', related: ['lkw', 'westbalkan'], lkwCta: true,
     de: {
-      title: 'LKW-Führerschein umschreiben & Code 95: Schritt für Schritt',
-      description: 'Ausländischen CE-Führerschein in Deutschland umschreiben: Fristen, Unterlagen, welche Länder ohne Prüfung umschreiben dürfen und wie Sie Code 95 erhalten.',
+      title: 'Code 95 & LKW-Führerschein umschreiben: Fristen, Unterlagen',
+      description: 'Code 95 (Schlüsselzahl 95) und Fahrerqualifizierungsnachweis in Deutschland, ausländischen C/CE-Führerschein umschreiben: Sechs-Monats-Frist, Länder ohne Prüfung, Unterlagen.',
       h1: 'Führerschein umschreiben und Code 95: Was für ausländische LKW-Fahrer gilt',
-      lead: 'Ein Fahrer aus dem Ausland braucht in Deutschland zwei Dinge: eine hier gültige Fahrerlaubnis der Klasse C oder CE und die Berufskraftfahrer-Qualifikation. Dieser Ratgeber erklärt beide Themen für Arbeitgeber.',
+      lead: 'Ein Fahrer aus dem Ausland braucht in Deutschland zwei Dinge: eine hier gültige Fahrerlaubnis der Klasse C oder CE und die Berufskraftfahrer-Qualifikation. Dieser Ratgeber erklärt beide Themen – für Arbeitgeber und für Fahrer.',
       card: 'Sechs-Monats-Frist, prüfungsfreie Umschreibung, Code 95 und Fahrerqualifizierungsnachweis.',
       sections: [
+        { h: 'Das Wichtigste in Kürze', list: [
+          'EU-Führerschein: muss nicht umgeschrieben werden – C/CE gilt nach dem Umzug aber höchstens bis fünf Jahre nach Erteilung.',
+          'Führerschein aus einem Drittstaat: sechs Monate ab Wohnsitz in Deutschland gültig, danach ist ein deutscher Führerschein nötig.',
+          'Albanien, Kosovo, Nordmazedonien, Serbien, Montenegro: C/CE ohne Prüfung umschreibbar (nicht Bosnien und Herzegowina).',
+          'Code 95 aus einem EU-Land wird anerkannt. Sonst: beschleunigte Grundqualifikation (140 Stunden) und IHK-Prüfung auf Deutsch.',
+          'Seit Mai 2021 gibt es in Deutschland statt des Eintrags im Führerschein den Fahrerqualifizierungsnachweis (Karte).',
+        ] },
         { h: 'Führerschein aus einem EU- oder EWR-Staat', p: [
           'Ein gültiger Führerschein aus einem EU- oder EWR-Staat muss grundsätzlich nicht umgeschrieben werden. Für die LKW-Klassen C und CE gilt eine Einschränkung: Nach der Wohnsitznahme in Deutschland gilt die Fahrerlaubnis nur bis fünf Jahre nach ihrer Erteilung, auch wenn der Ausstellungsstaat eine längere Gültigkeit eingetragen hat.',
           'Prüfen Sie deshalb bei der Einstellung das Erteilungsdatum der Klassen C und CE und planen Sie die Verlängerung rechtzeitig.',
@@ -697,12 +704,19 @@ export const guides: Record<GuideKey, Guide> = {
       ],
     },
     en: {
-      title: 'Convert a Foreign Truck Licence & Get Code 95 in Germany',
-      description: 'Driving trucks in Germany with a foreign licence: deadlines, documents, which countries convert without a test and how to get Code 95 – step by step.',
+      title: 'Code 95 & Truck Licence Conversion in Germany: Rules, Documents',
+      description: 'Code 95 and the driver qualification card in Germany, plus converting a foreign C/CE licence: six-month rule, countries without a test, documents. For drivers and employers.',
       h1: 'Licence conversion and Code 95: what applies to foreign truck drivers',
-      lead: 'A driver from abroad needs two things in Germany: a class C or CE licence that is valid here, and the professional driver qualification. This guide explains both topics for employers.',
+      lead: 'A driver from abroad needs two things in Germany: a class C or CE licence that is valid here, and the professional driver qualification. This guide explains both topics – for employers and for drivers.',
       card: 'The six-month rule, conversion without a test, Code 95 and the driver qualification card.',
       sections: [
+        { h: 'Key points', list: [
+          'EU licence: no conversion needed – but once the driver lives in Germany, C/CE is valid for at most five years from the date of issue.',
+          'Licence from a non-EU country: valid for six months after taking up residence in Germany, then a German licence is needed.',
+          'Albania, Kosovo, North Macedonia, Serbia, Montenegro: C/CE can be converted without a test (not Bosnia and Herzegovina).',
+          'Code 95 from an EU country is recognised. Otherwise: accelerated initial qualification (140 hours) and an IHK exam in German.',
+          'Since May 2021, Germany issues a driver qualification card instead of entering code 95 on the licence.',
+        ] },
         { h: 'Licence from an EU or EEA country', p: [
           'A valid licence from an EU or EEA country generally does not have to be converted. There is one restriction for truck classes C and CE: once the driver lives in Germany, the licence is only valid until five years after it was issued, even if the issuing country entered a longer validity.',
           'So check the date of issue for classes C and CE when hiring, and plan the renewal in good time.',

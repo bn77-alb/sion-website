@@ -60,8 +60,8 @@ export function driverCitizenshipGroups(lang: Lang) {
 const DRIVER_RES = ['PL', 'LT', 'LV', 'CZ', 'SK', 'NL', 'HU', 'RO'];
 export function driverResidenceGroups(lang: Lang) {
   return [
-    { label: lang === 'de' ? 'Häufig' : 'Common', items: DRIVER_RES.map((c) => ({ code: c, name: countryName(c, lang) })) },
-    { label: lang === 'de' ? 'Andere EU-Länder' : 'Other EU countries', items: sortByName(EU_EEA.filter((c) => !DRIVER_RES.includes(c)), lang) },
-    { label: lang === 'de' ? 'Andere Länder' : 'Other countries', items: sortByName(ALL.filter((c) => !EU_EEA.includes(c)), lang) },
+    { eu: true, label: lang === 'de' ? 'Häufig' : 'Common', items: DRIVER_RES.map((c) => ({ code: c, name: countryName(c, lang) })) },
+    { eu: true, label: lang === 'de' ? 'Andere EU-/EWR-Länder' : 'Other EU/EEA countries', items: sortByName(EU_EEA.filter((c) => !DRIVER_RES.includes(c)), lang) },
+    { eu: false, label: lang === 'de' ? 'Andere Länder' : 'Other countries', items: sortByName(ALL.filter((c) => !EU_EEA.includes(c)), lang) },
   ];
 }

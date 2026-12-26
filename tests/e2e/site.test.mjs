@@ -238,6 +238,13 @@ test('simple driver form: Code 95 "Nein" sends nothing, "Ja" sends name + contac
   assert.equal(await f.locator('[name=name]').isVisible(), false);
   await f.locator('.yes-no label').nth(0).click();
   assert.equal(await f.locator('[data-code95-no]').isVisible(), false);
+  assert.equal(await f.locator('[name=name]').isVisible(), false, 'fields hidden until "lives in the EU" = Ja');
+  await f.locator('[data-live-q] .yes-no label').nth(1).click();
+  assert.equal(await f.locator('[data-live-no]').isVisible(), true, 'outside the EU: note, no form');
+  assert.equal(await f.locator('[name=name]').isVisible(), false);
+  await f.locator('[data-live-q] .yes-no label').nth(0).click();
+  assert.equal(await f.locator('[data-live-no]').isVisible(), false);
+  assert.equal(await f.locator('[name=residenceCode] option[value=GB]').count(), 0, 'only EU/EEA countries in the list');
   await f.locator('[name=name]').fill('Ivan Test');
   await f.locator('button[type=submit]').click();
   assert.equal(await f.locator('.form-status').innerText(), 'Bitte geben Sie eine E-Mail-Adresse oder eine Telefonnummer an.');
@@ -254,6 +261,7 @@ test('simple driver form: Code 95 "Nein" sends nothing, "Ja" sends name + contac
   assert.equal(pl.formType, 'candidate');
   assert.equal(pl.fields.variant, 'driver');
   assert.equal(pl.fields.code95EU, 'ja');
+  assert.equal(pl.fields.livesInEuWithPermit, 'ja');
   assert.equal(pl.fields.residence, 'Polen');
   assert.equal(pl.fields.phone, '+48 600 000 000');
   assert.equal(pl.fields.email, undefined);
@@ -275,4 +283,20 @@ test('Code 95 question on the driver contact page', async () => {
   assert.equal(await box.locator('[data-check-no]').isVisible(), false);
   assert.equal(posts.length, 0);
   await ctx.close();
+});
+
+test('language hint: English browsers on German driver pages see "Switch to English", German browsers and employer pages do not', async () => {
+  const en = await page({ ...devices['iPhone 13'], locale: 'en-GB' });
+  await en.p.goto(`${base}/lkw-fahrer-aus-der-eu/`);
+  assert.equal(await en.p.locator('[data-lang-hint]').isVisible(), true);
+  assert.equal(await en.p.locator('.lang-hint-go').getAttribute('href'), '/en/truck-drivers-eu/');
+  await en.p.locator('[data-lang-hint-close]').click();
+  assert.equal(await en.p.locator('[data-lang-hint]').isVisible(), false);
+  await en.p.goto(`${base}/lkw-fahrer/`);
+  assert.equal(await en.p.locator('[data-lang-hint]').count(), 0);
+  await en.ctx.close();
+  const de = await page({ ...devices['iPhone 13'], locale: 'de-DE' });
+  await de.p.goto(`${base}/fuer-bewerber/`);
+  assert.equal(await de.p.locator('[data-lang-hint]').isVisible(), false);
+  await de.ctx.close();
 });

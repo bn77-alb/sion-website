@@ -1,0 +1,34 @@
+---
+// Driver/applicant pages in German: visitors whose browser is not set to German see a small bar
+// "This page is available in English → Switch". No automatic redirect (keeps Google and the visitor's choice intact).
+// Nothing is stored; closing only hides the bar on this page view.
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<div class="lang-hint" data-lang-hint hidden lang="en">
+  <div class="container lang-hint-inner">
+    <p>This page is available in English.</p>
+    <a class="lang-hint-go" href={href} hreflang="en">Switch to English →</a>
+    <button type="button" class="lang-hint-close" data-lang-hint-close aria-label="Close">×</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-lang-hint]');
+    if (!el) return;
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(function (l) { return String(l).toLowerCase(); });
+    var german = langs.some(function (l) { return l.indexOf('de') === 0; });
+    if (!german) el.hidden = false;
+    var close = el.querySelector('[data-lang-hint-close]');
+    if (close) close.addEventListener('click', function () { el.hidden = true; });
+  })();
+</script>
+<style>
+  .lang-hint { background: var(--ink); color: #fff; font-size: .95rem; }
+  .lang-hint[hidden] { display: none; }
+  .lang-hint-inner { display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; padding-block: .6rem; }
+  .lang-hint p { margin: 0; }
+  .lang-hint-go { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .lang-hint-go:hover { color: var(--peach); }
+  .lang-hint-close { margin-left: auto; background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; padding: .25rem .5rem; cursor: pointer; }
+</style>
