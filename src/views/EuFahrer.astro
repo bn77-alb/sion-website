@@ -33,12 +33,13 @@ const c = {
       'einen EU-Führerschein C/CE mit Code 95 haben,',
       'mindestens 1 Jahr als LKW-Fahrer gearbeitet haben.',
     ],
-    otherLink: 'EU-Bürger oder aus dem Westbalkan? Hier entlang',
+    forYou: 'Sie leben mit Aufenthaltstitel in der EU und haben einen EU-Führerschein C/CE mit Code 95? Dann ist diese Seite für Sie – egal, welche Nationalität Sie haben.',
+    otherLink: 'EU-Bürger oder noch im Westbalkan wohnhaft? Hier entlang',
     expectH2: 'Was Sie in Deutschland erwartet',
     expect: [
       ['handshake', 'Festanstellung beim Arbeitgeber', 'Sie arbeiten direkt beim deutschen Unternehmen, nicht über Zeitarbeit.'],
       ['doc', 'Deutscher Arbeitsvertrag', 'Deutscher Lohn, Spesen und deutsche Sozialversicherung.'],
-      ['clock', 'Feste Touren', 'Nahverkehr mit Feierabend zu Hause oder Fernverkehr, je nach Stelle.'],
+      ['clock', 'Nah- oder Fernverkehr', 'Nahverkehr mit Feierabend zu Hause oder Fernverkehr, je nach Stelle.'],
       ['users', 'Familie', 'Mit dem Aufenthaltstitel für Berufskraftfahrer ist Familiennachzug grundsätzlich möglich.'],
       ['pin', 'Hilfe beim Start', 'Wir unterstützen bei Anmeldung, Wohnungssuche und Unterlagen.'],
     ],
@@ -49,7 +50,7 @@ const c = {
       ['Video-Gespräch', 'Sie sprechen mit dem Arbeitgeber.'],
       ['Arbeitsvertrag', 'Sie erhalten ein konkretes Jobangebot.'],
       ['Zustimmung der Arbeitsagentur', 'Der Arbeitgeber beantragt sie nach § 24a BeschV. Die Agentur prüft, ob Lohn und Bedingungen fair sind.'],
-      ['Visum', 'Sie beantragen es bei der deutschen Botschaft in Ihrem Wohnland (Aufenthaltstitel nach § 19c Abs. 1 AufenthG). Oft geht das beschleunigte Fachkräfteverfahren.'],
+      ['Visum', 'Sie beantragen es bei der deutschen Botschaft in Ihrem Wohnland (Aufenthaltstitel nach § 19c Abs. 1 AufenthG). Ihr Arbeitgeber kann das beschleunigte Fachkräfteverfahren beantragen (amtliche Gebühr: 411 €). Es kann das Verfahren verkürzen. Die Entscheidung treffen die Behörden; ein Visum ist nicht garantiert.'],
       ['Start in Deutschland', 'Anmeldung, Arbeitsbeginn.'],
     ] as [string, string][],
     timing: 'Wie lange dauert es? Meist einige Wochen bis wenige Monate, je nach Botschaft. Die Entscheidung treffen die Behörden.',
@@ -61,24 +62,27 @@ const c = {
     faq: [
       { q: 'Ich habe eine karta pobytu in Polen. Darf ich in Deutschland als LKW-Fahrer arbeiten?', a: 'Ja, wenn Sie einen EU-Führerschein C/CE mit Code 95 und ein Jobangebot aus Deutschland haben. Der Arbeitgeber holt die Zustimmung der Bundesagentur für Arbeit ein, Sie beantragen das Visum. Wir bereiten die Unterlagen mit Ihnen vor.' },
       { q: 'Kann ich mit meinem polnischen oder litauischen Aufenthaltstitel einfach in Deutschland anfangen?', a: 'Nein. Für eine feste Stelle in Deutschland brauchen Sie einen deutschen Aufenthaltstitel. Für Berufskraftfahrer ist das Verfahren aber speziell geregelt (§ 24a BeschV) und gut machbar.' },
-      { q: 'Gilt mein Führerschein mit Code 95 in Deutschland?', a: 'Ein EU-Führerschein gilt in Deutschland, und Code 95 aus einem EU-Land wird anerkannt. Die Weiterbildung alle 5 Jahre machen Sie dann in Deutschland.' },
+      { q: 'Gilt mein Führerschein mit Code 95 in Deutschland?', a: 'Ein EU-Führerschein gilt in Deutschland, und Code 95 aus einem EU-Land wird anerkannt. Die Weiterbildung alle 5 Jahre machen Sie dann in Deutschland. Bei C/CE zählt das Datum der Erteilung: Nach dem Umzug gilt der Führerschein bis fünf Jahre nach der Erteilung. Ist er beim Umzug schon älter, dürfen Sie in der Regel noch sechs Monate damit fahren. Wurde Ihr Führerschein aus einem Nicht-EU-Führerschein umgetauscht (Code 70), prüfen wir das vorab mit Ihnen.' },
       { q: 'Muss ich Deutsch sprechen?', a: 'Nicht für jede Stelle. Viele Arbeitgeber akzeptieren Englisch oder Grundkenntnisse. Deutsch ist ein Plus.' },
       { q: 'Wie lange dauert es?', a: 'Meist einige Wochen bis wenige Monate, je nach Botschaft in Ihrem Wohnland.' },
-      { q: 'Was kostet das für mich?', a: 'Nichts. Der Arbeitgeber bezahlt uns.' },
+      { q: 'Was kostet das für mich?', a: 'Unsere Vermittlung ist für Sie kostenlos. Der Arbeitgeber bezahlt uns. Eigene Kosten wie Visumgebühr, Übersetzungen und Anreise tragen Sie selbst, ebenso eine Führerscheinumschreibung oder Code 95, falls noch nötig. Dieses Geld geht nie an uns.' },
+      { q: 'Ich bin 45 Jahre oder älter. Gilt für mich etwas Besonderes?', a: 'Ja. Sie brauchen ein Mindestgehalt (2027: 58.410 € brutto im Jahr) oder einen Nachweis über eine angemessene Altersversorgung. Wir klären das mit Ihnen, bevor wir Sie einem Arbeitgeber vorstellen.' },
       { q: 'Kann meine Familie mitkommen?', a: 'Grundsätzlich ja, über den Familiennachzug. Die Voraussetzungen prüft die Botschaft.' },
     ],
     // FAQPage JSON-LD exactly as in the brief (section 7)
     faqSchema: [
       ['Ich habe eine karta pobytu in Polen. Darf ich in Deutschland als LKW-Fahrer arbeiten?', 'Ja, wenn Sie einen EU-Führerschein C/CE mit Code 95 und ein Jobangebot aus Deutschland haben. Der Arbeitgeber holt die Zustimmung der Bundesagentur für Arbeit ein, Sie beantragen das Visum.'],
       ['Kann ich mit meinem polnischen oder litauischen Aufenthaltstitel einfach in Deutschland anfangen?', 'Nein. Für eine feste Stelle in Deutschland brauchen Sie einen deutschen Aufenthaltstitel. Für Berufskraftfahrer ist das Verfahren nach § 24a BeschV speziell geregelt.'],
-      ['Gilt mein Führerschein mit Code 95 in Deutschland?', 'Ein EU-Führerschein gilt in Deutschland, und Code 95 aus einem EU-Land wird anerkannt. Die Weiterbildung alle 5 Jahre machen Sie dann in Deutschland.'],
+      ['Gilt mein Führerschein mit Code 95 in Deutschland?', 'Ein EU-Führerschein gilt in Deutschland, und Code 95 aus einem EU-Land wird anerkannt. Die Weiterbildung alle 5 Jahre machen Sie dann in Deutschland. Bei C/CE zählt das Datum der Erteilung: Nach dem Umzug gilt der Führerschein bis fünf Jahre nach der Erteilung. Ist er beim Umzug schon älter, dürfen Sie in der Regel noch sechs Monate damit fahren. Wurde Ihr Führerschein aus einem Nicht-EU-Führerschein umgetauscht (Code 70), prüfen wir das vorab mit Ihnen.'],
       ['Muss ich Deutsch sprechen?', 'Nicht für jede Stelle. Viele Arbeitgeber akzeptieren Englisch oder Grundkenntnisse.'],
       ['Wie lange dauert es?', 'Meist einige Wochen bis wenige Monate, je nach Botschaft in Ihrem Wohnland.'],
-      ['Was kostet das für mich?', 'Nichts. Der Arbeitgeber bezahlt uns.'],
+      ['Was kostet das für mich?', 'Unsere Vermittlung ist für Sie kostenlos. Der Arbeitgeber bezahlt uns. Eigene Kosten wie Visumgebühr, Übersetzungen und Anreise tragen Sie selbst, ebenso eine Führerscheinumschreibung oder Code 95, falls noch nötig. Dieses Geld geht nie an uns.'],
+      ['Ich bin 45 Jahre oder älter. Gilt für mich etwas Besonderes?', 'Ja. Sie brauchen ein Mindestgehalt (2027: 58.410 € brutto im Jahr) oder einen Nachweis über eine angemessene Altersversorgung. Wir klären das mit Ihnen, bevor wir Sie einem Arbeitgeber vorstellen.'],
       ['Kann meine Familie mitkommen?', 'Grundsätzlich ja, über den Familiennachzug. Die Voraussetzungen prüft die Botschaft.'],
     ],
     disclaimer: 'Wir unterstützen bei administrativen Schritten; eine Rechtsberatung bieten wir nicht an. Verbindlich entscheiden die zuständigen Behörden.',
     formH2: 'Jetzt bewerben',
+    formInfo: ['Antwort in 1–2 Werktagen', 'Wir antworten auf Deutsch, Englisch, Russisch & Ukrainisch'],
     jobsEyebrow: 'Beispiel-Jobs', jobsH2: 'Aktuelle LKW-Fahrer-Jobs in Deutschland', jobsText: 'Beispiele für offene Stellen bei unseren Arbeitgebern.',
     pay: 'Gehalt', payOpen: 'Gehalt auf Anfrage', perMonth: '€ brutto/Monat', housing: 'Wohnung/WG möglich', applyJob: 'Für diesen Job bewerben',
   },
@@ -99,12 +103,13 @@ const c = {
       'have an EU driving licence C/CE with Code 95,',
       'have worked as a truck driver for at least 1 year.',
     ],
-    otherLink: 'EU citizen or from the Western Balkans? Go here',
+    forYou: 'Do you live in the EU with a residence permit and have an EU C/CE licence with Code 95? Then this page is for you, whatever your nationality.',
+    otherLink: 'EU citizen, or still living in the Western Balkans? Go here',
     expectH2: 'What you can expect in Germany',
     expect: [
       ['handshake', 'Permanent job with the employer', 'You work directly for the German company, not through a temporary agency.'],
       ['doc', 'German employment contract', 'German wages, daily allowances (Spesen) and German social security.'],
-      ['clock', 'Fixed routes', 'Regional work with evenings at home, or long-haul – depending on the job.'],
+      ['clock', 'Local or long-distance driving', 'Regional work with evenings at home, or long-haul – depending on the job.'],
       ['users', 'Family', 'With the residence permit for professional drivers, family reunification is generally possible.'],
       ['pin', 'Help with the start', 'We help with registration, finding a flat and paperwork.'],
     ],
@@ -115,7 +120,7 @@ const c = {
       ['Video interview', 'You talk to the employer.'],
       ['Employment contract', 'You get a concrete job offer.'],
       ['Approval of the employment agency', 'The employer applies for it under Section 24a BeschV. The agency checks that pay and conditions are fair.'],
-      ['Visa', 'You apply at the German embassy in your country of residence (residence permit under Section 19c(1) AufenthG). The accelerated skilled worker procedure is often possible.'],
+      ['Visa', 'You apply at the German embassy in your country of residence (residence permit under Section 19c(1) AufenthG). Your employer can apply for the fast-track procedure (official fee: €411). It can shorten the process. The authorities decide, and a visa is not guaranteed.'],
       ['Start in Germany', 'Registration, first working day.'],
     ] as [string, string][],
     timing: 'How long does it take? Usually a few weeks to a few months, depending on the embassy. The authorities make the decision.',
@@ -127,23 +132,26 @@ const c = {
     faq: [
       { q: 'I have a karta pobytu in Poland. Can I work in Germany as a truck driver?', a: 'Yes, if you have an EU driving licence C/CE with Code 95 and a job offer from Germany. The employer gets the approval of the Federal Employment Agency, you apply for the visa. We prepare the documents with you.' },
       { q: 'Can I simply start working in Germany with my Polish or Lithuanian residence permit?', a: 'No. For a permanent job in Germany you need a German residence permit. For professional drivers, however, the procedure has its own rules (Section 24a BeschV) and is very doable.' },
-      { q: 'Is my licence with Code 95 valid in Germany?', a: 'An EU driving licence is valid in Germany, and Code 95 from an EU country is recognised. You then do the further training every 5 years in Germany.' },
+      { q: 'Is my licence with Code 95 valid in Germany?', a: 'An EU driving licence is valid in Germany, and Code 95 from an EU country is recognised. You then do the further training every 5 years in Germany. For C/CE, the date of issue counts: after you move, the licence is valid until five years after issue. If it is already older when you move, you can usually still drive with it for six months. If your licence was exchanged from a non-EU licence (code 70), we check this with you first.' },
       { q: 'Do I need to speak German?', a: 'Not for every job. Many employers accept English or basic German. German is a plus.' },
       { q: 'How long does it take?', a: 'Usually a few weeks to a few months, depending on the embassy in your country of residence.' },
-      { q: 'What does it cost me?', a: 'Nothing. The employer pays us.' },
+      { q: 'What does it cost me?', a: 'Our placement service is free for you. The employer pays us. You cover your own costs, such as the visa fee, translations and travel, and licence conversion or Code 95 if you still need them. This money never goes to us.' },
+      { q: 'I am 45 or older. Is there a special rule for me?', a: 'Yes. You need a minimum salary (2027: €58,410 gross per year) or proof of adequate pension provision. We check this with you before we introduce you to an employer.' },
       { q: 'Can my family come with me?', a: 'Generally yes, through family reunification. The embassy checks the requirements.' },
     ],
     faqSchema: [
       ['I have a karta pobytu in Poland. Can I work in Germany as a truck driver?', 'Yes, if you have an EU driving licence C/CE with Code 95 and a job offer from Germany. The employer gets the approval of the Federal Employment Agency, you apply for the visa.'],
       ['Can I simply start working in Germany with my Polish or Lithuanian residence permit?', 'No. For a permanent job in Germany you need a German residence permit. For professional drivers, the procedure has its own rules under Section 24a BeschV.'],
-      ['Is my licence with Code 95 valid in Germany?', 'An EU driving licence is valid in Germany, and Code 95 from an EU country is recognised. You then do the further training every 5 years in Germany.'],
+      ['Is my licence with Code 95 valid in Germany?', 'An EU driving licence is valid in Germany, and Code 95 from an EU country is recognised. You then do the further training every 5 years in Germany. For C/CE, the date of issue counts: after you move, the licence is valid until five years after issue. If it is already older when you move, you can usually still drive with it for six months. If your licence was exchanged from a non-EU licence (code 70), we check this with you first.'],
       ['Do I need to speak German?', 'Not for every job. Many employers accept English or basic German.'],
       ['How long does it take?', 'Usually a few weeks to a few months, depending on the embassy in your country of residence.'],
-      ['What does it cost me?', 'Nothing. The employer pays us.'],
+      ['What does it cost me?', 'Our placement service is free for you. The employer pays us. You cover your own costs, such as the visa fee, translations and travel, and licence conversion or Code 95 if you still need them. This money never goes to us.'],
+      ['I am 45 or older. Is there a special rule for me?', 'Yes. You need a minimum salary (2027: €58,410 gross per year) or proof of adequate pension provision. We check this with you before we introduce you to an employer.'],
       ['Can my family come with me?', 'Generally yes, through family reunification. The embassy checks the requirements.'],
     ],
     disclaimer: 'We help with administrative steps; we do not give legal advice. The competent authorities make the binding decision.',
     formH2: 'Apply now',
+    formInfo: ['Reply within 1–2 working days', 'We reply in German, English, Russian & Ukrainian'],
     jobsEyebrow: 'Sample jobs', jobsH2: 'Truck driver jobs in Germany now', jobsText: 'Examples of open jobs with our employers.',
     pay: 'Pay', payOpen: 'Pay on request', perMonth: '€ gross/month', housing: 'Apartment/shared flat possible', applyJob: 'Apply for this job',
   },
@@ -183,6 +191,7 @@ const schema = [
         <h2 class="h2-sm">{c.whoH2}</h2>
         <p>{c.whoIntro}</p>
         <ul class="checklist checklist-green">{c.who.map((x) => <li>{x}</li>)}</ul>
+        <p class="for-you"><strong>{c.forYou}</strong></p>
         <p><a class="link-arrow" href={r('bewerber')}>{c.otherLink}</a></p>
       </div>
     </div>
@@ -255,6 +264,7 @@ const schema = [
     <div class="container form-layout">
       <div class="stack-lg">
         <h2>{c.formH2}</h2>
+        <ul class="form-info">{c.formInfo.map((x) => <li><Icon name="check" size={16} />{x}</li>)}</ul>
         <div class="free-box">
           <Icon name="shield" size={26} />
           <div><strong>{c.freeH}</strong><p>{c.freeP} <a href={`mailto:${site.applicationEmail}`}>{site.applicationEmail}</a></p></div>

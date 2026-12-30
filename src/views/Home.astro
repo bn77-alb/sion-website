@@ -61,7 +61,7 @@ const c = {
     forDrivers: 'Für LKW-Fahrer', otherJobs: 'Andere Jobs',
     appCta: 'Jetzt bewerben', appCta2: 'Infos für Bewerber', heroApplicant: 'Sie suchen Arbeit?',
     bandH: 'Sie fahren schon in der EU?', bandSub: 'LKW-Fahrer mit Aufenthalt in der EU, C/CE und Code 95', bandGo: 'Jobs in Deutschland',
-    trust: ['Direkte Anstellung', 'Keine Zeitarbeit', 'Kostenlos für Fahrer', 'Antwort in 1 Werktag'],
+    trust: ['Direkte Anstellung', 'Keine Zeitarbeit', 'Kostenlos für Fahrer', 'Antwort in 1–2 Werktagen'],
   },
   en: {
     title: 'Recruitment Agency for Truck Drivers & Logistics | SION',
@@ -110,7 +110,7 @@ const c = {
     forDrivers: 'For truck drivers', otherJobs: 'Other jobs',
     appCta: 'Apply now', appCta2: 'Information for applicants', heroApplicant: 'Looking for work?',
     bandH: 'Already driving in the EU?', bandSub: 'Truck drivers living in the EU with C/CE and Code 95', bandGo: 'Jobs in Germany',
-    trust: ['Direct employment', 'No temporary agency', 'Free for drivers', 'Reply in 1 working day'],
+    trust: ['Direct employment', 'No temporary agency', 'Free for drivers', 'Reply within 1–2 working days'],
   },
 }[lang];
 
@@ -128,10 +128,10 @@ const schema = {
   description: lang === 'de' ? 'Personalvermittlung für Unternehmen in ganz Deutschland: LKW- und Busfahrer, Bau, Reinigung, Lager, Küche und Produktion – direkte Anstellung, keine Zeitarbeit.' : 'Recruitment agency for companies across Germany: truck and bus drivers, construction, cleaning, warehouse, kitchen and production staff – direct employment, no temporary agency work.',
   slogan: lang === 'de' ? 'Personal für Unternehmen in Deutschland' : 'Staff for companies in Germany',
   contactPoint: [
-    { '@type': 'ContactPoint', contactType: lang === 'de' ? 'Personalanfragen von Unternehmen' : 'Staff requests from companies', email: site.email, availableLanguage: ['de', 'en'], areaServed: 'DE' },
-    { '@type': 'ContactPoint', contactType: lang === 'de' ? 'Bewerbungen' : 'Job applications', email: site.applicationEmail, availableLanguage: ['de', 'en'] },
+    { '@type': 'ContactPoint', contactType: lang === 'de' ? 'Personalanfragen von Unternehmen' : 'Staff requests from companies', email: site.email, availableLanguage: ['de', 'en', 'ru', 'uk'], areaServed: 'DE' },
+    { '@type': 'ContactPoint', contactType: lang === 'de' ? 'Bewerbungen' : 'Job applications', email: site.applicationEmail, availableLanguage: ['de', 'en', 'ru', 'uk'] },
   ],
-  knowsLanguage: ['de', 'en'],
+  knowsLanguage: ['de', 'en', 'ru', 'uk'],
   knowsAbout: ['Personalvermittlung', 'LKW-Fahrer', 'Berufskraftfahrer', 'Busfahrer', 'Baggerfahrer', 'Baumaschinenführer', 'Gebäudereinigung', 'Facility Management', 'Paketzusteller', 'Lagerpersonal', 'Reinigungskräfte', 'Bauarbeiter', 'Bauhelfer', 'Tiefbau', 'Küchenhelfer', 'Köche', 'Produktionshelfer', 'Saisonarbeit', 'Westbalkanregelung', 'Back Office'],
 };
 ---

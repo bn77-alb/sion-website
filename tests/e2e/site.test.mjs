@@ -266,9 +266,56 @@ test('simple driver form: Code 95 "Nein" sends nothing, "Ja" sends name + contac
   assert.equal(pl.fields.phone, '+48 600 000 000');
   assert.equal(pl.fields.email, undefined);
   assert.equal(pl.attribution.channel !== undefined, true);
+  assert.equal(pl.fields.licenceIssuedDate, undefined, 'optional fields left empty are not sent');
+  assert.equal(pl.fields.licenceExchanged, undefined);
   assert.match(await f.locator('.form-status').innerText(), /Vielen Dank/);
+  assert.match(await f.locator('.form-status').innerText(), /rufen Sie .* an oder schreiben Ihnen eine SMS/, 'phone only: call/SMS message');
   assert.deepEqual(errors, []);
   await ctx.close();
+});
+
+test('simple driver form (EN): email only, with both optional licence fields', async () => {
+  const { p, ctx, errors, posts } = await page({ ...devices['iPhone 13'] });
+  await p.goto(`${base}/en/truck-drivers-eu/`);
+  const f = p.locator('[data-driver-form]');
+  await f.locator('[name=code95][value=ja]').check();
+  await f.locator('[name=liveEu][value=ja]').check();
+  assert.match(await f.locator('.form-hint').innerText(), /Only gave a phone number\? We will call or text you\./);
+  await f.locator('[name=name]').fill('Test Driver');
+  await f.locator('[name=email]').fill('driver@example.com');
+  await f.locator('[name=residenceCode]').selectOption('LT');
+  await f.locator('[name=licenceIssuedDate]').fill('2021-05');
+  await f.locator('[name=licenceExchanged][value="weiß nicht"]').check();
+  await f.locator('[name=consent]').check();
+  await f.locator('button[type=submit]').click();
+  await p.waitForTimeout(500);
+  assert.equal(posts.length, 1);
+  const pl = payloadOf(posts[0]);
+  assert.equal(pl.fields.email, 'driver@example.com');
+  assert.equal(pl.fields.phone, undefined);
+  assert.equal(pl.fields.licenceIssuedDate, '2021-05');
+  assert.equal(pl.fields.licenceExchanged, 'weiß nicht');
+  const msg = await f.locator('.form-status').innerText();
+  assert.match(msg, /confirmation by email/);
+  assert.doesNotMatch(msg, /call or text/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('cookie box on phones does not cover the main apply button', async () => {
+  for (const width of [360, 390, 600]) {
+    const ctx = await browser.newContext({ viewport: { width, height: width === 360 ? 740 : 844 }, isMobile: true, hasTouch: true }); // no stored consent: first visit
+    const p = await ctx.newPage();
+    await p.route('**/googletagmanager.com/**', (r) => r.abort());
+    await p.goto(`${base}/lkw-fahrer-aus-der-eu/`);
+    const banner = p.locator('#cookie-banner .cookie-inner');
+    if (!(await banner.isVisible())) { await ctx.close(); continue; } // banner only opens by itself when analytics is on
+    const box = await banner.boundingBox(); const btn = await p.locator('.hero-copy .btn-accent').boundingBox();
+    assert.ok(btn.y >= box.y + box.height || btn.y + btn.height <= box.y, `width ${width}: apply button covered by cookie box`);
+    const [a, b] = await p.locator('#cookie-banner .cookie-actions .btn').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }));
+    assert.ok(Math.abs(a[0] - b[0]) < 2 && a[1] >= 44 && b[1] >= 44, 'accept and reject equally large, >= 44px');
+    await ctx.close();
+  }
 });
 
 test('Code 95 question on the driver contact page', async () => {

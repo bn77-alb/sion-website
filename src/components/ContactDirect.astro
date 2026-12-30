@@ -7,8 +7,8 @@ interface Props { lang: Lang; headingLevel?: 'h1' | 'h2' }
 const { lang, headingLevel = 'h2' } = Astro.props;
 const H = headingLevel;
 const t = {
-  de: { title: 'Schreiben Sie uns', phone: 'Telefon', email: 'E-Mail', langs: 'Sprachen', langsV: 'Deutsch & Englisch', request: 'Personal anfragen' },
-  en: { title: 'Get in touch', phone: 'Phone', email: 'Email', langs: 'Languages', langsV: 'German & English', request: 'Request staff' },
+  de: { title: 'Schreiben Sie uns', phone: 'Telefon', email: 'E-Mail', langs: 'Sprachen', langsV: 'Deutsch, Englisch, Russisch & Ukrainisch', request: 'Personal anfragen' },
+  en: { title: 'Get in touch', phone: 'Phone', email: 'Email', langs: 'Languages', langsV: 'German, English, Russian & Ukrainian', request: 'Request staff' },
 }[lang];
 ---
 <div class="direct">

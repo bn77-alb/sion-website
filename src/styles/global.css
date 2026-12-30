@@ -331,6 +331,10 @@ address { font-style: normal; color: var(--muted); }
 .field textarea { min-height: 110px; resize: vertical; }
 .form-hint { font-size: .9rem; font-weight: 400; color: var(--muted); }
 .req { color: var(--accent-dark); }
+.opt { font-weight: 400; color: var(--muted); }
+.form-info { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .95rem; }
+.form-info li { display: inline-flex; align-items: center; gap: 6px; }
+.for-you { margin-top: 16px; }
 .choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .choice legend { font-size: .95rem; font-weight: 600; margin-bottom: 8px; padding: 0; }
 .choice label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid #C9C5B9; border-radius: 999px; cursor: pointer; font-weight: 500; }
@@ -443,6 +447,17 @@ address { font-style: normal; color: var(--muted); }
 html.menu-open .chatw { display: none; }
 @media (max-width: 760px) { .cookie-actions .btn { flex: 1 1 100%; } }
 .cookie-actions.cookie-actions-equal { display: grid; grid-template-columns: 1fr 1fr; }
+/* Phones: compact box at the top (under the header) so it never covers the main apply button in the hero.
+   Accept and reject stay side by side, same size, 44px tap targets. Consent logic is unchanged. */
+@media (max-width: 640px) {
+  .cookie { top: calc(var(--header-h) + 8px); bottom: auto; left: 8px; right: 8px; align-items: flex-start; }
+  .cookie-inner { padding: 14px 16px; gap: 8px; border-radius: 14px; max-height: calc(100dvh - var(--header-h) - var(--bar-h) - 24px); }
+  .cookie-title { font-size: 1rem; }
+  .cookie-text { font-size: .85rem; line-height: 1.45; }
+  .cookie-opts { font-size: .88rem; }
+  .cookie-opts summary { min-height: 44px; }
+  .cookie-actions .btn { flex: initial; padding: 10px 12px; }
+}
 .hero-applicant { font-size: .95rem; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 .hero-applicant .link-arrow { min-height: 36px; color: var(--ink); }
 @media (max-width: 760px) {
