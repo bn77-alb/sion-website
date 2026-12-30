@@ -49,6 +49,8 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
       variant: 'driver', job: 'LKW', code95: 'ja', code95EU: 'ja', livesInEuWithPermit: 'ja',
       name: name.value.trim().slice(0, 200), email: email.value.trim().slice(0, 200), phone: phone.value.trim().slice(0, 60),
       residence: names[res.value] || res.value, residenceCode: res.value,
+      licenceIssuedDate: q<HTMLInputElement>('[name="licenceIssuedDate"]').value.trim().slice(0, 20),
+      licenceExchanged: val('licenceExchanged'),
       message: q<HTMLTextAreaElement>('[name="message"]').value.trim().slice(0, 2000),
       source: 'website-form', page: location.pathname, pageUrl: location.href.split('#')[0].slice(0, 300),
     };
@@ -65,10 +67,11 @@ document.querySelectorAll<HTMLFormElement>('[data-driver-form]').forEach((form) 
     try {
       const r = await fetch(d.endpoint || '', { method: 'POST', body: params });
       if (!r.ok) throw new Error(String(r.status));
+      const phoneOnly = !fields.email && !!fields.phone;
       form.reset();
       main.hidden = true; main.disabled = true;
       form.querySelectorAll<HTMLElement>('.code95-q').forEach((el) => { el.hidden = true; });
-      show(d.msgOk || '', 'ok');
+      show((phoneOnly ? d.msgOkPhone : d.msgOk) || '', 'ok');
       track('application_submit', { form_type: 'applicant', service: 'LKW' });
       resetFormStart(form);
     } catch {
